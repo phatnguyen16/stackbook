@@ -6,7 +6,13 @@ const accented = (v) => String(v ?? '').normalize('NFC').toLowerCase().replace(/
 const pad = (v) => ' ' + v + ' ';
 const plain = (v) => pad(fold(accented(v)));
 
+// Languages. "dịch tiếng Anh" is about translating: the language only breaks ties, it is not a topic of its own.
+const TONGUES = 'anh trung nhat han viet phap duc nga thai hoa tay_ban_nha'.split(' ').map((l) => 'tieng ' + l.replace(/_/g, ' '));
+const TONGUE = new RegExp('^(sang )?(' + TONGUES.join('|') + '|english|chinese|japanese|korean|vietnamese)$');
+const study = (verbs) => verbs.flatMap((v) => TONGUES.map((l) => v + ' ' + l)).join('|');
+
 // What people type -> words skills use. A key written with accents only matches those accents: "ảnh" is a photo, "anh" may be English.
+// "study_plan" is two words that must stand together. "=" means only skills named that way count, not every text that mentions it.
 const CONCEPTS = Object.entries({
   // data and office
   'sql|truy van|co so du lieu|database|query': 'sql query queries postgres bigquery database',
@@ -22,7 +28,7 @@ const CONCEPTS = Object.entries({
   'google drive|gdrive': 'gws drive', 'google sheets|google sheet': 'gws sheets', 'google docs|google doc': 'gws docs', 'google calendar': 'gws calendar',
   // everyday office work
   'email|mail|gmail|thu dien tu': 'email gmail newsletter inbox', 'hop thu|don hop thu|inbox': 'inbox gmail email', 'newsletter|ban tin': 'newsletter digest',
-  'dat lich hop|xep lich hop': 'schedule calendar meeting scheduling', 'lich hen|lich hop|dat lich|calendar|xep lich': 'calendar schedule scheduling', 'cuoc hop|ghi chu hop|meeting|họp': 'meeting meetings meet minutes', 'bien ban|bien ban hop|minutes': 'minutes meeting meetings',
+  'dat lich hop|xep lich hop|book meeting|book a meeting': 'schedule_meeting calendar schedule scheduling', 'lich hen|lich hop|dat lich|calendar|xep lich': 'calendar schedule scheduling', 'cuoc hop|ghi chu hop|meeting|họp': 'meeting meetings meet minutes', 'bien ban|bien ban hop|minutes': 'minutes meeting meetings',
   'viec can lam|todo|nhac viec|quan ly viec': 'task tasks todo', 'ghi chu|note|notes': 'notes note keep notion obsidian', 'chia se|gui file': 'share sharing',
   'ke hoach|len ke hoach|plan': 'plan plans planning roadmap', 'lo trinh|roadmap': 'roadmap', 'nghi phep|leave': 'leave vacation',
   // business analysis and product
@@ -36,36 +42,46 @@ const CONCEPTS = Object.entries({
   // sales, marketing, support
   'ban hang|sales': 'sales sale crm', 'khach hang|customer': 'customer customers client', 'khach tiem nang|tim khach|tim khach hang|lead|leads': 'lead leads prospecting outreach', 'chot don|chot deal|thuong vu|deal': 'deal close pipeline',
   'cham soc khach hang|ho tro khach hang|ho tro khach|cskh|customer support|khieu nai': 'support ticket customer escalation', 'chao hang|tiep can khach|cold email': 'outreach email prospecting',
-  'dich vu|service': 'service services support', 'giao dich|transaction': 'transaction transactions trading payment', 'bao gia|quotation': 'quote proposal rfq', 'de xuat|proposal': 'proposal', 'marketing|tiep thi': 'marketing campaign', 'chien dich|campaign': 'campaign', 'quang cao|ads': 'ads ad advertising', 'thuong hieu|brand': 'brand branding',
+  'dich vu|service': 'service services support', 'giao dich|transaction': 'transaction transactions trading payment', 'bao gia|quotation': 'quote proposal rfq', 'de xuat|proposal': 'proposal', 'marketing|tiep thi': 'marketing campaign', 'chien dich|campaign': 'campaign', 'chay quang cao|quang cao facebook|quang cao google|chay ads|facebook ads': '=paid_ads google_ads ad_creative ads ad', 'quang cao|ads': 'ads ad advertising', 'thuong hieu|brand': 'brand branding',
   'mang xa hoi|bai dang|dang bai|social': 'social post posts caption instagram linkedin', 'tiktok|video ngan|reels|shorts': 'tiktok shorts short reels reel', 'youtube': 'youtube', 'seo|len top google': 'seo',
-  'blog|bai blog|viet bai|bai viet': 'blog article content writing copywriting', 'noi dung|content': 'content', 'landing page|trang dich': 'landing',
+  'blog|bai blog|viet bai|bai viet': 'blog article content writing copywriting', 'noi dung|content': 'content', 'landing page|trang dich': 'landing', 'website ban hang|web ban hang|trang ban hang|ban hang online|shop online|ecommerce|thuong mai dien tu': '=shopify ecommerce woocommerce storefront landing frontend',
   // money and law
-  'ke toan|accounting': 'accounting journal ledger reconciliation books statements gl', 'tai chinh|finance': 'finance financial', 'doanh thu|revenue': 'revenue sales kpi', 'dong tien|cash flow': 'cash flow', 'ngan sach|budget': 'budget variance expense', 'chi tieu|chi phi': 'expense budget cost',
+  'ke toan|accounting': 'accounting journal ledger reconciliation books statements gl', 'tai chinh|finance': 'finance financial', 'thanh toan|cong thanh toan|payment|payments': 'stripe payment payments checkout billing plaid', 'doanh thu|revenue': 'revenue sales kpi', 'dong tien|cash flow': 'cash flow', 'ngan sach|budget': 'budget variance expense', 'chi tieu|quan ly chi tieu|chi tieu ca nhan|tiet kiem tien': '=expense budget', 'chi phi': 'expense budget cost',
   'hoa don|invoice|bill': 'invoice invoices bills bill receipt ap', 'doi no|nhac no|cong no|thu no|no qua han': 'invoice chase demand overdue', 'thue|khai thue|tax': 'tax', 'bang luong|tra luong|payroll': 'payroll', 'luong|salary': 'salary payroll comp', 'khoa so|cuoi thang': 'close month reconciliation',
   'dinh gia|valuation': 'valuation dcf comps', 'co phieu|chung khoan|dau tu|stock|stocks': 'equity stock earnings investing investment thesis',
   'hop dong|contract': 'contract contracts agreement', 'phap ly|luat|luật|legal': 'legal law contract compliance', 'kien tung|kien|kiện': 'litigation lawsuit matter demand', 'nda|bao mat thong tin': 'nda', 'ban quyen|nhan hieu|sang che|so huu tri tue': 'ip trademark patent copyright clearance takedown infringement',
   'rieng tu|quyen rieng tu|du lieu ca nhan|gdpr|privacy': 'privacy gdpr dpa dsar pia', 'tuan thu|compliance': 'compliance policy',
   // people and study
-  'viet cv|cv|ho so xin viec|xin viec|resume|so yeu ly lich': 'cv resume cover job career ats', 'tim viec|kiem viec|ung tuyen|job search': 'job jobs resume career cover', 'thu xin viec|cover letter': 'cover letter', 'phong van|interview': 'interview interviews', 'tuyen dung|tuyen nguoi|nhan su|hiring': 'recruiting recruiter hiring hr job offer', 'nhan vien moi|onboarding': 'onboarding', 'danh gia nhan vien': 'performance review',
-  'tieng anh|english': 'english ielts language', 'ielts': 'ielts english', 'hoc tieng anh|hoc tieng trung|hoc ngoai ngu|learn english|learn chinese': 'flashcard flashcards tutor ielts hsk language english vocabulary study', 'on thi|hoc tap|study|hoc bai': 'study exam learning flashcard flashcards quiz tutor', 'luyen thi|de thi|exam': 'exam study practice',
-  'luan van|khoa luan|bai luan|essay|tieu luan': 'academic thesis essay paper scientific', 'trich dan|citation': 'citation citations zotero', 'bai bao|paper|papers': 'paper papers literature arxiv pubmed',
+  'viet cv|cv|ho so xin viec|xin viec|resume|so yeu ly lich': 'cv resume cover job career ats', 'tim viec|tim viec lam|kiem viec|ung tuyen|job search': 'job_application job_search resume cover career jobs job', 'thu xin viec|cover letter': 'cover letter', 'phong van|interview': 'interview interviews', 'tuyen dung|tuyen nguoi|nhan su|hiring': 'recruiting recruiter hiring hr job offer', 'nhan vien moi|onboarding': 'onboarding', 'danh gia nhan vien': 'performance review',
+  [TONGUES.concat(TONGUES.map((l) => 'sang ' + l), 'english', 'chinese', 'japanese', 'korean', 'vietnamese').join('|')]: '=translate i18n auto_dubbing',
+  [study(['hoc', 'luyen', 'luyen noi', 'day', 'on', 'tu hoc']) + '|hoc ngoai ngu|ngoai ngu|learn english|learn chinese|learn a language|language learning|ielts|toeic|hsk|toefl|luyen thi ielts|luyen thi toeic|luyen thi hsk|tieng anh giao tiep|giao tiep tieng anh']: '=ielts toeic hsk english chinese teach flashcard flashcards tutor translate',
+  ['tu vung|hoc tu vung|vocabulary|the ghi nho|flashcard|flashcards|' + study(['tu vung', 'hoc tu vung'])]: '=flashcard flashcards vocabulary teach',
+  'ngu phap|sua ngu phap|chinh ta|sua chinh ta|loi chinh ta|grammar|proofread': '=copy_editing proofread grammar_check writing_clearly humanizer deslop',
+  'on thi|hoc tap|study|hoc bai|luyen thi|de thi|exam': '=exam study_plan flashcard flashcards quiz tutor teach', 'bai tap|lam bai tap|bai tap ve nha|homework': '=homework teach classroom math study_plan tutor',
+  'trac nghiem|cau hoi trac nghiem|quiz': '=quiz flashcard flashcards exam teach', 'giao an|bai giang|day hoc|giao vien|giang day|lesson plan': '=teach classroom outline_builder flashcards study_plan',
+  'toan hoc|hoc toan|giai toan|lam toan|bai toan|math': '=math sympy manim', 'hoc lap trinh|hoc code|tu hoc code|learn to code|learn coding': '=teach office_hours ship_learn_next javascript_mastery python_patterns',
+  'doc sach|tom tat sach|quyen sach|cuon sach|sách|ebook|book': '=book_to_skill notebooklm book',
+  // everyday life
+  'du lich|di du lich|dat ve|ve may bay|dat ve may bay|may bay|dat phong|khach san|chuyen di|book a flight|book flight|book a hotel|book hotel|travel|trip|flight|flights|hotel|hotels': '=travel govisit trip itinerary flight flights hotel hotels', 'mua sam|mua hang|mua do|san sale|do cu|shopping': '=recommerce doordash',
+  'đặt đồ ăn|giao đồ ăn|mon an|food delivery': '=doordash', 'quan ly thoi gian|sap xep thoi gian|thoi gian bieu|time management': '=gws_calendar schedule_meeting task tasks',
+  'luan van|do an tot nghiep|đồ án|khoa luan|bai luan|essay|tieu luan': 'scientific_writing paper academic essay citation', 'trich dan|citation': 'citation citations zotero', 'bai bao|paper|papers': 'paper papers literature arxiv pubmed',
   // writing and language
-  'giong van|van phong|viet lai|sua van': 'writing voice tone style rewrite humanizer', 'giong nguoi|bot giong ai|bo giong ai|humanize': 'humanizer unslop deslop', 'dich|dich thuat|translate|phien dich': 'translate translation translator localization i18n', 'viet truyen|truyen|ke chuyen|storytelling': 'story storytelling novel', 'kich ban|script': 'script storyboard scripter screenplay',
+  'giong van|van phong|viet lai|sua van': 'writing voice tone style rewrite humanizer', 'giong nguoi|bot giong ai|bo giong ai|humanize': 'humanizer unslop deslop', 'dich|dich thuat|translate|phien dich': 'translate translation localization i18n', 'viet truyen|truyen|ke chuyen|storytelling': 'story storytelling novel', 'kich ban|script': 'script storyboard scripter screenplay',
   // pictures, video, sound
   'ảnh|tao anh|hinh anh|tam hinh|image|buc anh': 'image images photo picture imagegen', 'chinh anh|sua anh|edit anh|photoshop': 'image photo edit editing', 'xoa nen|tach nen|xoa phong|remove background': 'background image edit', 'bieu tuong|icon': 'icon icons logo logos', 'logo': 'logo logos',
-  'video|lam phim|dung phim|quay phim|edit video|dung video|lam video': 'video videos editing', 'phu de|subtitle|subtitles|captions': 'captions caption subtitle subtitles', 'long tieng|giong noi|audio|voice': 'audio voice voiceover speech tts', 'nhac|nhạc|am thanh|music': 'music audio sound', 'ghi am|go bang|bang ghi|transcribe|chuyen giong noi thanh chu': 'transcribe transcription speech',
+  'video|lam phim|dung phim|quay phim|edit video|dung video|lam video': 'video videos editing', 'phu de|subtitle|subtitles|captions': 'captions caption subtitle subtitles', 'long tieng|dubbing': 'dubbing dub voiceover speech', 'giong noi|audio|voice': 'audio voice voiceover speech tts', 'nhac|nhạc|am thanh|music': 'music audio sound', 'ghi am|go bang|bang ghi|transcribe|chuyen giong noi thanh chu': 'transcribe transcription speech',
   'hoat hinh|chuyen dong|animation|motion|hieu ung': 'animation motion animations gsap remotion', '3d|mo hinh 3d': '3d three threejs', 'poster|to roi|banner': 'poster banner canvas', 'mau sac|bang mau|color': 'color colors palette theme', 'phong chu|font': 'font fonts typography',
   'giao dien|frontend|ui': 'ui frontend interface', 'thiet ke|design': 'design designer ui ux', 'he thong thiet ke|design system': 'design system', 'trang web|website|web|lam web': 'web website landing frontend',
   // code and systems
   'lap trinh|code|coding': 'code coding', 'review code|duyet code|soat code|code review': 'review reviewer code', 'kiem thu|test|testing': 'test tests testing tdd qa', 'sua loi|go loi|bug|debug|fix bug|sua loi code|loi code|code loi': 'debug debugging debugger bug bugs diagnosing', 'don code|refactor|lam gon code|clean code': 'refactor refactoring simplify clean',
-  'bao mat|security|an ninh': 'security secure vulnerability threat', 'lo hong|vulnerability|hack': 'vulnerability security attack pentest', 'dang nhap|login|auth|xac thuc': 'auth login oauth authentication', 'trien khai|deploy|dua len mang|xuat ban web': 'deploy deployment hosting', 'toi uu|tang toc|hieu nang|performance|cham|chậm': 'performance optimize optimization optimizer speed',
+  'bao mat|security|an ninh|an toàn': 'security secure vulnerability threat', 'lo hong|vulnerability|hack': 'vulnerability security attack pentest', 'dang nhap|login|auth|xac thuc': 'auth login oauth authentication', 'trien khai|deploy|dua len mang|xuat ban web': 'deploy deployment hosting', 'toi uu|tang toc|hieu nang|performance|cham|chậm': 'performance optimize optimization optimizer speed',
   'ung dung|app|lam app': 'app apps mobile ios android', 'app dien thoai|ung dung di dong|mobile': 'mobile ios android swiftui', 'may ao|docker|container': 'docker container', 'dam may|cloud|may chu|server': 'cloud server gke aws', 'git|commit|github': 'git github commit gh', 'cao du lieu|lay du lieu web|scrape|crawl|crawler': 'scrape scraping crawl scraper firecrawl', 'trinh duyet|browser': 'browser browsers playwright chrome',
   'tu dong hoa|automation|tu dong': 'automation automate automations n8n zapier', 'tro ly ao|agent|agents|tac nhan': 'agent agents', 'tao skill|viet skill|lam skill': 'creator writing skill', 'tiet kiem token|giam token|it token|token': 'token tokens caveman compact cost', 'bo nho|ghi nho|memory': 'memory', 'widget': 'widget widgets artifact artifacts', 'tro choi|game|lam game': 'game games phaser unity', 'ban do|map|maps': 'map maps geospatial',
   // science and health
   'y te|benh|bệnh|kham benh|suc khoe|bac si|health': 'clinical health medical fhir icd10 trial', 'thuoc|thuốc|duoc pham|drug': 'drug drugs chembl pharmgkb clinical', 'gene|gen|adn|dna|di truyen': 'gene genes genomics variant ngs dna', 'protein': 'protein alphafold uniprot pdb', 'khoa hoc|science': 'scientific science',
   // factories and shops
   'san xuat|nha may|xuong': 'production plant manufacturing breakdown', 'ton kho|nhap hang|kho hang|kho|inventory': 'inventory restock stock', 'nha cung cap|supplier|vendor': 'vendor supplier', 'quan ca phe|tiem nho|cua hang|kinh doanh nho|small business': 'smb business shop'
-}).flatMap(([keys, to]) => keys.split('|').map((k) => ({ key: fold(k).split(' '), exact: fold(k) === k ? null : k.normalize('NFC').split(' '), to: to.split(' ') }))).sort((a, b) => b.key.length - a.key.length || b.key.join('').length - a.key.join('').length);
+}).flatMap(([keys, to]) => keys.split('|').map((k) => ({ key: fold(k).split(' '), exact: fold(k) === k ? null : k.normalize('NFC').split(' '), strict: to[0] === '=', to: to.replace('=', '').split(' ').map((w) => w.replace(/_/g, ' ')) }))).sort((a, b) => b.key.length - a.key.length || b.key.join('').length - a.key.join('').length);
 
 // Verbs say little alone: they only lift skills whose name carries the same action.
 const ACTIONS = { viet: 'write writer writing draft composer', soan: 'write draft composer writing', write: 'write writer writing draft', tao: 'create creator generate generator builder build', lam: 'create creator builder build', dung: 'build builder', ve: 'draw diagram design', create: 'create creator generate builder', build: 'build builder', soi: 'review check audit', kiem: 'check review audit validate', ra: 'review audit', xem: 'view read', doc: 'read reader extract', sua: 'edit fix editing', chinh: 'edit editing', chuyen: 'convert to' };
@@ -148,13 +164,14 @@ const parse = (query, list) => {
     if (c.exact ? (marked ? here.join(' ') !== c.exact.join(' ') : c.key.join('').length < 4) : 0) continue;
     if (!c.exact && c.key.length === 1 && marked && here[0] !== c.key[0] && !ACCENTED_OK.has(here[0])) continue;
     c.key.forEach((_, k) => { used[i + k] = true; });
-    ideas.push({ kind: 'concept', word: c.key.join(' '), said: here.join(' '), marked: here.join(' ') !== c.key.join(' '), to: c.to, at: i });
+    ideas.push({ kind: 'concept', word: c.key.join(' '), said: here.join(' '), marked: here.join(' ') !== c.key.join(' '), to: c.to, strict: c.strict, at: i });
   }
   const run = []; // Vietnamese syllables that belong together
   const flush = () => { if (run.length) { const at = run[0], said = run.map((i) => typed[i]); ideas.push({ kind: 'phrase', said: said.join(' '), pairs: said.length > 2 ? said.slice(1).map((w, i) => said[i] + ' ' + w) : [], marked: said.some((w) => fold(w) !== w), at }); run.length = 0; } };
   flat.forEach((w, i) => {
     if (used[i]) return flush();
     if (MAKERS[w]) { flush(); maker = w; return; }
+    if (!i && /^(hoc|learn)$/.test(w) && flat[1] && (used[1] || !SYLLABLE.test(flat[1]))) return; // "học Excel": the topic is Excel
     const said = typed[i];
     if (ACTIONS[w] && (said !== w || !marked)) { extra.push(...ACTIONS[w].split(' ')); if (flat.length > 1) return flush(); }
     if (said !== w ? SKIP_EXACT.has(said) : SKIP.has(w)) return flush();
@@ -162,8 +179,10 @@ const parse = (query, list) => {
     run.push(i);
   });
   flush();
+  // A language next to anything else is a detail: it lifts skills that mention it and hides nothing.
+  const tongue = ideas.length > 1 ? ideas.findIndex((i) => TONGUE.test(i.word)) : -1, soft = tongue < 0 ? null : ideas.splice(tongue, 1)[0];
   if (!ideas.length && !maker) flat.forEach((w, i) => ideas.push({ kind: 'word', word: w, said: typed[i], last: i === flat.length - 1, at: i }));
-  return { q: flat.join(' '), ideas: ideas.sort((a, b) => a.at - b.at), extra, maker, fixed, text: typed.join(' '), open };
+  return { q: flat.join(' '), ideas: ideas.sort((a, b) => a.at - b.at), extra, soft, maker, fixed, text: typed.join(' '), open };
 };
 const ACCENTED_OK = new Set('lương thuế đơn kho hợp họp dịch nhạc ảnh'.split(' '));
 
@@ -176,12 +195,13 @@ const points = (x, idea) => {
     if (has(text, idea.said)) return one ? 2.5 : 6;
     return idea.pairs.some((p) => has(text, p)) ? 3 : 0;
   }
-  if (has(name, idea.word)) return 10 + (has(x.name, idea.word) ? 3 / x.size : 0); // tags count a little less than the name
+  if (!idea.strict && has(name, idea.word)) return 10 + (has(x.name, idea.word) ? 3 / x.size : 0); // tags count a little less than the name
   if (idea.kind === 'word') return name.includes(' ' + idea.word) && (idea.last || idea.word.length > 3) ? 8 + 2 / x.size : has(x.body, idea.word) ? 4 : idea.last && idea.word.length > 2 && x.body.includes(' ' + idea.word) ? 2.5 : has(x.pack, idea.word) ? 3 : 0;
   const named = idea.to.findIndex((w) => has(name, w)), count = idea.to.filter((w) => has(name, w)).length;
-  // "dịch" is translating, not "dịch vụ", "giao dịch" or "chiến dịch"
-  const told = (idea.word === 'dich' ? /(?<! giao| chiến) dịch (?!vụ)/.test(x.raw) : has(idea.marked ? x.raw : x.body, idea.said)) ? 4.5 : 0; // the reader's own words in the description
+  // "dịch" is translating, not "dịch vụ", "giao dịch", "chiến dịch" or "biên dịch" (compile)
+  const told = (idea.word === 'dich' ? /(?<! giao| chiến| biên| dung| hút) dịch (?!vụ|chuyển|bệnh|lỏng|tự động)/.test(x.raw) : has(idea.marked ? x.raw : x.body, idea.said)) ? 4.5 : 0; // the reader's own words in the description
   if (named >= 0) return 9 - Math.min(3.5, named * .6) + Math.min(2, count - 1) * 1.2 + 1.5 / x.size + told * .35;
+  if (idea.strict) return told ? 3 : 0;
   return told || (idea.to.slice(0, 4).some((w) => has(x.body, w)) ? 2.2 : 0);
 };
 
@@ -207,11 +227,12 @@ const hits = (list, query, lift = null) => {
     let v = r.got.reduce((a, b, i) => a + b * weight[i], 0) * (p.ideas.length ? .6 + .4 * found / p.ideas.length : 1);
     const act = p.extra.filter((w) => has(r.x.title, w)).length;
     v += v ? Math.min(2, act) * 1.6 : act * 3;
+    if (p.soft && v && has(r.x.raw, p.soft.said.replace(/^sang /, ''))) v += 2;
     if (!p.ideas.length) v += 5;
     best = Math.max(best, v);
     kept.push([r.s, v, r.x]);
   }
-  const strong = kept.filter((r) => r[1] >= best * cut), floor = strong.length >= 12 || p.ideas.length > 1 ? best * cut : Math.min(best * cut, 2.4);
+  const strong = kept.filter((r) => r[1] >= best * cut), floor = strong.length >= 12 || p.ideas.length > 1 ? best * cut : Math.min(best * cut, Math.max(2.4, best * .25));
   kept = kept.filter((r) => r[1] >= floor).map(([s, v, x]) => {
     if (x.short === p.q) v += 20; else if (p.q.includes(' ') && has(x.name, p.q)) v += 6;
     return [s, v * (lift?.has(s.id) ? 1.6 : 1) + x.fame];

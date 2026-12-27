@@ -413,6 +413,20 @@ console.log(JSON.stringify({ found: Object.fromEntries(JSON.parse(queries).map((
         self.assertEqual({q: n for q, n in want.items() if n not in got["found"][q]}, {})
         self.assertEqual((got["nothing"], got["html"]), ([], "&lt;b&gt;<mark>SQL</mark>&lt;/b&gt; họp"))
 
+    def test_vietnamese_phrases_are_read_by_meaning(self):
+        docs = os.path.join(os.path.dirname(__file__), "..", "docs")
+        # query -> (must be in the first two, must not appear at all)
+        want = {"dịch tiếng anh": ("baoyu-translate", "cel-debugging"), "dich tieng anh": ("baoyu-translate", "cel-debugging"),
+                "học tiếng trung": ("teach", "animation-vocabulary"), "học toán": ("math-olympiad", "codebase-design"),
+                "đặt vé máy bay": ("govisit-toolkit", "routines"), "học sql": ("sql-queries", "book-to-skill"), "viết cv tiếng anh": ("resume-ats-optimizer", "baoyu-translate")}
+        js = """const fs = require('fs'), [dir, queries] = process.argv.slice(1), read = (f) => JSON.parse(fs.readFileSync(dir + f, 'utf8'));
+eval(fs.readFileSync(dir + '/search.js', 'utf8'));
+const old = read('/community-snapshot.json'), list = [...read('/catalog-github.json').skills, ...(old.skills || old)];
+console.log(JSON.stringify(Object.fromEntries(JSON.parse(queries).map((q) => [q, [...stackSearch.hits(list, q).keys()].map((s) => s.name)]))));"""
+        out = subprocess.run(["node", "-e", js, docs, json.dumps(list(want))], capture_output=True, text=True, encoding="utf-8")
+        got = json.loads(out.stdout or out.stderr)
+        self.assertEqual({q: got[q][:3] for q, (first, never) in want.items() if first not in got[q][:2] or never in got[q]}, {})
+
     def test_office_packs_exist_in_the_catalog_and_lead_their_search(self):
         root = os.path.join(os.path.dirname(__file__), "..", "docs")
         load = lambda n: json.load(open(os.path.join(root, n), encoding="utf-8"))
