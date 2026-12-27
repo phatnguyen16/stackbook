@@ -194,6 +194,32 @@ class LookAlikeTest(unittest.TestCase):
         self.assertEqual(s["synthesia"]["overlaps"], [])
 
 
+class CopiesTest(unittest.TestCase):
+    def test_same_name_in_two_tools(self):
+        with tempfile.TemporaryDirectory() as home:
+            claude, codex, shared = (os.path.join(home, d, "skills") for d in (".claude", ".codex", ".agents"))
+            for root in (claude, codex, shared):
+                skill(root, "api-docs", "api-docs", "Writes API docs.")
+                skill(root, "pdf", "pdf", "Reads PDF files.")
+            with open(os.path.join(codex, "api-docs", "SKILL.md"), "a", encoding="utf-8") as f:
+                f.write("Ask who reads it.\n" * 40)
+            old, os.environ["HOME"], os.environ["USERPROFILE"] = {k: os.environ.get(k) for k in ("HOME", "USERPROFILE")}, home, home
+            try:
+                got = {s["name"]: s for s in stackbook.collect([claude, codex, shared])}
+            finally:
+                for k, v in old.items():
+                    os.environ.pop(k) if v is None else os.environ.update({k: v})
+        self.assertEqual(len(got), 2)  # still one card per skill, so the popup never offers it twice
+        first, other, same = got["api-docs"]["copies"]
+        self.assertEqual([c["tool"] for c in (first, other, same)], ["Claude Code", "Codex", ".agents"])
+        self.assertLess(other["alike"], 50)
+        self.assertGreater(other["tokens"], first["tokens"])
+        self.assertEqual(other["path"], "~/.codex/skills/api-docs/SKILL.md")
+        self.assertNotIn("alike", same)
+        self.assertEqual([set(c) for c in got["pdf"]["copies"]], [{"tool", "tokens"}] * 3)  # identical: nothing to compare, no path kept
+        self.assertNotIn("Ask who reads it", str(got))
+
+
 class AutoRefreshTest(unittest.TestCase):
     def test_new_skill_rebuilds_handbook_and_notes_it(self):
         import suggest

@@ -1262,6 +1262,12 @@
       font-size: var(--text-xs);
       font-weight: 500;
     }
+    .copy-row { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 4px 12px; padding: 10px 0; border-bottom: 1px solid var(--line, var(--border-subtle)); }
+    .copy-row strong { display: flex; align-items: center; gap: 7px; }
+    .copy-row small { color: var(--ink-secondary); }
+    .copy-row > span { text-align: right; }
+    .copy-row > :is(small, .btn) { grid-column: 1 / -1; justify-self: start; }
+    .copies p { margin: 10px 0 0; color: var(--ink-secondary); }
     .look-pills { display: flex; flex-wrap: wrap; gap: 6px; }
     .look-pill {
       font-family: var(--font-mono);
@@ -4965,7 +4971,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
       function renderPersonalMetrics() {
         const plugins = new Set([...PERSONAL_SKILLS.map((s) => s.plugin), ...PERSONAL_PLUGINS.map((p) => p.name)]).size;
         const jobs = new Set(PERSONAL_SKILLS.map((s) => s.job)).size;
-        const overlaps = PERSONAL_SKILLS.filter((s) => (s.overlaps || []).length > 0).length;
+        const overlaps = PERSONAL_SKILLS.filter(twinCount).length;
         document.getElementById('tab-personal-count').textContent = PERSONAL_SKILLS.length ? number(PERSONAL_SKILLS.length) : '';
         document.getElementById('tab-community-count').textContent = number(COMMUNITY_SKILLS.length);
 
@@ -5118,7 +5124,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         const q = state.pQuery.trim();
         const hits = q ? searchHits(PERSONAL_SKILLS, q) : null, hl = (v) => stackSearch.mark(v, hits?.info);
         const filtered = inPlugin
-          .filter((s) => (!state.pOnlyOverlaps || (s.overlaps || []).length > 0))
+          .filter((s) => !state.pOnlyOverlaps || twinCount(s))
           .map((s) => ({ s, score: q ? hits.get(s) || 0 : 1 }))
           .filter((x) => x.score > 0);
 
@@ -5140,7 +5146,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
           if (state.pSort === 'name') group.sort((a, b) => a.s.name.localeCompare(b.s.name));
           else if (state.pSort === 'unused') group.sort((a, b) => (a.s.uses ?? Infinity) - (b.s.uses ?? Infinity) || a.s.name.localeCompare(b.s.name));
           else if (state.pSort === 'tokens') group.sort((a, b) => (b.s.tokens || 0) - (a.s.tokens || 0) || a.s.name.localeCompare(b.s.name));
-          else if (state.pSort === 'overlaps') group.sort((a, b) => (b.s.overlaps || []).length - (a.s.overlaps || []).length || b.score - a.score);
+          else if (state.pSort === 'overlaps') group.sort((a, b) => twinCount(b.s) - twinCount(a.s) || b.score - a.score);
           else group.sort((a, b) => b.score - a.score || a.s.name.localeCompare(b.s.name));
 
           html += '<div class="group-head"><h3>' + esc(groupLabel(j)) + '</h3><span>' + group.length + '</span></div>';
@@ -5167,6 +5173,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
                 '</div>' +
                 '<p class="skill-desc">' + hl(skillWhat(s)) + '</p>' +
                 metaLine +
+                (isSplit(s) ? '<div class="skill-facts"><span class="badge-pill badge-personal">' + esc(s.copies.length === 2 ? s.copies.map((c) => toolName(c.tool)).join(' ≠ ') : words(s.copies.length + ' công cụ, khác nội dung', s.copies.length + ' tools, different text')) + '</span></div>' : '') +
                 '<div class="skill-foot">' + footLeft + '<button type="button" class="btn btn-sm" data-open-personal="' + esc(s.id) + '">' + esc(t('inspectBtn')) + '</button></div>' +
               '</article>';
           }
@@ -5784,6 +5791,10 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
           overlaps: texts(item.overlaps),
           alike: item.alike && typeof item.alike === 'object' ? item.alike : {},
           tokens: Number(item.tokens) || 0,
+          // The same skill in several tools. `alike` (0-99) is there only when that copy's text is different from the first one.
+          copies: (Array.isArray(item.copies) ? item.copies : []).filter((c) => c && typeof c.tool === 'string').map((c) => ({
+            tool: c.tool, tokens: Number(c.tokens) || 0, alike: Number.isFinite(c.alike) ? c.alike : null, path: /^~\/\.[\w.\/@+-]+$/.test(c.path) ? c.path : ''
+          })),
           listed: item.listed !== false,
           // Goes into a command the user pastes, so only plain names pass.
           folder: SAFE_NAME.test(item.folder || '') ? item.folder : '',
@@ -5791,26 +5802,39 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         };
       }
       const DAY = 86400000;
+      const isSplit = (s) => (s.copies || []).length > 1 && s.copies.some((c) => c.alike !== null);
+      const twinCount = (s) => (s.overlaps || []).length + (isSplit(s) ? 1 : 0);
+      const toolName = (tool) => tool === '.agents' ? words('Thư mục .agents', '.agents folder') : tool;
+      function copiesHtml(s) {
+        if ((s.copies || []).length < 2) return '';
+        const [first] = s.copies, split = isSplit(s), least = Math.min(...s.copies.map((c) => c.tokens));
+        return '<div><div class="drawer-lbl">' + (split ? words('Cùng tên, khác nội dung', 'Same name, different text') : words('Có trong ' + s.copies.length + ' công cụ', 'In ' + s.copies.length + ' tools')) + '</div><div class="drawer-box copies">' +
+          s.copies.map((c) => '<div class="copy-row"><strong>' + platformIconHtml(c.tool) + esc(toolName(c.tool)) + '</strong><span>' + words('khoảng ', 'about ') + number(c.tokens) + words(' token', ' tokens') +
+            (split && c.tokens === least && s.copies.some((x) => x.tokens > least) ? ' <span class="badge-pill badge-personal">' + words('gọn nhất', 'shortest') + '</span>' : '') + '</span><small>' +
+            (c === first ? words('Bản đang hiện ở đây', 'The copy shown here') : c.alike === null ? words('Giống hệt', 'Exactly the same') : words('Giống ' + c.alike + '% số dòng', c.alike + '% of lines match')) + '</small>' +
+            (c.alike !== null && first.path && c.path ? '<button type="button" class="btn btn-sm" data-diff="' + esc('git diff --no-index ' + first.path + ' ' + c.path) + '">' + lineIcon('copy') + words('Copy lệnh xem chỗ khác', 'Copy compare command') + '</button>' : '') + '</div>').join('') +
+          (split ? '<p>' + words('So file SKILL.md của từng công cụ. StackBook chỉ đọc, không sửa hay đồng bộ file nào.', 'Compares the SKILL.md in each tool. StackBook only reads; it never edits or syncs a file.') + '</p>' : '') + '</div></div>';
+      }
       // How close two skills' instructions are (0-100, from the scan). Older handbooks have no number.
       const alikeText = (s, id) => {
         const n = Object.hasOwn(s.alike || {}, id) ? Number(s.alike[id]) : NaN;
         return !Number.isFinite(n) ? '' : n < 15 ? words('cùng việc, hướng dẫn khác nhau', 'same job, different instructions') : words('hướng dẫn giống ' + n + '%', n + '% alike inside');
       };
-      // [skill in the catalog, plugin, times used, days since last use, looks like]
+      // [skill in the catalog, plugin, times used, days since last use, looks like, its Codex copy: [tokens, % of lines alike]]
       const SAMPLE = [
         ['gh:anthropics/skills/pptx', 'document-skills', 24, 1], ['gh:anthropics/skills/xlsx', 'document-skills', 17, 2], ['gh:anthropics/skills/docx', 'document-skills', 31, 0], ['gh:anthropics/skills/pdf', 'document-skills', 9, 6],
         ['gh:anthropics/skills/frontend-design', 'example-skills', 14, 2], ['gh:anthropics/skills/web-artifacts-builder', 'example-skills', 6, 5], ['gh:anthropics/skills/webapp-testing', 'example-skills', 4, 8],
         ['gh:coreyhaines31/marketingskills/seo-audit', 'marketing-skills', 0, 0], ['gh:coreyhaines31/marketingskills/content-strategy', 'marketing-skills', 0, 0], ['gh:coreyhaines31/marketingskills/ai-seo', 'marketing-skills', 0, 0],
         ['gh:obra/superpowers/brainstorming', 'personal', 12, 3, 'gh:mattpocock/skills/grill-me'], ['gh:mattpocock/skills/grill-me', 'personal', 0, 0, 'gh:obra/superpowers/brainstorming'],
-        ['enterprise-communication/excel-analysis', 'personal', 1, 74, 'gh:anthropics/skills/xlsx'], ['enterprise-communication/email-composer', 'personal', 8, 4], ['gh:blader/humanizer/humanizer', 'personal', 5, 9],
+        ['enterprise-communication/excel-analysis', 'personal', 1, 74, 'gh:anthropics/skills/xlsx'], ['enterprise-communication/email-composer', 'personal', 8, 4], ['gh:blader/humanizer/humanizer', 'personal', 5, 9, '', [1240, 58]],
         ['productivity/meeting-insights-analyzer', 'personal', 3, 12], ['gh:anthropics/skills/canvas-design', 'personal', 0, 0], ['gh:anthropics/skills/mcp-builder', 'personal', 2, 40]
       ];
       async function openSample() {
         await githubReady;
         const own = new Map(SAMPLE.map(([id, plugin]) => [id, plugin + ':' + id.split('/').pop()])), now = Date.now();
-        PERSONAL_SKILLS = SAMPLE.flatMap(([id, plugin, uses, days, like]) => {
+        PERSONAL_SKILLS = SAMPLE.flatMap(([id, plugin, uses, days, like, codex]) => {
           const s = COMMUNITY_SKILLS.find((x) => x.id === 'community:' + id);
-          return s ? [{ ...normalizePersonal({ name: s.name, plugin, description: s.description, what: s.what, tokens: 1500 + s.description.length * 6, folder: plugin === 'personal' ? s.name : '', overlaps: like ? [own.get(like)] : [], uses, last: uses ? now - days * DAY : 0, added: now - 90 * DAY }), whatVi: s.whatVi }] : [];
+          return s ? [{ ...normalizePersonal({ name: s.name, plugin, description: s.description, what: s.what, tokens: 1500 + s.description.length * 6, folder: plugin === 'personal' ? s.name : '', overlaps: like ? [own.get(like)] : [], copies: codex ? [{ tool: 'Claude Code', tokens: 1500 + s.description.length * 6 }, { tool: 'Codex', tokens: codex[0], alike: codex[1] }] : [], uses, last: uses ? now - days * DAY : 0, added: now - 90 * DAY }), whatVi: s.whatVi }] : [];
         });
         PERSONAL_PLUGINS = [['document-skills', 'Word, Excel, PowerPoint, PDF', 81, 0], ['example-skills', words('Giao diện web, widget, test web', 'Web pages, widgets, web tests'), 24, 2], ['marketing-skills', 'SEO, content', 0, 0]].map(([name, description, uses, days]) =>
           normalizePlugins([{ name, description, source: name + '@sample', uses, last: uses ? now - days * DAY : 0, added: now - 90 * DAY }])[0]);
@@ -6023,6 +6047,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
             (s.home ? sourceLink(words('Repo chính', 'Main repo'), s.home) + sourceLink(words('Skill nằm ở', 'The skill lives in'), s.repo) : sourceLink('GitHub', s.repo)) + '</div></div>' : '') +
           (plats.length ? '<div><div class="drawer-lbl">' + esc(t('drawerPlatforms')) + '</div><div class="skill-tags">' + plats.map((p) => '<span class="platform-tag">' + platformIconHtml(p) + '<span>' + esc(p) + '</span></span>').join('') + '</div></div>' : '');
 
+        if (kind === 'personal') body += copiesHtml(s);
         if (kind === 'personal' && (s.tokens || Number.isFinite(s.uses))) {
           body += '<div><div class="drawer-lbl">' + words('Mức dùng', 'Usage') + '</div><div class="drawer-box" style="color:var(--ink-secondary);">' + [
             Number.isFinite(s.uses) ? (s.uses ? s.uses + words(' lần · lần cuối ', ' times · last ') + daysAgo(s.last) : words('Chưa thấy dùng trong Claude Code', 'No recorded use in Claude Code')) : '',
@@ -6065,6 +6090,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         }
         const jump = document.getElementById('drawer-jump-match');
         if (jump && match) jump.addEventListener('click', () => { openDrawer('personal', match.id); });
+        bodyEl.querySelectorAll('[data-diff]').forEach((b) => b.addEventListener('click', () => copyAction(b, b.dataset.diff)));
         bodyEl.querySelectorAll('[data-drawer-personal]').forEach((b) => {
           b.addEventListener('click', () => openDrawer('personal', b.dataset.drawerPersonal));
         });

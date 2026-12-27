@@ -3,7 +3,7 @@
 Usage: python3 stackbook.py [root ...] [-o stackbook.json] [--no-open]
 With no roots, scans the usual skill folders of Claude Code, Codex and other agents.
 """
-import argparse, datetime, glob, html, json, math, os, re, unicodedata, webbrowser
+import argparse, datetime, difflib, glob, html, json, math, os, re, unicodedata, webbrowser
 from collections import Counter
 
 # Keep in step with JOB_RULES in docs/index.html (a test compares them).
@@ -304,6 +304,38 @@ def upkeep(path, meta):
     return out
 
 
+# Folder -> the app that reads it. Later in the path wins, so a plugin's own subfolders don't matter.
+TOOLS = {".claude": "Claude Code", ".codex": "Codex", ".agents": ".agents", ".config/agents": ".agents", ".gemini": "Gemini CLI", ".copilot": "Copilot",
+         ".github": "Copilot", ".cursor": "Cursor", ".codeium": "Windsurf", ".windsurf": "Windsurf", ".cline": "Cline", ".config/opencode": "OpenCode",
+         ".opencode": "OpenCode", ".kiro": "Kiro", ".kilocode": "Kilo Code", ".factory": "Factory", ".junie": "Junie", ".openhands": "OpenHands", ".config/crush": "Crush"}
+
+
+def tool_of(path):
+    full = os.path.abspath(path).replace(os.sep, "/") + "/"
+    at, folder = max((full.rfind(f"/{f}/"), f) for f in TOOLS)
+    return TOOLS[folder] if at >= 0 else None
+
+
+def compare_copies(paths):
+    """One skill installed in several tools: the size of each copy, and for a copy whose SKILL.md is not the same
+    as the first one, how many lines match (percent) and where it sits. The text itself is not kept."""
+    def lines(path):
+        with open(path, encoding="utf-8-sig", errors="ignore") as f:
+            return [x.strip() for x in f if x.strip()]
+    texts = {tool: lines(path) for tool, path in paths.items()}
+    first, home, out = next(iter(texts.values())), os.path.expanduser("~").replace(os.sep, "/") + "/", []
+    differ = any(t != first for t in texts.values())
+    for tool, path in paths.items():
+        copy = {"tool": tool, "tokens": os.path.getsize(path) // 4}
+        if texts[tool] != first:
+            copy["alike"] = min(99, round(100 * difflib.SequenceMatcher(None, first, texts[tool], autojunk=False).ratio()))
+        short = "~/" + os.path.abspath(path).replace(os.sep, "/")[len(home):] if os.path.abspath(path).replace(os.sep, "/").startswith(home) else ""
+        if differ and re.fullmatch(r"~/\.[\w./@+-]+", short, re.A):  # goes into a command the user pastes
+            copy["path"] = short
+        out.append(copy)
+    return out
+
+
 def content_words(path):
     """How often each word appears in a skill's instructions, in any language."""
     with open(path, encoding="utf-8-sig", errors="ignore") as f:
@@ -366,7 +398,7 @@ def find_overlaps(skills, counts):
 
 
 def collect(roots):
-    seen, skills, counts = set(), [], {}
+    seen, skills, counts = {}, [], {}  # seen: (plugin, name) -> {tool: path}
     for root in (d for r in roots for d in installed_dirs(r)):
         for path in glob.glob(os.path.join(root, "**", "SKILL.md"), recursive=True):
             meta = read_skill(path) if is_active(path) else None
@@ -374,15 +406,21 @@ def collect(roots):
                 continue
             plug = plugin_name(path)
             key = (plug, meta["name"])
-            if key in seen:
+            tool = tool_of(root)
+            if key in seen:  # one card per skill; a copy in another tool is compared below
+                if tool and seen[key]:
+                    seen[key].setdefault(tool, path)
                 continue
-            seen.add(key)
+            seen[key] = {tool: path} if tool else {}
             what, when = split_desc(meta["description"])
             skills.append({"id": f"{plug}:{meta['name']}", "name": meta["name"], "plugin": plug,
                            "description": meta["description"], "what": what, "when": when, **upkeep(path, meta)})
             counts[skills[-1]["id"]] = content_words(path)
     for s in skills:
         s["job"] = job_of(s)
+        copies = seen[s["plugin"], s["name"]]
+        if len(copies) > 1:
+            s["copies"] = compare_copies(copies)
     find_overlaps(skills, counts)
     return sorted(skills, key=lambda s: (s["job"], s["id"]))
 
@@ -555,6 +593,9 @@ if __name__ == "__main__":
     has = lambda k: sum(1 for p in plugins if p[k])
     print(f"{len(plugins)} plugins ({has('commands')} with commands, {has('hooks')} with hooks, {has('mcp')} with MCP), {single} single skills.")
     print(f"{len(skills)} skills in total, {sum(1 for s in skills if s['overlaps'])} with look-alikes. Biggest jobs: {top} -> {a.out}")
+    split = [s["name"] for s in skills if any("alike" in c for c in s.get("copies", ()))]
+    if split:
+        print(f"{len(split)} with the same name but different text between tools: {', '.join(split[:3])}{' ...' if len(split) > 3 else ''}.")
     if usage:
         print(f"{sum(1 for n, _ in usage['skills'].values() if not n)} of {len(usage['skills'])} skills have no recorded use in Claude Code.")
     if not a.no_open:
