@@ -203,7 +203,9 @@ def main():
                 uniq = {id(v): v for v in found.values()}
                 n = len(uniq)
                 flagged = any(v[1] for v in uniq.values())
-                if n == 1:  # one skill under a repo-level name: describe it by that skill
+                if p.get("description"):  # written by hand, so the card says what the pack does
+                    desc = p["description"]
+                elif n == 1:  # one skill under a repo-level name: describe it by that skill
                     desc = next(iter(uniq.values()))[0].get("description", "")
                 else:
                     desc = f"Bundle of {n} skills from {repo}."

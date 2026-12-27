@@ -2,6 +2,7 @@
  {
   "repo": "nexscope-ai/eCommerce-Skills",
   "skill": "eCommerce-Skills",
+  "description": "Helps Amazon, Shopify, Etsy and TikTok Shop sellers with product research, marketing, supply and profit.",
   "whatVi": "Hỗ trợ người bán online nghiên cứu sản phẩm, tự động hóa marketing, tối ưu chuỗi cung ứng và phân tích kinh doanh.",
   "useVi": "Tìm ngách sản phẩm, kiểm soát tồn kho và phân tích doanh thu cho shop thương mại điện tử Việt Nam.",
   "note": "Top 100 GitHub AI Skills (Phan Đông Giang, 11/2026)"
@@ -9,6 +10,7 @@
  {
   "repo": "AgriciDaniel/claude-seo",
   "skill": "claude-seo",
+  "description": "Audits a website's SEO: technical health, content quality (E-E-A-T), schema, local search and online stores.",
   "whatVi": "Bộ skill rà soát SEO kỹ thuật, E-E-A-T, Schema, Local SEO và SEO thương mại điện tử.",
   "useVi": "Tối ưu website thương mại điện tử và khả năng tìm kiếm địa phương cho chuỗi cửa hàng tại Việt Nam.",
   "note": "Top 100 GitHub AI Skills (Phan Đông Giang, 11/2026)"
@@ -44,6 +46,7 @@
  {
   "repo": "LeadMagic/gtm-skills",
   "skill": "gtm-skills",
+  "description": "Go-to-market playbooks: sourced buyer research, product marketing, outbound, RevOps, ABM and customer success.",
   "whatVi": "Nghiên cứu người mua có dẫn chứng, kết hợp product marketing, outbound, RevOps, ABM và chăm sóc khách hàng.",
   "useVi": "Lập chiến lược đưa sản phẩm mới ra thị trường và tự động hóa chăm sóc khách hàng tại Việt Nam.",
   "note": "Top 100 GitHub AI Skills (Phan Đông Giang, 11/2026)"
@@ -58,6 +61,7 @@
  {
   "repo": "ericosiu/ai-marketing-skills",
   "skill": "ai-marketing-skills",
+  "description": "Runs growth tests, content and SEO, cold outreach, the sales pipeline and finance reports.",
   "whatVi": "Hỗ trợ thử nghiệm tăng trưởng, quản lý pipeline bán hàng, vận hành nội dung, tiếp cận khách hàng và tự động hóa tài chính.",
   "useVi": "Giúp doanh nghiệp nhỏ và nhà sáng lập tại Việt Nam vận hành phễu marketing, bán hàng bằng AI.",
   "note": "Top 100 GitHub AI Skills (Phan Đông Giang, 11/2026)"
@@ -65,6 +69,7 @@
  {
   "repo": "louisblythe/Sales-Skills",
   "skill": "Sales-Skills",
+  "description": "B2B sales guides for SDRs, AEs and revenue leaders, from customer research and outreach to closing.",
   "whatVi": "Bộ hướng dẫn bán hàng B2B cho SDR, AE và quản lý doanh thu, từ nghiên cứu khách hàng đến kịch bản tiếp cận và chốt giao dịch.",
   "useVi": "Áp dụng cho bán phần mềm, dịch vụ doanh nghiệp và môi giới bất động sản giá trị cao tại Việt Nam.",
   "note": "Top 100 GitHub AI Skills (Phan Đông Giang, 11/2026)"
@@ -240,6 +245,7 @@
  {
   "repo": "Jakeschincariol/youtube-agent-skill",
   "skill": "youtube-agent-skill",
+  "description": "Runs a YouTube channel: scripts from 21 hook formulas, retention analysis and finding Shorts in long videos.",
   "whatVi": "Tập hợp 11 kỹ năng YouTube, gồm viết kịch bản với 21 công thức hook, phân tích retention và tìm đoạn để làm Shorts.",
   "useVi": "Cải thiện CTR tiêu đề, thumbnail và tái sử dụng video dài thành nhiều Shorts cho khán giả Việt Nam.",
   "note": "Top 100 GitHub AI Skills (Phan Đông Giang, 11/2026)"
@@ -338,6 +344,7 @@
  {
   "repo": "smixs/visual-skills",
   "skill": "visual-skills",
+  "description": "Directs AI film: writes ready-to-paste video and image prompts for Kling, Veo, Seedance, Runway, Luma and Sora.",
   "whatVi": "Bộ kỹ năng đạo diễn AI hỗ trợ prompt và điều phối Kling, Veo, Seedance, Runway Gen-4, Luma cùng Sora.",
   "useVi": "Tạo cảnh phim AI cho quảng cáo thương hiệu, bất động sản và nội dung giải trí.",
   "note": "Top 100 GitHub AI Skills (Phan Đông Giang, 11/2026)"
@@ -359,7 +366,8 @@
  {
   "repo": "runwayml/skills",
   "skill": "skills",
-  "whatVi": "Hướng dẫn tích hợp Runway API và SDK chính thức để tự động hóa quá trình tạo video.",
+  "description": "Helps AI write the code that adds Runway's video, image and audio generation to your app.",
+  "whatVi": "Giúp AI viết code đưa tính năng tạo video, ảnh và âm thanh của Runway vào app của bạn.",
   "useVi": "Bổ sung tạo video AI vào ứng dụng riêng hoặc luồng tự động hóa n8n.",
   "note": "Top 100 GitHub AI Skills (Phan Đông Giang, 11/2026)"
  },
@@ -387,7 +395,8 @@
  {
   "repo": "heygen-com/liveavatar-agent-skills",
   "skill": "liveavatar-agent-skills",
-  "whatVi": "Kết nối avatar tương tác thời gian thực với giọng nói ElevenLabs.",
+  "description": "Adds a live talking avatar (LiveAvatar) to your site or app: sets up a demo, integrates it and fixes problems.",
+  "whatVi": "Đưa avatar biết nói chuyện trực tiếp (LiveAvatar) vào web hoặc app: dựng bản demo, tích hợp và sửa lỗi.",
   "useVi": "Xây trợ lý livestream hoặc nhân viên tư vấn qua video trực tiếp trên website bán hàng.",
   "note": "Top 100 GitHub AI Skills (Phan Đông Giang, 11/2026)"
  },
@@ -520,6 +529,7 @@
  {
   "repo": "WordPress/agent-skills",
   "skill": "agent-skills",
+  "description": "Teaches AI to build WordPress blocks, themes and plugins the right way, with security in mind.",
   "whatVi": "Bộ skill WordPress hướng dẫn phát triển block, theme và plugin theo các yêu cầu bảo mật.",
   "useVi": "Tùy biến, nâng cấp và tối ưu website doanh nghiệp hoặc trang tin WordPress tại Việt Nam.",
   "note": "Top 100 GitHub AI Skills (Phan Đông Giang, 11/2026)"
@@ -548,7 +558,8 @@
  {
   "repo": "czlonkowski/n8n-skills",
   "skill": "n8n-skills",
-  "whatVi": "Hướng dẫn viết Custom Code Tool, cấu hình node và xây workflow n8n cho công việc thực tế.",
+  "description": "Teaches AI to build n8n workflows that work: expressions, node setup, error checks and the n8n-mcp tools.",
+  "whatVi": "Dạy AI dựng quy trình n8n chạy được: viết biểu thức, cài đặt node, kiểm tra lỗi và dùng công cụ n8n-mcp.",
   "useVi": "Tự thiết kế quy trình báo cáo, mạng xã hội và CRM trên n8n, gồm môi trường iMac.",
   "note": "Top 100 GitHub AI Skills (Phan Đông Giang, 11/2026)"
  },
@@ -569,7 +580,8 @@
  {
   "repo": "stablyai/orca",
   "skill": "orca",
-  "whatVi": "Chạy nhiều coding agent như Claude Code, Codex và Gemini CLI trên các worktree riêng biệt.",
+  "description": "Runs several coding agents, such as Claude Code and Codex, side by side in separate worktrees.",
+  "whatVi": "Chạy nhiều coding agent như Claude Code và Codex cùng lúc, mỗi agent một worktree riêng.",
   "useVi": "Giao việc song song cho nhiều bot AI, tách môi trường mã nguồn để hạn chế xung đột.",
   "note": "Top 100 GitHub AI Skills (Phan Đông Giang, 11/2026)"
  },
@@ -583,6 +595,7 @@
  {
   "repo": "tmolavi/n8n-agent-skills",
   "skill": "n8n-agent-skills",
+  "description": "Teaches coding agents to design, lint, debug and run n8n workflows reliably.",
   "whatVi": "Hướng dẫn agent thiết kế, lint, debug và vận hành workflow n8n ổn định.",
   "useVi": "Giảm công sức tìm, sửa lỗi trong các luồng tự động hóa n8n nhiều bước.",
   "note": "Top 100 GitHub AI Skills (Phan Đông Giang, 11/2026)"
@@ -611,6 +624,7 @@
  {
   "repo": "MiniMax-AI/skills",
   "skill": "skills",
+  "description": "Builds web and mobile apps, and creates PDF, Word, Excel, PowerPoint and media files.",
   "whatVi": "Bộ skill cho AI agent phát triển phần mềm và tạo tài liệu, nội dung đa phương tiện.",
   "useVi": "Mở rộng khả năng lập trình và xử lý tài liệu trong hệ sinh thái mô hình MiniMax.",
   "note": "Top 100 GitHub AI Skills (Phan Đông Giang, 11/2026)"
@@ -625,7 +639,8 @@
  {
   "repo": "supabase/agent-skills",
   "skill": "postgres-best-practices",
-  "whatVi": "Hướng dẫn thiết kế dữ liệu, viết truy vấn và tối ưu PostgreSQL trên Supabase.",
+  "description": "Works with every Supabase product (database, login, storage, realtime) and speeds up PostgreSQL.",
+  "whatVi": "Dùng mọi sản phẩm Supabase (database, đăng nhập, lưu trữ, realtime) và giúp PostgreSQL chạy nhanh hơn.",
   "useVi": "Phát triển backend chi phí thấp, có khả năng mở rộng cho startup và ứng dụng tại Việt Nam.",
   "note": "Top 100 GitHub AI Skills (Phan Đông Giang, 11/2026)"
  },
@@ -664,6 +679,7 @@
  {
   "repo": "elementalsouls/Claude-BugHunter",
   "skill": null,
+  "description": "Finds security bugs and supports red-team work, only on systems you are allowed to test.",
   "whatVi": "Bộ skill săn lỗi bảo mật và red-team cho Claude Code.",
   "useVi": "Dành cho người làm bảo mật, bug bounty. Chỉ dùng trên hệ thống bạn được phép kiểm thử.",
   "note": "Nhóm FB Claude: 5 skill tăng nhanh nhất tuần (41 like, 103 bình luận)",
@@ -672,6 +688,7 @@
  {
   "repo": "affaan-m/everything-claude-code",
   "skill": null,
+  "description": "A large kit of agents, commands, skills, rules and hooks for Claude Code.",
   "whatVi": "Bộ tổng hợp lớn gồm agent, lệnh, skill, rule và hook cho Claude Code.",
   "useVi": "Thiết lập Claude Code đầy đủ cho lập trình viên.",
   "note": "Nhóm FB Claude: 5 skill tăng nhanh nhất tuần (41 like, 103 bình luận)",
@@ -921,6 +938,7 @@
  {
   "repo": "inhotel-io/govisit-toolkit",
   "skill": null,
+  "description": "Looks up destinations, places and travel experiences on GoVisit, and checks which still have space to book.",
   "whatVi": "Tra điểm đến, địa điểm và trải nghiệm du lịch trên GoVisit, xem chỗ còn trống để đặt.",
   "useVi": "Lên lịch trình một chuyến đi: tìm chỗ tham quan, giờ mở cửa, khách sạn, nhà hàng, tour.",
   "note": "Gộp 28 skill GoVisit của cùng một nơi phát hành"

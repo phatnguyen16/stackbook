@@ -388,6 +388,22 @@ class PictureLanguageTest(unittest.TestCase):
 
 @unittest.skipUnless(shutil.which("node"), "needs node")
 class WebSearchTest(unittest.TestCase):
+    def test_english_cards_say_what_a_skill_does(self):
+        docs = os.path.join(os.path.dirname(__file__), "..", "docs")
+        with open(os.path.join(docs, "catalog-github.json"), encoding="utf-8") as f:
+            self.assertEqual([x["path"] for x in json.load(f)["skills"] if re.match(r"Bundle of \d+ skills", x["description"])], [],
+                             "add an English description for this repo in scripts/data/community-picks.json")
+        with open(os.path.join(docs, "index.html"), encoding="utf-8") as f:
+            page = f.read()
+        code = page[page.index("const ACTION_RX"):page.index("\n      }\n", page.index("function cleanWhat")) + 9]
+        want = {"Use this skill to query your notebooks from Claude Code.": "Query your notebooks from Claude Code.",
+                'This skill should be used when the user asks to "create a hook", "add a Stop hook", or mentions hooks.': "Create a hook.",
+                "Use when the user needs to design delivery pipelines.": "Design delivery pipelines.",
+                "Reference: fast triage of inbound NDAs.": "Fast triage of inbound NDAs.",
+                "Use this skill for large tabular datasets.": "For large tabular datasets."}
+        out = subprocess.run(["node", "-e", code + "\nconsole.log(JSON.stringify(process.argv.slice(1).map(cleanWhat)))", *want], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(json.loads(out.stdout or out.stderr), list(want.values()))
+
     def test_search_finds_the_right_skill(self):
         js = (open(os.path.join(os.path.dirname(__file__), "..", "docs", "search.js"), encoding="utf-8").read() + """
 const list = [['write-query', 'Write optimized SQL.'], ['content-audit', 'Audit social data and content.'], ['brainstorming', 'Explore ideas.'],
