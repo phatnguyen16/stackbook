@@ -1578,7 +1578,7 @@
       .metric-card { border-right: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
       .metric-card:nth-child(2n) { border-right: none; }
       .metric-card:nth-child(n+3) { border-bottom: none; }
-      .foryou-tabs { display: flex; }
+      .foryou-tabs { display: flex; flex-wrap: wrap; }
       .foryou-split { grid-template-columns: 1fr; }
       .foryou-col.is-mobile-hidden { display: none; }
     }
@@ -2057,6 +2057,7 @@
       .foryou-row{gap:8px}
       .foryou-row>.foryou-main{gap:10px}
       .foryou-row .btn{padding:0 10px}
+      .foryou-tabs .chip{flex:1 1 auto;justify-content:center;padding-inline:4px;font-size:14px}
       .foryou-tabs+.foryou-split .foryou-head{display:none}
       .foryou-tabs+.foryou-split .foryou-head+.foryou-row{padding-top:0}
     }
@@ -2243,7 +2244,7 @@
     .lab-panel{border:1px solid var(--border-subtle);padding:16px;background:var(--surface-card);border-radius:16px;margin-bottom:16px}
     #lab-text{padding:13px 15px;border:1px solid var(--border-strong);background:var(--surface-putty);border-radius:10px;width:100%;font-size:16px;color:var(--ink)}
     #lab-text{min-height:170px;font:14px/1.5 var(--font-mono);resize:vertical}
-    #lab-results{margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+    #lab-results{margin-top:16px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
     .lab-group{--tone:var(--personal);--wash:var(--personal-soft);padding-right:14px}
     .lab-group+.lab-group{--tone:var(--community);--wash:var(--community-soft);padding:0 0 0 14px;border-left:1px solid var(--border-subtle)}
     .lab-group h3{display:flex;align-items:center;gap:8px;margin:0 0 6px;padding:4px 10px 8px;font-size:15px;font-weight:600}
@@ -2258,7 +2259,7 @@
     #lab-results button .lab-name,#lab-results small{min-width:0;flex-shrink:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
     #lab-results small{margin-left:auto;font-size:12px;color:var(--ink-secondary);max-width:38%;text-align:right}
     @media(max-width:700px){
-      #lab-results{grid-template-columns:minmax(0,1fr)}
+      #lab-results{grid-auto-flow:row}
       .lab-group{padding:0}
       .lab-group+.lab-group{border-left:0;border-top:1px solid var(--border-subtle);margin-top:12px;padding:12px 0 0}
       .lab-matches{max-height:23vh}
@@ -2289,7 +2290,7 @@
   <script defer src="anatomy-workflows.js?v=purpose1"></script>
   <script defer src="anatomy-instant.js?v=5"></script>
   <link rel="stylesheet" href="anatomy-interactions.css?v=e2de4e569a">
-  <script defer src="anatomy-official.js?v=7"></script>
+  <script defer src="anatomy-official.js?v=8"></script>
   <script defer src="anatomy-official-data.js?v=8"></script>
   <script defer src="anatomy-interactions.js?v=official6"></script>
   <script defer src="anatomy-home.js?v=pixel1"></script>
@@ -3980,7 +3981,8 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
       }
 
       let savedProfile = null;
-      let savedLang = 'vi';
+      // First visit: Vietnamese for a Vietnamese browser or time zone, English for everyone else.
+      let savedLang = [...(navigator.languages || []), navigator.language || ''].some((l) => /^vi\b/i.test(l)) || /Ho_Chi_Minh|Saigon/.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? 'vi' : 'en';
       try {
         savedProfile = normalizeSavedProfile(JSON.parse(localStorage.getItem('stackbook_profile_v1') || 'null'));
         const l = localStorage.getItem('stackbook_lang_v1');
@@ -4007,7 +4009,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         cMod: 'All',
         cPlatform: 'All',
         cScan: 'all',
-        cSort: 'stars',
+        cSort: savedProfile ? 'recommended' : 'stars',
         cLimit: 60,
         cHideCovered: false,
         cFiltersOpen: false,
@@ -4602,9 +4604,10 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         }
         updateFavicon();
       }
-      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        state.theme = 'dark';
-      }
+      // Your own choice first, then the system's.
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem('stackbook_theme_v1'); } catch (_) {}
+      if (savedTheme ? savedTheme === 'dark' : window.matchMedia?.('(prefers-color-scheme: dark)').matches) state.theme = 'dark';
 
       function updateNavCta() {
         const cta = document.getElementById('nav-cta');
@@ -4793,7 +4796,10 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         });
       });
 
-      themeBtn.addEventListener('click', () => applyTheme(state.theme === 'dark' ? 'light' : 'dark'));
+      themeBtn.addEventListener('click', () => {
+        applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+        try { localStorage.setItem('stackbook_theme_v1', state.theme); } catch (_) {}
+      });
 
       // Addresses: #personal, #anatomy/…, #skill/<id> for one Community skill, nothing for Community itself.
       const skillRoute = (s) => '#skill/' + encodeURI(s.id.replace(/^community:/, '')).replace(/#/g, '%23');
@@ -5238,6 +5244,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         document.getElementById('banner-edit-ob').addEventListener('click', () => openOnboarding(1));
         document.getElementById('banner-clear-ob').addEventListener('click', () => {
           saveProfile(null);
+          if (state.cSort === 'recommended') document.getElementById('comm-sort').value = state.cSort = 'stars';
           renderCommunity();
           showToast(t('toastProfileCleared'));
         });
@@ -5761,18 +5768,20 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
       const withUsage = (list, counts, key) => list.map((x) => counts && Object.hasOwn(counts, x[key]) && Array.isArray(counts[x[key]]) ? { ...x, uses: counts[x[key]][0], last: counts[x[key]][1] } : x);
       const usageOf = (x) => Number.isFinite(x.uses) ? { uses: x.uses, last: Number(x.last) || 0, added: Number(x.added) || 0 } : {};
       function normalizePersonal(item) {
-        const plugin = item.plugin || 'personal', what = item.what || item.description || '', when = item.when || '';
+        // The file can be hand-made: anything that is not text becomes text, or is dropped from a list.
+        const text = (v) => v == null ? '' : String(v), texts = (v) => Array.isArray(v) ? v.filter((x) => typeof x === 'string') : [];
+        const plugin = text(item.plugin) || 'personal', what = text(item.what || item.description), when = text(item.when);
         return {
-          id: item.id || (plugin + ':' + item.name),
+          id: text(item.id) || (plugin + ':' + item.name),
           name: item.name,
           plugin,
-          description: item.description || item.what || '',
+          description: text(item.description || item.what),
           what,
           when,
           job: guessJob(item.name, what, when, plugin),
-          platforms: Array.isArray(item.platforms) ? item.platforms : [],
+          platforms: texts(item.platforms),
           scan: item.scan || 'unscanned',
-          overlaps: Array.isArray(item.overlaps) ? item.overlaps : [],
+          overlaps: texts(item.overlaps),
           alike: item.alike && typeof item.alike === 'object' ? item.alike : {},
           tokens: Number(item.tokens) || 0,
           listed: item.listed !== false,
@@ -7559,6 +7568,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         loading.hidden=true;
         const route=location.hash;
         if(route==='#personal'||route==='#community'){switchSection(route.slice(1));return}
+        if(route.startsWith('#sb='))return openHandbookFromLink();
         if(route.startsWith('#skill/'))return openSkillRoute(route);
         if(route!=='#anatomy'&&!route.startsWith('#anatomy/'))return;
         if(route==='#anatomy'){switchSection('anatomy');return}
@@ -7587,7 +7597,6 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
       // /stackbook opens the site with the handbook in the URL fragment (#sb=<gzip + base64url JSON>).
       // The fragment never reaches the server: it is read here, imported like a dropped file, then cleared.
       async function openHandbookFromLink() {
-        if (!location.hash.startsWith('#sb=')) return;
         const b64 = location.hash.slice(4).replace(/-/g, '+').replace(/_/g, '/');
         history.replaceState(null, '', location.pathname + location.search);
         try {
@@ -7597,7 +7606,6 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
           parseImportedHandbook(new File([text], 'stackbook.json', { type: 'application/json' }));
         } catch (_) { showToast(SETUP_TEXT[state.lang].error); }
       }
-      openHandbookFromLink();
     })();
   </script>
 <script data-goatcounter="https://phathropic.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
