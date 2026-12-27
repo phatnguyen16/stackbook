@@ -1,85 +1,85 @@
 {
-  "updatedAt": "2026-12-24T18:12:02.849232+07:00",
+  "updatedAt": "2026-12-28T04:25:35.636839+07:00",
   "repos": [
     {
-      "repo": "lymvista/DeskDive",
-      "stars": 6004,
-      "gain": 4639,
-      "sinceCreation": true,
-      "created": "2026-12-15",
-      "about": "Native Rust alternative to OpenAI Skydive (~14-17 MB) for Linux, macOS & Windows. <6 ms capture, instant takeover, zero telemetry, DeepSeek/Ollama/any model + M"
+      "repo": "pingdotgg/t3code",
+      "stars": 114143,
+      "gain": 7630,
+      "sinceCreation": false,
+      "created": "2026-02-08",
+      "about": "The best way to control Claude Code, Codex and more from any computer or phone"
     },
     {
-      "repo": "doorlessai/explainer-video",
-      "stars": 6002,
-      "gain": 2336,
-      "sinceCreation": true,
-      "created": "2026-12-06",
-      "about": "Recreate the visual styles of 100+ viral YouTube 3D & animation channels (Vox, Kurzgesagt, Fern, 3Blue1Brown & more) in pure Three.js & Canvas code — $0 AI vide"
+      "repo": "morluto/rea",
+      "stars": 512636,
+      "gain": 6602,
+      "sinceCreation": false,
+      "created": "2026-04-14",
+      "about": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools"
     },
     {
-      "repo": "Misakago/langcore-live2d-studio",
-      "stars": 4004,
-      "gain": 1874,
-      "sinceCreation": true,
-      "created": "2026-12-09",
-      "about": "LangCore Live2D Studio · 语核酱公益站 · 开源 WebGL2 动画与本地面捕工作台"
+      "repo": "Panniantong/Agent-Reach",
+      "stars": 126499,
+      "gain": 5635,
+      "sinceCreation": false,
+      "created": "2026-02-24",
+      "about": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees."
     },
     {
-      "repo": "nexu-io/opengame",
-      "stars": 7583,
-      "gain": 1829,
-      "sinceCreation": true,
-      "created": "2026-11-25",
-      "about": "The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. P"
-    },
-    {
-      "repo": "nexu-io/opentv",
-      "stars": 2413,
-      "gain": 1728,
-      "sinceCreation": true,
-      "created": "2026-12-14",
-      "about": "🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents ("
+      "repo": "Leonxlnx/cinetic",
+      "stars": 14314,
+      "gain": 4999,
+      "sinceCreation": false,
+      "created": "2026-09-28",
+      "about": "Cinematic launch films and motion design from code, directed by your coding agent."
     },
     {
       "repo": "NVlabs/nanolize",
-      "stars": 2271,
-      "gain": 803,
-      "sinceCreation": true,
+      "stars": 4037,
+      "gain": 3388,
+      "sinceCreation": false,
       "created": "2026-12-04",
-      "about": "Start nano. Stay nano. https://discord.com/invite/dfVuTAB4GD"
+      "about": "Start nano. Stay nano. Nano code2video. https://discord.com/invite/dfVuTAB4GD"
     },
     {
-      "repo": "O2eg/prompt-and-agent-engineering",
-      "stars": 1431,
-      "gain": 739,
-      "sinceCreation": true,
-      "created": "2026-12-10",
-      "about": "A practical guide to prompt engineering and agentic software development, from writing and evaluating prompts to guiding coding agents with specs, project instr"
+      "repo": "alibaba/open-code-review",
+      "stars": 62129,
+      "gain": 3120,
+      "sinceCreation": false,
+      "created": "2026-05-18",
+      "about": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comment"
     },
     {
-      "repo": "maobao-ai/banana3-25d-parallax",
-      "stars": 1402,
-      "gain": 664,
-      "sinceCreation": true,
-      "created": "2026-12-09",
-      "about": "Turn ONE flat image into a 60fps 2.5D parallax reel with Nano Banana 3 native RGBA layers, Original Pixel Grafting (SSIM-verified), 6.3x multiprocess renderer &"
+      "repo": "doorlessai/stickman-video-director",
+      "stars": 14758,
+      "gain": 2394,
+      "sinceCreation": false,
+      "created": "2026-08-03",
+      "about": "AI Agent Skill (Claude Code, Codex & more): Turn any script into animated stickman videos for faceless YouTube, Shorts & TikTok. 20+ styles with voiceover, capt"
     },
     {
-      "repo": "A7s-AI/a7s-builder",
-      "stars": 861,
-      "gain": 614,
-      "sinceCreation": true,
-      "created": "2026-12-14",
-      "about": "Wish-driven coding for production-grade products — Agent-native full-stack builder for Cloudflare Workers, D1, R2, payments & A7s Analytics. (MIT)"
+      "repo": "lemomo-ai/lemo-opuscar",
+      "stars": 33869,
+      "gain": 2376,
+      "sinceCreation": false,
+      "created": "2026-09-26",
+      "about": "A toolbox of film styles made in code for Claude Code: 99 ready to use, and your own. Each style is a style prompt plus a demo film made entirely in code by Cla"
     },
     {
-      "repo": "flowith-ai/awesome-gpt-6.3-astra",
-      "stars": 1020,
-      "gain": 578,
-      "sinceCreation": true,
-      "created": "2026-12-12",
-      "about": "2,908 things people made with GPT-6.3 Astra on X, with covers, MP4s and how they were made, plus 46 resources. Updated as new works appear. Agents can search it"
+      "repo": "Leonxlnx/taste-skill",
+      "stars": 134201,
+      "gain": 2333,
+      "sinceCreation": false,
+      "created": "2026-02-19",
+      "about": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages"
+    },
+    {
+      "repo": "doorlessai/explainer-video",
+      "stars": 7085,
+      "gain": 2265,
+      "sinceCreation": false,
+      "created": "2026-12-06",
+      "about": "Recreate the visual styles of 100+ viral YouTube 3D & animation channels (Vox, Kurzgesagt, Fern, 3Blue1Brown & more) in pure Three.js & Canvas code — $0 AI vide"
     }
   ]
 }
