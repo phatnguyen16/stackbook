@@ -1218,7 +1218,7 @@ window.anatomyVI=(text,name)=>{
 };
 // Hand-written Vietnamese, fetched once: section headings, and one line for each skill inside a collection.
 let hand;
-window.anatomyVietnamese=()=>hand??=fetch('anatomy-vi.json?v=2').then(r=>{
+window.anatomyVietnamese=()=>hand??=fetch('anatomy-vi.json?v=3').then(r=>{
  if(!r.ok)throw Error('translation file');
  return r.json();
 }).then(d=>{window.anatomyHeads=d.heads;return d.skills}).catch(()=>{hand=null;return null});

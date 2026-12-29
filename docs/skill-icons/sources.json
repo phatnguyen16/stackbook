@@ -39,6 +39,16 @@
     "kind": "author",
     "source": "https://avatars.githubusercontent.com/u/223140489?s=120&v=4"
   },
+  "alchaincyf/huashu-design": {
+    "file": "art-alchaincyf__huashu-design.png",
+    "kind": "project",
+    "source": "https://github.com/alchaincyf/huashu-design/releases/download/v4.1.0/case-4.1-met.gif"
+  },
+  "alibaba/open-code-review": {
+    "file": "art-alibaba__open-code-review.png",
+    "kind": "project",
+    "source": "https://raw.githubusercontent.com/alibaba/open-code-review/16ca10430d0ea2a283326e67af4ff7ee0ba1c718/imgs/logo-core.svg"
+  },
   "amplitude/mcp-marketplace": {
     "file": "av-amplitude.png",
     "kind": "organization",
@@ -144,6 +154,11 @@
     "kind": "organization",
     "source": "https://avatars.githubusercontent.com/u/258027507?s=120&v=4"
   },
+  "clerk/skills": {
+    "file": "av-clerk.png",
+    "kind": "organization",
+    "source": "https://avatars.githubusercontent.com/u/49538330?s=120&v=4"
+  },
   "cloudflare/security-audit-skill": {
     "file": "av-cloudflare.jpg",
     "kind": "organization",
@@ -173,6 +188,11 @@
     "file": "av-coreyhaines31.jpg",
     "kind": "author",
     "source": "https://avatars.githubusercontent.com/u/34802794?s=120&v=4"
+  },
+  "currents-dev/playwright-best-practices-skill": {
+    "file": "av-currents-dev.png",
+    "kind": "organization",
+    "source": "https://avatars.githubusercontent.com/u/81007196?s=120&v=4"
   },
   "czlonkowski/n8n-skills": {
     "file": "art-czlonkowski__n8n-skills.png",
@@ -204,6 +224,16 @@
     "kind": "organization",
     "source": "https://avatars.githubusercontent.com/u/116197983?s=120&v=4"
   },
+  "doorlessai/explainer-video": {
+    "file": "art-doorlessai__explainer-video.png",
+    "kind": "project",
+    "source": "https://doorlessai.github.io/explainer-video/cards/kurzgesagt-cosmos.webp"
+  },
+  "doorlessai/stickman-video-director": {
+    "file": "art-doorlessai__stickman-video-director.png",
+    "kind": "project",
+    "source": "https://cdn.jsdelivr.net/gh/doorlessai/stickman-video-director@fa0a68d1ccf9fd057230abab2af832f768debe86/assets/readme/previews/b1-minimal-handdrawn.gif"
+  },
   "ecliptic-ai/skills": {
     "file": "av-ecliptic-ai.jpg",
     "kind": "organization",
@@ -233,6 +263,11 @@
     "file": "av-ericosiu.jpg",
     "kind": "author",
     "source": "https://avatars.githubusercontent.com/u/2354382?s=120&v=4"
+  },
+  "expo/skills": {
+    "file": "av-expo.png",
+    "kind": "organization",
+    "source": "https://avatars.githubusercontent.com/u/12504344?s=120&v=4"
   },
   "fabriqaai/ffmpeg-analyse-video-skill": {
     "file": "av-fabriqaai.png",
@@ -294,6 +329,11 @@
     "kind": "project",
     "source": "https://raw.githubusercontent.com/greensock/gsap-skills/main/assets/gsap-icon-square.svg"
   },
+  "herdrdev/herdr": {
+    "file": "art-herdrdev__herdr.png",
+    "kind": "project",
+    "source": "https://raw.githubusercontent.com/herdrdev/herdr/fc0f99a5c54e40e60270c4f91c20ebaef03bb924/assets/logo.png"
+  },
   "heygen-com/hyperframes": {
     "file": "art-heygen-com__hyperframes.png",
     "kind": "project",
@@ -354,6 +394,16 @@
     "kind": "organization",
     "source": "https://avatars.githubusercontent.com/u/137005411?v=4"
   },
+  "inhotel-io/govisit-toolkit": {
+    "file": "art-inhotel-io__govisit-toolkit.svg",
+    "kind": "project",
+    "source": "https://raw.githubusercontent.com/inhotel-io/govisit-toolkit/main/config/plugin-icons/govisit.svg"
+  },
+  "insforge/insforge-skills": {
+    "file": "av-insforge.png",
+    "kind": "organization",
+    "source": "https://avatars.githubusercontent.com/u/198419463?s=120&v=4"
+  },
   "intellectronica/agent-skills": {
     "file": "av-intellectronica.jpg",
     "kind": "author",
@@ -365,6 +415,11 @@
     "source": "https://avatars.githubusercontent.com/u/196724947?s=120&v=4"
   },
   "jakubkrehel/make-interfaces-feel-better": {
+    "file": "art-jakubkrehel__make-interfaces-feel-better.png",
+    "kind": "project",
+    "source": "https://ho1jr3x2dcwdu3t5.public.blob.vercel-storage.com/og-readme.png"
+  },
+  "jakubkrehel/skills": {
     "file": "art-jakubkrehel__make-interfaces-feel-better.png",
     "kind": "project",
     "source": "https://ho1jr3x2dcwdu3t5.public.blob.vercel-storage.com/og-readme.png"
@@ -409,6 +464,21 @@
     "kind": "project",
     "source": "https://raw.githubusercontent.com/leadmagic/gtm-skills/main/assets/leadmagic.svg"
   },
+  "lemomo-ai/lemo-opuscar": {
+    "file": "art-lemomo-ai__lemo-opuscar.png",
+    "kind": "project",
+    "source": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/docs/readme/cover-en.webp"
+  },
+  "leonxlnx/cinetic": {
+    "file": "art-leonxlnx__cinetic.png",
+    "kind": "project",
+    "source": "https://raw.githubusercontent.com/Leonxlnx/cinetic/media/cinetic-v3.1-launch.gif"
+  },
+  "leonxlnx/taste-skill": {
+    "file": "art-leonxlnx__taste-skill.png",
+    "kind": "project",
+    "source": "https://raw.githubusercontent.com/leonxlnx/taste-skill/033b4aa63209158a6a8dd90c8a20bc2e782efbca/assets/taste-skill-wordmark.png"
+  },
   "liamrjohnston/remotion-motion-graphics-skill": {
     "file": "av-liamrjohnston.png",
     "kind": "author",
@@ -429,10 +499,20 @@
     "kind": "project",
     "source": "https://raw.githubusercontent.com/mankidev/antialgorithm/main/.claude-plugin/icon.png"
   },
+  "mastra-ai/skills": {
+    "file": "av-mastra-ai.png",
+    "kind": "organization",
+    "source": "https://avatars.githubusercontent.com/u/149120496?s=120&v=4"
+  },
   "mattpocock/skills": {
     "file": "art-mattpocock__skills.png",
     "kind": "project",
     "source": "https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skills-repo-dark_2x.png"
+  },
+  "mcollina/skills": {
+    "file": "av-mcollina.png",
+    "kind": "author",
+    "source": "https://avatars.githubusercontent.com/u/52195?s=120&v=4"
   },
   "melvynx/video-agent-skills": {
     "file": "av-melvynx.png",
@@ -443,6 +523,16 @@
     "file": "art-mengto__skills.png",
     "kind": "project",
     "source": "https://raw.githubusercontent.com/mengto/skills/main/assets/landing-page-skills.gif"
+  },
+  "microsoft/azure-skills": {
+    "file": "av-azure.png",
+    "kind": "organization",
+    "source": "https://avatars.githubusercontent.com/u/6844498?s=120&v=4"
+  },
+  "microsoft/playwright-cli": {
+    "file": "av-microsoft.png",
+    "kind": "organization",
+    "source": "https://avatars.githubusercontent.com/u/6154722?s=120&v=4"
   },
   "miemieeeee/comfyui-agent-skill": {
     "file": "av-miemieeeee.png",
@@ -464,6 +554,16 @@
     "kind": "project",
     "source": "https://raw.githubusercontent.com/moh4696/cinematic-skill/main/examples/film-cold-open.webp"
   },
+  "momentic-ai/skills": {
+    "file": "av-momentic-ai.png",
+    "kind": "organization",
+    "source": "https://avatars.githubusercontent.com/u/139182344?s=120&v=4"
+  },
+  "msmps/opentui-skill": {
+    "file": "av-msmps.png",
+    "kind": "author",
+    "source": "https://avatars.githubusercontent.com/u/7691252?s=120&v=4"
+  },
   "mvanhorn/last30days-skill": {
     "file": "art-mvanhorn__last30days-skill.svg",
     "kind": "project",
@@ -473,6 +573,11 @@
     "file": "art-nateherkai__herk-edit-kit.png",
     "kind": "project",
     "source": "https://raw.githubusercontent.com/nateherkai/herk-edit-kit/main/assets/AIS%20Logo%20PNG.png"
+  },
+  "neondatabase/agent-skills": {
+    "file": "av-neondatabase.png",
+    "kind": "organization",
+    "source": "https://avatars.githubusercontent.com/u/77690634?s=120&v=4"
   },
   "nexscope-ai/amazon-skills": {
     "file": "av-nexscope-ai.png",
@@ -504,6 +609,11 @@
     "kind": "project",
     "source": "https://i.postimg.cc/kG03s7tk/prompt-banner.png"
   },
+  "nrwl/nx-ai-agents-config": {
+    "file": "av-nrwl.png",
+    "kind": "organization",
+    "source": "https://avatars.githubusercontent.com/u/23692104?s=120&v=4"
+  },
   "nutlope/hallmark": {
     "file": "art-nutlope__hallmark.png",
     "kind": "project",
@@ -513,6 +623,11 @@
     "file": "av-nvidia.png",
     "kind": "organization",
     "source": "https://avatars.githubusercontent.com/u/1728152?v=4"
+  },
+  "nvlabs/nanolize": {
+    "file": "art-nvlabs__nanolize.png",
+    "kind": "project",
+    "source": "https://raw.githubusercontent.com/NVlabs/nanolize/82b711c13474cb7e7c73ccc76e930b30c938353e/docs/assets/readme/hero/banner-compact-v3.svg"
   },
   "obra/superpowers": {
     "file": "art-obra__superpowers.png",
@@ -528,6 +643,11 @@
     "file": "art-openmontageinc__openmontage.svg",
     "kind": "project",
     "source": "https://raw.githubusercontent.com/OpenMontageInc/OpenMontage/main/assets/monty-light.svg"
+  },
+  "panniantong/agent-reach": {
+    "file": "art-panniantong__agent-reach.png",
+    "kind": "project",
+    "source": "https://raw.githubusercontent.com/Panniantong/Agent-Reach/6b0b283ef90c6078ba1e49d84bfd8b1b24b05722/docs/assets/logo-1.png"
   },
   "pbakaus/impeccable": {
     "file": "art-pbakaus__impeccable.png",
@@ -564,10 +684,20 @@
     "kind": "project",
     "source": "https://raw.githubusercontent.com/renezander030/capcut-cli/master/media/og-card.png"
   },
+  "resciencelab/opc-skills": {
+    "file": "av-resciencelab.png",
+    "kind": "organization",
+    "source": "https://avatars.githubusercontent.com/u/216806946?s=120&v=4"
+  },
   "rinnguyens/vnlogos": {
     "file": "art-rinnguyens__vnlogos.png",
     "kind": "project",
     "source": "https://raw.githubusercontent.com/rinnguyens/vnlogos/main/.github/readme/drum-512.png"
+  },
+  "runcomfy-com/skills": {
+    "file": "art-runcomfy-com__skills.png",
+    "kind": "project",
+    "source": "https://raw.githubusercontent.com/runcomfy-com/skills/main/plugins/runcomfy/assets/logo.png"
   },
   "runwayml/runway-studio-skills": {
     "file": "av-runwayml.png",
@@ -604,6 +734,11 @@
     "kind": "organization",
     "source": "https://avatars.githubusercontent.com/u/34724717?s=120&v=4"
   },
+  "sleekdotdesign/agent-skills": {
+    "file": "art-sleekdotdesign__agent-skills.png",
+    "kind": "project",
+    "source": "https://raw.githubusercontent.com/sleekdotdesign/agent-skills/main/assets/hero.png"
+  },
   "smixs/visual-skills": {
     "file": "art-smixs__visual-skills.png",
     "kind": "project",
@@ -614,10 +749,20 @@
     "kind": "organization",
     "source": "https://avatars.githubusercontent.com/u/305020074?s=120&v=4"
   },
+  "solana-foundation/solana-dev-skill": {
+    "file": "av-solana-foundation.png",
+    "kind": "organization",
+    "source": "https://avatars.githubusercontent.com/u/58729655?s=120&v=4"
+  },
   "sonilo-ai/skills": {
     "file": "art-sonilo-ai__skills.png",
     "kind": "project",
     "source": "https://raw.githubusercontent.com/sonilo-ai/skills/main/assets/logo.png"
+  },
+  "spillwavesolutions/design-doc-mermaid": {
+    "file": "av-spillwavesolutions.png",
+    "kind": "organization",
+    "source": "https://avatars.githubusercontent.com/u/195786054?s=120&v=4"
   },
   "squirrelscan/skills": {
     "file": "av-squirrelscan.png",
@@ -669,6 +814,11 @@
     "kind": "organization",
     "source": "https://avatars.githubusercontent.com/u/74496113?s=120&v=4"
   },
+  "typesafe-ai/skills": {
+    "file": "av-typesafe-ai.png",
+    "kind": "organization",
+    "source": "https://avatars.githubusercontent.com/u/171090879?s=120&v=4"
+  },
   "uditakhourii/adhd": {
     "file": "av-uditakhourii.png",
     "kind": "author",
@@ -678,6 +828,11 @@
     "file": "art-uizze__uizze.png",
     "kind": "project",
     "source": "https://uizze.com/brand/icons/uizze-web-app-icon-192x192.png"
+  },
+  "useosint/skills": {
+    "file": "av-useosint.png",
+    "kind": "author",
+    "source": "https://avatars.githubusercontent.com/u/320472618?s=120&v=4"
   },
   "veniceai/skills": {
     "file": "art-veniceai__skills.png",
@@ -698,6 +853,16 @@
     "file": "av-vercel-labs.png",
     "kind": "organization",
     "source": "https://avatars.githubusercontent.com/u/108547162?s=120&v=4"
+  },
+  "vercel/ai": {
+    "file": "av-vercel.png",
+    "kind": "organization",
+    "source": "https://avatars.githubusercontent.com/u/14985020?s=120&v=4"
+  },
+  "vercel/turborepo": {
+    "file": "av-vercel.png",
+    "kind": "organization",
+    "source": "https://avatars.githubusercontent.com/u/14985020?s=120&v=4"
   },
   "video-db/skills": {
     "file": "av-video-db.png",
@@ -748,20 +913,5 @@
     "file": "av-zc277584121.jpg",
     "kind": "author",
     "source": "https://avatars.githubusercontent.com/u/17022025?s=120&v=4"
-  },
-  "runcomfy-com/skills": {
-    "file": "art-runcomfy-com__skills.png",
-    "kind": "project",
-    "source": "https://raw.githubusercontent.com/runcomfy-com/skills/main/plugins/runcomfy/assets/logo.png"
-  },
-  "sleekdotdesign/agent-skills": {
-    "file": "art-sleekdotdesign__agent-skills.png",
-    "kind": "project",
-    "source": "https://raw.githubusercontent.com/sleekdotdesign/agent-skills/main/assets/hero.png"
-  },
-  "inhotel-io/govisit-toolkit": {
-    "file": "art-inhotel-io__govisit-toolkit.svg",
-    "kind": "project",
-    "source": "https://raw.githubusercontent.com/inhotel-io/govisit-toolkit/main/config/plugin-icons/govisit.svg"
   }
 }

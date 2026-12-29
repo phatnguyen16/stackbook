@@ -4117,5 +4117,1066 @@
 "repo": "openai/skills",
 "file": "skills/.system/skill-installer/SKILL.md",
 "whatVi": "Cài skill cho Codex từ danh sách hoặc repo GitHub."
+},
+{
+"repo": "google/skills",
+"file": "skills/identity/dpop-adoption/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/identity/sign-in-with-google-web/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/developers/migrate-to-rust/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/developers/gerrit-code-review/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "plugins/cloud/google-cloud-developer/skills/finding-google-skills/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "plugins/cloud/google-cloud-developer/skills/retrieving-developer-knowledge/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/platform-devices/litert-google-tensor/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "plugins/cloud/google-cloud-developer/skills/google-cloud-recipe-onboarding/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/developer-device-platform-device-run/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-cluster-creation/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cloud-solution-architecture/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/bigquery-bigframes/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-workload-scaling-troubleshooting/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cloud-solution-agentic-ai-bidirectional-streaming/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/cloud-monitoring-notification-channels-configuration/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cloud-solution-agentic-ai-borderless-data-lakehouse/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cloud-filestore-nfs-browser/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/secops-logging-best-practices/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/mldiagnostics-byo-profile/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-statefulset-without-probes/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cloud-filestore-auditing/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/agent-platform-alert-configuration/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-manifest-generation/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/cloud-run-basics/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cloud-scc-remediation/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/servicehealth-incident-correlation/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/spanner-relational-to-graph/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/bigquery-migration-metadata-extractor/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-upgrades/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cloud-waf-operational-excellence/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cloud-waf-sustainability/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/assured-workloads-basics/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/agent-platform-tuning/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/iam-helper-for-policy-simulator/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/compute-vm-creation/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cloud-solution-build-deploy-agents/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cloud-storage-basics/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/mldiagnostics-profile-capture/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/cloud-logging-cross-project-configuration/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/agent-platform-tuning-management/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-ai-troubleshooting-tpu-mxla-hang/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "plugins/cloud/google-cloud-developer/skills/google-cloud-recipe-auth/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/bigquery-ai-ml/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-platform-security/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/agent-platform-agent-registry/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/application-integration-authoring/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/firebase-basics/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-multitenancy/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/iam-helper-for-privileged-access-management/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/compute-future-reservations/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/bigtable-basics/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-workload-troubleshooting/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/agent-platform-architecture/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/agent-platform-autorater-customization/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-storage/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-kueue-troubleshooting/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/cloud-monitoring-promql-query/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/bigquery-migration-data-exporter/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-productionize/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/api-gateway-openapi-spec-authoring/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-networking/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-ai-troubleshooting-tpu-partition-overlap/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-observability/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/bigquery-optimization/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/agent-platform-rag-engine-management/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cloud-slo-alert-configuration/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cloud-global-frontend-configuration/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/agent-platform-model-registry/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/managed-airflow-dag-troubleshooting/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/graph-flow-gnn/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/integration-connectors-network-troubleshooting/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/api-gateway-troubleshooting/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-alert-configuration/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/bigquery-migration-data-loader/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/mldiagnostics-infra-setup/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gemini-api/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/iap-agent-platform-troubleshooting/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/cloud-sql-basics/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/cloud-databases-onboarding/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cloud-storage-bucket-architect/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-app-onboarding/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/application-integration-troubleshooting/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/bigquery-migration-sql-translator/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/compute-host-events-troubleshooting/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/application-integration-basics/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cloud-solution-agentic-analytics-spark-knowledge-catalog/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cloud-recipe-foundation-builder/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/workload-manager-basics/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/assuredworkloads-frameworks-navigator/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cloud-filestore-log-troubleshooting/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cloud-solution-graph-ml/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/assuredworkloads-frameworks-author/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cloud-scc-query/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/compute-log-troubleshooting/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/iam-helper-for-troubleshooting/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/secops-detection-engineering/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/bigquery-troubleshooting/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/spanner-graph-query-tuning/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cloud-waf-security/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cicd-release-orchestration/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cloud-waf-reliability/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cicd-pipeline-design/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/agent-platform-prompt-management/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/developing-genkit-dart/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/secops-cases/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/managed-airflow-dag-authoring/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cloud-solution-guided-gke-ai-migration/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cloud-waf-performance-optimization/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/cloud-monitoring-list-time-series-request/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/dbt-sf-to-bq-translator/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/agent-platform-access-audit/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/bigquery-search/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-agents-cli-onboarding/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-inference/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/agent-platform-inference/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/compute-mig-autoscaling-troubleshooting/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-ai-troubleshooting-tpu-reservation-stockout/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/apigee-agent-gateway-governance/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/api-gateway-mcp-server/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/developer-device-platform-device-streaming/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cloud-storage-diagnostic/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cloud-solution-hybrid-search-alloydb/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/datalineage-bigquery-asset-impact-analysis/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cicd-deploy/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cicd-terraform/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-ai-troubleshooting-tpu-slice-mig-stuck-updating/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-ai-troubleshooting-handle-disruption-gpu-tpu/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/spanner-basics/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/alloydb-basics/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-golden-path/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-node-notready/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/developing-genkit-go/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-workload-security/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/agent-platform-eval-flywheel/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cloud-filestore-autoscale/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/api-gateway-backend-security-and-rate-limiting/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/cloud-trace-querying/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/application-design-center-design-deploy/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/cloud-monitoring-metric-selection/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-reliability/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/earth-engine-basics/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cloud-release-radar/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/bigquery-basics/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-ai-troubleshooting-jobset-interruption/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/agent-platform-troubleshooting/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gemini-interactions-api/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/cloud-monitoring-alert-configuration/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/cloud-armor-crs-rule-upgrader/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/datalineage-summary/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-cost-analysis/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/cloud-operator-setup/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/agent-platform-skill-registry/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-ai-troubleshooting-tpu-vbar-oom/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/compute-resource-availability-troubleshooting/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/assuredworkloads-environment-assessor/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-ai-troubleshooting-tpu-metrics-monitoring/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/assuredworkloads-violation-remediation/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/integration-connectors-troubleshooting/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/agent-platform-migrate-from-ai-studio/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-cost-optimization/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/secops-hunt/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/managed-airflow-migrations/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cloud-waf-cost-optimization/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/detection-engineering-coverage-evaluation/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-backup-dr/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/bigquery-observability/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/cloud-operator-share-context/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/cloud-build-basics/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cloud-solution-n-tier-serverless-web-app/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-workload-identity/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-ai-troubleshooting-tpu-vm-repair-stuck/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/compute-mig-healthcheck-troubleshooting/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/developing-genkit-js/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-compute-classes/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/secops-siem-data-architecture/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/iam-helper-for-policy-management/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-custom-golden-image-discovery/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/secops-triage/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/mldiagnostics-mlrun-discovery/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/cloud-logging-configuration-basics/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/agent-platform-endpoint-management/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "plugins/cloud/google-cloud-developer/skills/gcloud/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/pathways-workload/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/bigquery-migration-validator/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/cloud-logging-finops/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/compute-on-demand-reservations/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cloud-solution-rag-enterprise-search-gke-sqldb/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-basics/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-capacity-triage/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cloud-storage-fuse/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-ai-troubleshooting-tpu-performance-degradation/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/cloud-logging-query-generation/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gemini-live-api/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/cloud-run-alert-configuration/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/cloud-monitoring-chart-generation/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cloud-solution-event-driven-decoupling/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/cloud-monitoring-metric-anomaly/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gemini-agents-api/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-storage-troubleshooting/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/spanner-graph-schema-best-practices/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/iam-helper-for-code-aware-access/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-ai-troubleshooting-tpu-dynamic-slices-monitoring/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/developing-genkit-python/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cloud-solution-telco-dtwin-readiness/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/agent-platform-deploy/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-unprotected-statefulset/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/managed-airflow-recommendations/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cloud-solution-multi-agent-security/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/cloud-operator-admin-setup/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/compute-spot-capacity-advice/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/cloud-operator/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-ai-troubleshooting-node-unresponsive-timeout/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-batch-hpc/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/cloud-network-insights/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/google-cloud-networking-observability/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/secops-investigate/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-service-networking/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-cluster-autoscaler/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/gke-workload-scaling/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/cloud/bigquery-udfs/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/analytics/google-analytics-admin-api-basics/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/analytics/google-analytics-data-api-basics/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/ads/ima-sdk-client-side/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/ads/google-mobile-ads-banner/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/ads/google-publisher-tag-migrate-to-setconfig/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/ads/google-mobile-ads-android-migrate-to-next-gen/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/ads/google-mobile-ads-validate/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/ads/data-manager-api-event-ingestion/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/ads/ima-dai-sdk/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/ads/google-mobile-ads-interstitial/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/ads/google-mobile-ads-get-started/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/ads/data-manager-api-setup/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/ads/google-ads-api-quickstart/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/ads/google-ads-api-mcp-setup/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/ads/google-ads-ios-app-promotion-developer/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/ads/google-ads-api-account-diagnostics/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/ads/google-mobile-ads-rewarded/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/ads/data-manager-api-audience-ingestion/SKILL.md"
+},
+{
+"repo": "google/skills",
+"file": "skills/ads/data-manager-api-troubleshooting/SKILL.md"
+},
+{
+"repo": "GoogleChrome/modern-web-guidance",
+"file": "skills/chrome-extensions/SKILL.md"
+},
+{
+"repo": "GoogleChrome/modern-web-guidance",
+"file": "skills/modern-web-guidance/SKILL.md"
+},
+{
+"repo": "google/agents-cli",
+"file": "skills/google-agents-cli-scaffold/SKILL.md"
+},
+{
+"repo": "google/agents-cli",
+"file": "skills/google-agents-cli-observability/SKILL.md"
+},
+{
+"repo": "google/agents-cli",
+"file": "skills/google-agents-cli-adk-code/SKILL.md"
+},
+{
+"repo": "google/agents-cli",
+"file": "skills/google-agents-cli-workflow/SKILL.md"
+},
+{
+"repo": "google/agents-cli",
+"file": "skills/google-agents-cli-eval/SKILL.md"
+},
+{
+"repo": "google/agents-cli",
+"file": "skills/google-agents-cli-deploy/SKILL.md"
+},
+{
+"repo": "google/agents-cli",
+"file": "skills/google-agents-cli-publish/SKILL.md"
+},
+{
+"repo": "cel-expr/skills",
+"file": "skills/cel-conformance-testing/SKILL.md"
+},
+{
+"repo": "cel-expr/skills",
+"file": "skills/cel-debugging/SKILL.md"
+},
+{
+"repo": "cel-expr/skills",
+"file": "skills/cel-doc-generator/SKILL.md"
+},
+{
+"repo": "cel-expr/skills",
+"file": "skills/cel-optimize/SKILL.md"
+},
+{
+"repo": "cel-expr/skills",
+"file": "skills/cel-testing/SKILL.md"
+},
+{
+"repo": "cel-expr/skills",
+"file": "skills/cel-authoring/SKILL.md"
+},
+{
+"repo": "openai/skills",
+"file": "skills/.curated/define-goal/SKILL.md",
+"whatVi": "Biến ý định thành mục tiêu có thể kiểm chứng."
+},
+{
+"repo": "openai/skills",
+"file": "skills/.curated/figma-create-new-file/SKILL.md",
+"whatVi": "Tạo tệp thiết kế Figma hoặc bảng FigJam trống trong nhóm bạn chọn."
+},
+{
+"repo": "openai/skills",
+"file": "skills/.curated/cli-creator/SKILL.md",
+"whatVi": "Biến tài liệu của một dịch vụ thành công cụ dòng lệnh có hướng dẫn và kiểm thử."
+},
+{
+"repo": "huggingface/skills",
+"file": "skills/huggingface-datasets/SKILL.md",
+"whatVi": "Khám phá bộ dữ liệu trên Hugging Face, xem từng trang, tìm và lọc các dòng."
+},
+{
+"repo": "huggingface/skills",
+"file": "skills/huggingface-papers/SKILL.md",
+"whatVi": "Tìm bài nghiên cứu theo mã arXiv và đọc nội dung trên Hugging Face."
+},
+{
+"repo": "huggingface/skills",
+"file": "skills/huggingface-trackio/SKILL.md",
+"whatVi": "Theo dõi quá trình huấn luyện mô hình qua biểu đồ và cảnh báo."
+},
+{
+"repo": "googleworkspace/cli",
+"file": "skills/gws-calendar-agenda/SKILL.md",
+"whatVi": "Xem các cuộc hẹn sắp tới trên Google Calendar."
+},
+{
+"repo": "googleworkspace/cli",
+"file": "skills/gws-gmail-triage/SKILL.md",
+"whatVi": "Tóm tắt thư chưa đọc trong Gmail theo người gửi, tiêu đề và ngày."
+},
+{
+"repo": "google-gemini/gemini-skills",
+"file": "skills/gemini-embeddings-rag/SKILL.md",
+"whatVi": "Chọn cách tìm những đoạn tài liệu liên quan đến câu hỏi bằng Gemini."
 }
 ]

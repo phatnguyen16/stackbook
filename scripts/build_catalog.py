@@ -161,8 +161,9 @@ def main():
                 "path": f"{repo}/{sid}", "name": name, "repo": repo, "description": desc,
                 "installs": i.get("installs", 0), "official": bool(i.get("is_official")),
                 "scan": "review" if flagged else "unscanned",
-                "install": f"npx skills add https://github.com/{repo} --skill {sid}",
+                "install": f"npx skills add https://github.com/{repo}{' --full-depth' if i.get('fullDepth') else ''} --skill {name if i.get('whatVi') else sid}",
                 "url": f"https://github.com/{repo}",
+                **{k: i[k] for k in ("what", "whatVi", "job") if i.get(k)},  # our own words, kept next to the row
             })
         by_name = {x["name"].lower(): x for x in skills}
         def resolves(p):

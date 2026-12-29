@@ -649,5 +649,12 @@
  "workflow-automation/yeet": {
   "why": "copy",
   "keep": "gh:openai/skills/yeet"
+ },
+ "video/hyperframes": {
+  "why": "copy",
+  "keep": "gh:heygen-com/hyperframes/hyperframes"
+ },
+ "development/givagent": {
+  "why": "needs a third-party server that could not be checked"
  }
 }
