@@ -230,6 +230,8 @@ python3 scripts/update_repo_stars.py
 python3 scripts/update_trending.py
 ```
 
+Our own Vietnamese and English line for each repo on the board is in `scripts/data/trending-text.json`. The script names any repo that still needs one.
+
 **Refresh the mods:** `python3 scripts/update_mods.py` reads the install counts again and names any new mod. Our own words and icons for each mod are in `scripts/data/mods-text.json`; its picture is a line in `docs/anatomy-official-data.js`.
 
 **Add a repo to Community:**

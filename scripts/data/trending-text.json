@@ -1,0 +1,90 @@
+{
+ "pingdotgg/t3code": {
+  "vi": "Điều khiển Claude Code, Codex và agent khác từ máy tính hoặc điện thoại.",
+  "en": "Control Claude Code, Codex and other agents from a computer or phone."
+ },
+ "morluto/rea": {
+  "vi": "Dịch ngược phần mềm: tìm hiểu app chạy thế nào, tới tận file đã biên dịch.",
+  "en": "Reverse engineer software, from how an app behaves down to its compiled files."
+ },
+ "graphify-labs/graphify": {
+  "vi": "Biến code, tài liệu, database và PDF thành bản đồ liên kết để hỏi đáp.",
+  "en": "Turns code, docs, databases and PDFs into a linked map you can ask questions about."
+ },
+ "yetone/magpie": {
+  "vi": "Gom các gói AI bạn đang trả tiền vào một chỗ, hết gói này tự chuyển gói kia.",
+  "en": "Pools the AI plans you pay for. When one runs out, the next takes over."
+ },
+ "cheaper-inference/omniroute": {
+  "vi": "Một địa chỉ API chung cho hàng trăm nhà cung cấp AI, có nhiều model miễn phí.",
+  "en": "One API address for hundreds of AI providers, with many free models."
+ },
+ "shanraisshan/claude-code-best-practice": {
+  "vi": "Mẹo và cách làm hay khi dùng Claude Code.",
+  "en": "Tips and good habits for working with Claude Code."
+ },
+ "nousresearch/hermes-agent": {
+  "vi": "Agent của Nous Research, càng dùng càng hiểu bạn.",
+  "en": "An agent from Nous Research that grows with you as you use it."
+ },
+ "farion1231/cc-switch": {
+  "vi": "App máy tính để quản lý Claude Code, Codex, OpenCode ở một chỗ.",
+  "en": "A desktop app to manage Claude Code, Codex and OpenCode in one place."
+ },
+ "lymvista/deskdive": {
+  "vi": "Cho agent nhìn và điều khiển máy tính, bản thay thế OpenAI Skydive.",
+  "en": "Lets an agent see and control your computer, an alternative to OpenAI Skydive."
+ },
+ "paperclipai/paperclip": {
+  "vi": "App mã nguồn mở để quản lý nhiều agent trong công việc.",
+  "en": "An open-source app to manage your agents at work."
+ },
+ "gathin23/cleanyourtv": {
+  "vi": "Gỡ app rác trên Android TV, Google TV qua Wi-Fi, đổi màn hình chính gọn hơn.",
+  "en": "Removes junk apps from Android and Google TVs over Wi-Fi and tidies the home screen."
+ },
+ "sickn33/agentic-awesome-skills": {
+  "vi": "Kho hơn 4.000 skill cho Claude Code, Codex, Cursor và Gemini CLI.",
+  "en": "A library of over 4,000 skills for Claude Code, Codex, Cursor and Gemini CLI."
+ },
+ "career-ops-hq/career-ops": {
+  "vi": "Tìm việc bằng AI: chấm tin tuyển theo CV, sửa CV, viết thư, theo dõi hồ sơ.",
+  "en": "AI job search: scores jobs against your CV, tailors it, and tracks applications."
+ },
+ "arjun988/blender-skills": {
+  "vi": "94 skill Blender, từ dựng khối tới xuất sang game engine.",
+  "en": "94 Blender skills, from first blocks to game engine export."
+ },
+ "ruvnet/ruview": {
+  "vi": "Nhận biết người trong phòng bằng sóng Wi-Fi, không cần camera (theo tác giả).",
+  "en": "Senses people in a room from Wi-Fi signals, with no camera (the author's claim)."
+ },
+ "donchitos/claude-code-game-studios": {
+  "vi": "Biến Claude Code thành studio làm game với 49 agent và 75 skill.",
+  "en": "Turns Claude Code into a game studio with 49 agents and 75 skills."
+ },
+ "backnotprop/pstack": {
+  "vi": "Bộ skill và nguyên tắc để viết code cùng AI cẩn thận hơn.",
+  "en": "Skills and principles for more careful coding with AI."
+ },
+ "garrytan/gstack": {
+  "vi": "Kiểm tra code do agent viết: review, test, chặn lệnh phá hoại.",
+  "en": "Checks code written by agents: review, testing and a guard against destructive commands."
+ },
+ "citrolabs/ego-lite": {
+  "vi": "Trình duyệt cho agent, dùng chung phiên đăng nhập của bạn.",
+  "en": "A browser for agents that shares your signed-in sessions."
+ },
+ "mksglu/context-mode": {
+  "vi": "Không để kết quả của công cụ chiếm chỗ trong ngữ cảnh, agent đỡ tốn token.",
+  "en": "Keeps tool output out of the context window, so your agent uses fewer tokens."
+ },
+ "juneyaooo/rea-video": {
+  "vi": "Phân tích video từng cảnh: quay thật, AI hay code, và cách làm lại.",
+  "en": "Breaks a video down shot by shot: filmed, AI or code, and how to remake it."
+ },
+ "pingdotgg/t3os": {
+  "vi": "Hệ điều hành cho agent. Bản thử rất sớm, nên cẩn thận khi dùng.",
+  "en": "An operating system for your agents. Very early version, use with care."
+ }
+}

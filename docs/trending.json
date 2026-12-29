@@ -7,7 +7,9 @@
       "gain": 7630,
       "sinceCreation": false,
       "created": "2026-02-08",
-      "about": "The best way to control Claude Code, Codex and more from any computer or phone"
+      "about": "The best way to control Claude Code, Codex and more from any computer or phone",
+      "vi": "Điều khiển Claude Code, Codex và agent khác từ máy tính hoặc điện thoại.",
+      "en": "Control Claude Code, Codex and other agents from a computer or phone."
     },
     {
       "repo": "morluto/rea",
@@ -15,7 +17,9 @@
       "gain": 6602,
       "sinceCreation": false,
       "created": "2026-04-14",
-      "about": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools"
+      "about": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools",
+      "vi": "Dịch ngược phần mềm: tìm hiểu app chạy thế nào, tới tận file đã biên dịch.",
+      "en": "Reverse engineer software, from how an app behaves down to its compiled files."
     },
     {
       "repo": "Panniantong/Agent-Reach",

@@ -1,6 +1,7 @@
 """Find agent-skill repos rising fast on GitHub that StackBook does not list yet, for Community's weekly board.
 
 Writes docs/trending.json (links only: nothing here has been reviewed, so it never carries an install command).
+GitHub only has the author's own words, mostly English, so ours are in scripts/data/trending-text.json in both languages.
 New repos count from their creation day. Older ones need a snapshot from an earlier weekly run before they can rank.
 """
 import datetime
@@ -12,6 +13,7 @@ import urllib.parse
 import update_repo_stars as stars
 
 target = stars.docs / "trending.json"
+text_file = stars.root / "scripts" / "data" / "trending-text.json"
 history_file = stars.root / "scripts" / "data" / "trending-history.json"
 TOPICS = ["claude-skills", "agent-skills", "claude-code-skills", "claude-code"]
 NEW = datetime.timedelta(days=30)
@@ -44,6 +46,11 @@ def has_skill(repo, branch):
     return bool(tree) and any(f["path"].split("/")[-1] == "SKILL.md" for f in tree["tree"])
 
 
+def with_words(board, text):
+    """The board with our Vietnamese and English lines, and the repos still without one: the page then says so in Vietnamese."""
+    return [{**r, **text.get(r["repo"].lower(), {})} for r in board], [r["repo"] for r in board if r["repo"].lower() not in text]
+
+
 def main():
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7)))
     skills = json.loads((stars.docs / "catalog-github.json").read_text(encoding="utf-8"))["skills"]
@@ -71,12 +78,13 @@ def main():
             break
     if len(board) < SHOW:
         raise SystemExit(f"Only {len(board)} repos found, keeping previous board")
+    board, missing = with_words(board, json.loads(text_file.read_text(encoding="utf-8")))
     age = lambda snap: now - datetime.datetime.fromisoformat(snap["at"])
     history = [s for s in history if datetime.timedelta(hours=12) < age(s) <= stars.OLDEST]
     history.append({"at": now.isoformat(), "stars": {n: r["stargazers_count"] for n, r in found.items()}})
     target.write_text(json.dumps({"updatedAt": now.isoformat(), "repos": board}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     history_file.write_text(json.dumps(history, indent=1, sort_keys=True) + "\n")
-    print(len(found), "repos checked;", len(board), "on the board")
+    print(len(found), "repos checked;", len(board), "on the board. Still without our words:", missing or "none")
 
 
 if __name__ == "__main__":

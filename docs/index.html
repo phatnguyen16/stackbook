@@ -1007,9 +1007,9 @@
     .rising ol { margin:0; padding:0; list-style:none; columns:2; column-gap:28px }
     .rising li { display:grid; grid-template-columns:22px minmax(0,1fr) auto; gap:2px 10px; align-items:center; padding:9px 0; border-top:1px solid var(--border-subtle); break-inside:avoid }
     .rising li > b { color:var(--ink-secondary); font-variant-numeric:tabular-nums }
-    .rising li > a { min-height:24px; color:var(--ink); font-weight:600; text-decoration:none; overflow-wrap:anywhere }
-    .rising li > a:is(:hover,:focus-visible) { text-decoration:underline }
-    .rising li > small { grid-column:2/-1; color:var(--ink-secondary); font-size:13px; line-height:1.45; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+    .rising li > div > a { min-height:24px; color:var(--ink); font-weight:600; text-decoration:none; overflow-wrap:anywhere }
+    .rising li > div > a:is(:hover,:focus-visible) { text-decoration:underline }
+    .rising li > small { grid-column:2/-1; color:var(--ink-secondary); font-size:13px; line-height:1.45; text-wrap:pretty }
     @media (max-width:900px) { .rising ol { columns:1 } }
     .drawer-source { line-height:1.7; overflow-wrap:anywhere }
     .drawer-source span { color:var(--ink-secondary) }
@@ -2518,12 +2518,12 @@ body,.topbar,.topbar *,.hero *,.pack *,.foryou-col *{transition:none!important}
 /* weekly board: number, drawing (risingIcon), name and gain on one line, the description under the name */
 .rising li{grid-template-columns:22px 36px minmax(0,1fr) auto;column-gap:12px}
 .rising li>.skill-ico{grid-row:1/3;grid-column:2;align-self:center}.rising li>b{grid-row:1/3}
-.rising li>a{grid-column:3;justify-self:start}.rising li>.repo-gain{grid-column:4}.rising li>small{grid-row:2;grid-column:3/-1}
-.rising li>a:focus-visible{outline-offset:0}
+.rising li>div{grid-column:3;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:0 14px}.rising li>.repo-gain{grid-column:4}.rising li>small{grid-row:2;grid-column:3/-1}
+.rising li>div>a:focus-visible{outline-offset:0}
 
 /* one voice for names: a skill or repo is always written in the pixel letters, in lists as on the cards */
-:is(.foryou-row-title,.tidy-list strong,.suggest-text strong,.suggest-title,.suggest-all,.rising li>a,.repo-gain,.lab-name,.palette-left strong,.eco-item span,.eco-label,.pack [data-pack-skill] span:last-child):not(.ai-stage *){font-family:var(--font-px)!important;font-weight:500!important;letter-spacing:.045em!important}
-:is(.foryou-row-title,.tidy-list strong,.rising li>a){font-size:20px!important;line-height:1.15}
+:is(.foryou-row-title,.tidy-list strong,.suggest-text strong,.suggest-title,.suggest-all,.rising li>div>a,.repo-gain,.lab-name,.palette-left strong,.eco-item span,.eco-label,.pack [data-pack-skill] span:last-child):not(.ai-stage *){font-family:var(--font-px)!important;font-weight:500!important;letter-spacing:.045em!important}
+:is(.foryou-row-title,.tidy-list strong,.rising li>div>a){font-size:20px!important;line-height:1.15}
 :is(.suggest-text strong,.lab-name,.palette-left strong){font-size:18.5px!important;line-height:1.2}
 .pack [data-pack-skill] span:last-child,.eco-item span,.eco-label,.suggest-title,.suggest-all,.repo-gain{font-size:17px!important;line-height:1.2!important}
 /* a heading that receives the focus from a script is not a control */
@@ -2535,7 +2535,7 @@ body,.topbar,.topbar *,.hero *,.pack *,.foryou-col *{transition:none!important}
 .tidy-note code{padding:1px 6px!important;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .tidy-note{line-height:1.9!important}
 .palette-left>div>:first-child{font-family:var(--font-px)!important;font-weight:500!important;font-size:18.5px!important;letter-spacing:.045em!important;line-height:1.2}
-.rising li>a{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rising li>div>a{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:760px){
  /* phone: the drop box folder keeps its own column, the filter bar runs the whole width, lists keep their top margin */
  #setup-drop #setup-px{grid-row:1/4;width:72px!important;height:72px!important;margin:0!important;align-self:center}
@@ -5272,16 +5272,27 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         return '<span class="skill-ico is-glyph ' + tone + '" style="width:36px;height:36px" aria-hidden="true">' + pixelTile(key) + '</span>';
       }
 
-      // Weekly board of fast-rising repos StackBook has not reviewed: GitHub links only, never an install button.
+      // Weekly board of fast-rising repos. A repo StackBook lists already shows its own logo and words and opens here;
+      // any other is a GitHub link only, never an install button, because nobody has reviewed it.
       function renderRising(query) {
         const box = document.getElementById('comm-rising');
         box.hidden = state.cSort !== 'hot' || !!query || !rising.repos.length;
         if (box.hidden) return;
+        const rows = rising.repos.map((r) => {
+          const key = r.repo.toLowerCase(), own = COMMUNITY_SKILLS.filter((c) => [c.repo, c.home].some((x) => x && x.toLowerCase() === key));
+          return [r, own.find((c) => c.name === key.split('/')[1]) || own[0]];
+        });
+        const see = t('addBtn').replace(' →', ''), some = rows.some(([, c]) => c), date = new Date(rising.updatedAt).toLocaleDateString(state.lang === 'vi' ? 'vi-VN' : 'en-GB', { day: 'numeric', month: state.lang === 'vi' ? 'numeric' : 'long', year: 'numeric' });
         box.innerHTML = '<h3>' + esc(words('Đột biến tuần này', 'Breaking out this week')) + '</h3><p>' +
-          esc(words('Repo skill mới nổi trên GitHub, chưa có trong StackBook và chưa được kiểm tra. Xem kỹ trước khi cài. Cập nhật ', 'Skill repos taking off on GitHub that StackBook has not listed or checked. Look before you install. Updated ') + rising.updatedAt.slice(0, 10)) + '</p><ol>' +
-          rising.repos.map((r, i) => '<li><b>' + (i + 1) + '</b>' + risingIcon(r) + '<a href="https://github.com/' + esc(r.repo) + '" target="_blank" rel="noopener noreferrer" title="' + esc(r.repo) + '">' + esc(r.repo.split('/')[1]) + ' ↗</a>' +
-            '<span class="repo-gain" title="' + esc(number(r.stars) + words(' sao, tạo ngày ', ' stars, created ') + r.created + (r.sinceCreation ? words(' · tính trung bình từ ngày tạo', ' · averaged since creation') : '')) + '">↑ ' + compact(r.gain) + '</span>' +
-            '<small title="' + esc(r.about) + '">' + esc(r.about) + '</small></li>').join('') + '</ol>';
+          esc((some ? words('Repo skill tăng sao nhanh nhất trên GitHub. Repo không có nút ' + see + ' thì StackBook chưa kiểm tra, xem kỹ trước khi cài.', 'Skill repos gaining stars fastest on GitHub. StackBook has not checked the ones without a ' + see + ' button, so look before you install.')
+            : words('Repo skill tăng sao nhanh nhất trên GitHub, chưa có trong StackBook và chưa được kiểm tra. Xem kỹ trước khi cài.', 'Skill repos gaining stars fastest on GitHub that StackBook has not listed or checked. Look before you install.')) + words(' Cập nhật ', ' Updated ') + date) + '</p><ol>' +
+          rows.map(([r, c], i) => {
+            const what = c ? skillWhat(c) : words(r.vi || 'Chưa có mô tả tiếng Việt. Bấm tên để đọc trên GitHub.', r.en || r.about);
+            return '<li><b>' + (i + 1) + '</b>' + (c ? renderSkillIcon(c, 36) : risingIcon(r)) + '<div><a href="https://github.com/' + esc(r.repo) + '" target="_blank" rel="noopener noreferrer" title="' + esc(r.repo) + '">' + esc(r.repo.split('/')[1]) + ' ↗</a>' +
+              (c ? '<button type="button" class="link-btn" data-open-comm="' + esc(c.id) + '" aria-label="' + esc(see + ' ' + c.name) + '">' + esc(t('addBtn')) + '</button>' : '') + '</div>' +
+              '<span class="repo-gain" title="' + esc(number(r.stars) + words(' sao, tạo ngày ', ' stars, created ') + r.created + (r.sinceCreation ? words(' · tính trung bình từ ngày tạo', ' · averaged since creation') : '')) + '">↑ ' + compact(r.gain) + '</span>' +
+              '<small title="' + esc(what) + '">' + esc(what) + '</small></li>';
+          }).join('') + '</ol>';
       }
 
       // Give each leading repository one slot before showing its other skills.

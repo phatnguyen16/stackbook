@@ -508,6 +508,22 @@ console.log(JSON.stringify(Object.fromEntries(JSON.parse(queries).map((q) => [q,
         history = [{"at": (now - datetime.timedelta(days=7)).isoformat(), "stars": {"d/old-tracked": 8800}}]
         self.assertEqual(mod.rank(now, found, history), [(200, "d/old-tracked", False), (150, "b/two-weeks", True), (100, "a/day-old", True)])
 
+    def test_weekly_board_has_our_words_in_both_languages(self):
+        root = os.path.join(os.path.dirname(__file__), "..")
+        sys.path.insert(0, os.path.join(root, "scripts"))
+        try:
+            import update_trending as mod
+        finally:
+            sys.path.pop(0)
+        rows, missing = mod.with_words([{"repo": "A/b", "about": "x"}, {"repo": "c/d", "about": "y"}], {"a/b": {"vi": "một", "en": "one"}})
+        self.assertEqual((rows, missing), ([{"repo": "A/b", "about": "x", "vi": "một", "en": "one"}, {"repo": "c/d", "about": "y"}], ["c/d"]))
+        read = lambda *p: json.loads(open(os.path.join(root, *p), encoding="utf-8").read())
+        text = read("scripts", "data", "trending-text.json")
+        self.assertEqual([k for k, w in text.items() if k != k.lower() or set(w) != {"vi", "en"} or max(map(len, w.values())) > 95], [])
+        # A repo StackBook lists already borrows the words of its skill.
+        listed = {r.lower() for s in read("docs", "catalog-github.json")["skills"] for r in (s["repo"], s.get("home")) if r}
+        self.assertEqual([r["repo"] for r in read("docs", "trending.json")["repos"] if r["repo"].lower() not in listed and not (r.get("vi") and r.get("en"))], [])
+
 
 class ModsTest(unittest.TestCase):
     root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
