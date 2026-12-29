@@ -533,11 +533,11 @@ class ModsTest(unittest.TestCase):
             return f.read()
 
     def test_every_mod_has_words_an_icon_a_picture_and_a_plain_command(self):
-        mods, page, pictures = json.loads(self.read("docs", "mods.json"))["mods"], self.read("docs", "index.html"), self.read("docs", "anatomy-official-data.js")
+        mods, page, pictures = json.loads(self.read("docs", "mods.json"))["mods"], self.read("docs", "index.html"), self.read("docs", "anatomy-mods.js")
         rx = re.compile(re.search(r"const MOD_RX = /(.+)/;", page)[1].replace("\\/", "/"))
         art = page.split("const PIXEL_ART = {")[1].split("\n      };")[0]
         self.assertEqual(len({m["id"] for m in mods}), len(mods))
-        self.assertEqual([m["id"] for m in mods if not (m["vi"] and m["en"] and "'" + m["icon"] + "': '" in art and "\nmod:" + m["id"] + "|" in pictures)], [])
+        self.assertEqual([m["id"] for m in mods if not (m["vi"] and m["en"] and "'" + m["icon"] + "': '" in art and ("mod('" + m["id"] + "'" in pictures or "game('" + m["id"].split("/")[1] + "'" in pictures))], [])
         self.assertEqual([m["id"] for m in mods if (m["group"] != "builtin") != bool(rx.match(m.get("install", "")))], [])
 
     def test_a_command_that_is_not_plain_is_refused(self):
