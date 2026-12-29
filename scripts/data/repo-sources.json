@@ -22,7 +22,12 @@
   "greensock/gsap-skills": "greensock/GSAP",
   "WordPress/agent-skills": "WordPress/WordPress",
   "squirrelscan/skills": "squirrelscan/squirrelscan",
-  "cel-expr/skills": "cel-expr/cel-spec"
+  "cel-expr/skills": "cel-expr/cel-spec",
+  "expo/skills": "expo/expo",
+  "mastra-ai/skills": "mastra-ai/mastra",
+  "neondatabase/agent-skills": "neondatabase/neon",
+  "insforge/insforge-skills": "InsForge/InsForge",
+  "nrwl/nx-ai-agents-config": "nrwl/nx"
  },
  "fix": {
   "openai/plugins/agents-sdk": {

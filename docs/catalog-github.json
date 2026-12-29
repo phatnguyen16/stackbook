@@ -17962,7 +17962,8 @@
 "url": "https://github.com/remotion-dev/skills",
 "whatVi": "Tra tài liệu chính thức mới nhất của Remotion.",
 "what": "Search the latest official Remotion documentation.",
-"job": "Images, video & audio"
+"job": "Images, video & audio",
+"home": "remotion-dev/remotion"
 },
 {
 "path": "emilkowalski/skills/emil-design-eng",
@@ -18332,7 +18333,8 @@
 "install": "npx skills add https://github.com/prisma/skills --skill prisma-client-api",
 "url": "https://github.com/prisma/skills",
 "whatVi": "Tra cách truy vấn, lọc, thêm, sửa, xóa dữ liệu bằng Prisma Client.",
-"job": "Cloud & databases"
+"job": "Cloud & databases",
+"home": "prisma/orm"
 },
 {
 "path": "prisma/skills/prisma-cli",
@@ -18346,7 +18348,8 @@
 "url": "https://github.com/prisma/skills",
 "whatVi": "Tra các lệnh Prisma 7: khởi tạo, sinh code, cập nhật cấu trúc database.",
 "what": "Command reference for Prisma 7: init, generate, migrate and more.",
-"job": "Cloud & databases"
+"job": "Cloud & databases",
+"home": "prisma/orm"
 },
 {
 "path": "higgsfield-ai/skills/higgsfield-generate",
@@ -18430,7 +18433,8 @@
 "url": "https://github.com/neondatabase/agent-skills",
 "whatVi": "Giới thiệu các dịch vụ backend của Neon và giúp chọn đúng cái cần dùng.",
 "what": "Overview of Neon's backend services (Postgres, auth, storage, functions) and which one to use.",
-"job": "Cloud & databases"
+"job": "Cloud & databases",
+"home": "neondatabase/neon"
 },
 {
 "path": "neondatabase/agent-skills/neon-object-storage",
@@ -18444,7 +18448,8 @@
 "url": "https://github.com/neondatabase/agent-skills",
 "whatVi": "Lưu tệp trên Neon, mỗi nhánh database có bản tệp riêng.",
 "what": "Store files on Neon, with a separate copy for each database branch.",
-"job": "Cloud & databases"
+"job": "Cloud & databases",
+"home": "neondatabase/neon"
 },
 {
 "path": "neondatabase/agent-skills/neon-functions",
@@ -18458,7 +18463,8 @@
 "url": "https://github.com/neondatabase/agent-skills",
 "whatVi": "Viết và chạy backend JavaScript hoặc TypeScript ngay trên Neon.",
 "what": "Build and deploy a JavaScript or TypeScript backend on Neon.",
-"job": "Cloud & databases"
+"job": "Cloud & databases",
+"home": "neondatabase/neon"
 },
 {
 "path": "neondatabase/agent-skills/neon-ai-gateway",
@@ -18472,7 +18478,8 @@
 "url": "https://github.com/neondatabase/agent-skills",
 "whatVi": "Gọi nhiều mô hình AI qua một API và một khóa duy nhất của Neon.",
 "what": "Call many AI models through one Neon API and one key.",
-"job": "AI models & apps"
+"job": "AI models & apps",
+"home": "neondatabase/neon"
 },
 {
 "path": "neondatabase/agent-skills/neon-auth",
@@ -18486,7 +18493,8 @@
 "url": "https://github.com/neondatabase/agent-skills",
 "whatVi": "Thêm đăng ký, đăng nhập, quên mật khẩu cho app bằng Neon Auth.",
 "what": "Add sign-up, sign-in and password reset to an app with Neon Auth.",
-"job": "Cloud & databases"
+"job": "Cloud & databases",
+"home": "neondatabase/neon"
 },
 {
 "path": "microsoft/playwright-cli/playwright-cli",
@@ -18853,7 +18861,8 @@
 "url": "https://github.com/greensock/gsap-skills",
 "whatVi": "Làm chuyển động chạy theo thao tác cuộn trang bằng GSAP ScrollTrigger.",
 "what": "Build scroll-driven animation with GSAP ScrollTrigger: pinning, scrubbing and parallax.",
-"job": "Design & UI"
+"job": "Design & UI",
+"home": "greensock/GSAP"
 },
 {
 "path": "greensock/gsap-skills/gsap-performance",
@@ -18867,7 +18876,8 @@
 "url": "https://github.com/greensock/gsap-skills",
 "whatVi": "Giúp chuyển động GSAP chạy mượt, không giật.",
 "what": "Keep GSAP animations smooth and free of stutter.",
-"job": "Design & UI"
+"job": "Design & UI",
+"home": "greensock/GSAP"
 },
 {
 "path": "greensock/gsap-skills/gsap-plugins",
@@ -18881,7 +18891,8 @@
 "url": "https://github.com/greensock/gsap-skills",
 "whatVi": "Dùng các plugin của GSAP: cuộn mượt, kéo thả, tách chữ, vẽ SVG.",
 "what": "Use GSAP plugins: smooth scrolling, dragging, split text, SVG drawing and more.",
-"job": "Design & UI"
+"job": "Design & UI",
+"home": "greensock/GSAP"
 },
 {
 "path": "greensock/gsap-skills/gsap-react",
@@ -18895,7 +18906,8 @@
 "url": "https://github.com/greensock/gsap-skills",
 "whatVi": "Dùng GSAP trong React và Next.js đúng cách, dọn sạch khi rời trang.",
 "what": "Use GSAP in React and Next.js the right way, with clean-up when a page closes.",
-"job": "Design & UI"
+"job": "Design & UI",
+"home": "greensock/GSAP"
 },
 {
 "path": "greensock/gsap-skills/gsap-utils",
@@ -18909,7 +18921,8 @@
 "url": "https://github.com/greensock/gsap-skills",
 "whatVi": "Các hàm tiện ích của GSAP: giới hạn số, đổi thang đo, chọn ngẫu nhiên.",
 "what": "GSAP helper functions: clamp, map ranges, snap, randomize and more.",
-"job": "Design & UI"
+"job": "Design & UI",
+"home": "greensock/GSAP"
 },
 {
 "path": "greensock/gsap-skills/gsap-frameworks",
@@ -18923,7 +18936,8 @@
 "url": "https://github.com/greensock/gsap-skills",
 "whatVi": "Dùng GSAP trong Vue, Nuxt, Svelte.",
 "what": "Use GSAP in Vue, Nuxt, Svelte and other non-React frameworks.",
-"job": "Design & UI"
+"job": "Design & UI",
+"home": "greensock/GSAP"
 },
 {
 "path": "addyosmani/agent-skills/code-review-and-quality",
@@ -19116,7 +19130,8 @@
 "install": "npx skills add https://github.com/mastra-ai/skills --skill mastra",
 "url": "https://github.com/mastra-ai/skills",
 "whatVi": "Hướng dẫn dùng Mastra để làm AI agent, quy trình, công cụ và bộ nhớ.",
-"job": "AI models & apps"
+"job": "AI models & apps",
+"home": "mastra-ai/mastra"
 },
 {
 "path": "intellectronica/agent-skills/notion-api",
@@ -19170,7 +19185,8 @@
 "url": "https://github.com/nrwl/nx-ai-agents-config",
 "whatVi": "Tìm hiểu và xử lý lỗi trong dự án nhiều gói dùng Nx.",
 "what": "Explore an Nx monorepo and fix failing Nx commands.",
-"job": "Web, app & game dev"
+"job": "Web, app & game dev",
+"home": "nrwl/nx"
 },
 {
 "path": "wshobson/agents/typescript-advanced-types",
@@ -19294,7 +19310,8 @@
 "url": "https://github.com/firecrawl/cli",
 "whatVi": "Tìm nguồn trên web kèm đoạn trích đúng câu hỏi bằng Firecrawl.",
 "what": "Search the web with Firecrawl and get the passages that match your question.",
-"job": "Research & learning"
+"job": "Research & learning",
+"home": "firecrawl/firecrawl"
 },
 {
 "path": "firecrawl/cli/firecrawl-scrape",
@@ -19308,7 +19325,8 @@
 "url": "https://github.com/firecrawl/cli",
 "whatVi": "Đọc nội dung một trang web đã biết địa chỉ bằng Firecrawl.",
 "what": "Read the content of a known web page with Firecrawl.",
-"job": "Research & learning"
+"job": "Research & learning",
+"home": "firecrawl/firecrawl"
 },
 {
 "path": "firecrawl/cli/firecrawl-interact",
@@ -19322,7 +19340,8 @@
 "url": "https://github.com/firecrawl/cli",
 "whatVi": "Bấm, điền form, đăng nhập và lật trang trên web bằng Firecrawl.",
 "what": "Click, fill forms, log in and page through a website with Firecrawl.",
-"job": "Agents & automation"
+"job": "Agents & automation",
+"home": "firecrawl/firecrawl"
 },
 {
 "path": "firecrawl/skills/firecrawl-build-search",
@@ -19336,7 +19355,8 @@
 "url": "https://github.com/firecrawl/skills",
 "whatVi": "Thêm tính năng tìm kiếm web của Firecrawl vào app của bạn.",
 "what": "Add Firecrawl web search to your own product.",
-"job": "Web, app & game dev"
+"job": "Web, app & game dev",
+"home": "firecrawl/firecrawl"
 },
 {
 "path": "firecrawl/skills/firecrawl-build-onboarding",
@@ -19350,7 +19370,8 @@
 "url": "https://github.com/firecrawl/skills",
 "whatVi": "Lấy khóa API và cài Firecrawl vào dự án.",
 "what": "Get a Firecrawl API key and set the SDK up in a project.",
-"job": "Web, app & game dev"
+"job": "Web, app & game dev",
+"home": "firecrawl/firecrawl"
 },
 {
 "path": "expo/skills/expo-dev-client",
@@ -19363,7 +19384,8 @@
 "install": "npx skills add https://github.com/expo/skills --skill expo-dev-client",
 "url": "https://github.com/expo/skills",
 "whatVi": "Tạo bản app Expo để thử trong nhóm, chạy trên máy hoặc qua TestFlight.",
-"job": "Web, app & game dev"
+"job": "Web, app & game dev",
+"home": "expo/expo"
 },
 {
 "path": "expo/skills/expo-module",
@@ -19376,7 +19398,8 @@
 "install": "npx skills add https://github.com/expo/skills --skill expo-module",
 "url": "https://github.com/expo/skills",
 "whatVi": "Viết module native cho Expo bằng Swift, Kotlin và TypeScript.",
-"job": "Web, app & game dev"
+"job": "Web, app & game dev",
+"home": "expo/expo"
 },
 {
 "path": "nextlevelbuilder/ui-ux-pro-max-skill/design",
@@ -19473,7 +19496,8 @@
 "url": "https://github.com/insforge/insforge-skills",
 "whatVi": "Viết app dùng backend InsForge: database, đăng nhập, lưu tệp, gửi email.",
 "what": "Build apps on the InsForge backend: database, login, file storage and email.",
-"job": "Cloud & databases"
+"job": "Cloud & databases",
+"home": "InsForge/InsForge"
 },
 {
 "path": "insforge/insforge-skills/insforge-cli",
@@ -19487,7 +19511,8 @@
 "url": "https://github.com/insforge/insforge-skills",
 "whatVi": "Dựng và quản lý backend InsForge bằng dòng lệnh.",
 "what": "Create and manage an InsForge backend from the command line.",
-"job": "Cloud & databases"
+"job": "Cloud & databases",
+"home": "InsForge/InsForge"
 },
 {
 "path": "momentic-ai/skills/momentic-test",
@@ -19707,7 +19732,8 @@
 "url": "https://github.com/convex/agent-skills",
 "whatVi": "Viết backend Convex: hàm, cấu trúc dữ liệu, chỉ mục, truy vấn.",
 "what": "Write Convex backends: functions, schemas, indexes and queries.",
-"job": "Cloud & databases"
+"job": "Cloud & databases",
+"home": "convex/convex-backend"
 },
 {
 "path": "better-auth/skills/better-auth-security-best-practices",
@@ -19721,7 +19747,8 @@
 "url": "https://github.com/better-auth/skills",
 "whatVi": "Cấu hình Better Auth an toàn: giới hạn lượt thử, chống giả mạo yêu cầu, bảo vệ phiên đăng nhập.",
 "what": "Set up Better Auth safely: rate limits, CSRF protection, secure sessions and encrypted tokens.",
-"job": "Security"
+"job": "Security",
+"home": "better-auth/better-auth"
 },
 {
 "path": "solana-foundation/solana-dev-skill/solana-dev",

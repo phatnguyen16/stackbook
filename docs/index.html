@@ -5313,11 +5313,11 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
       const packUrl = (key) => 'https://github.com/' + (key.startsWith('aitmpl / ') ? 'davila7/claude-code-templates/tree/main/cli-tool/components/skills/' + key.slice(9) : key);
       const packGithub = (key, cls) => '<a class="' + cls + '" target="_blank" rel="noopener noreferrer" href="' + esc(packUrl(key)) + '" aria-label="' + esc(packName(key)) + ' GitHub">GitHub ↗</a>';
       // Show the plugin name only. Repos just called "skills" or "cli" take their brand's name instead.
-      const PACK_BRANDS = { anthropics: 'Anthropic', openai: 'OpenAI', huggingface: 'Hugging Face', googleworkspace: 'Google Workspace', 'minimax-ai': 'MiniMax', mattpocock: 'Matt Pocock', emilkowalski: 'Emil Kowalski', addyosmani: 'Addy Osmani', elevenlabs: 'ElevenLabs', wordpress: 'WordPress', 'fal-ai-community': 'fal.ai', runwayml: 'Runway', larksuite: 'Lark', veniceai: 'Venice AI', serpapi: 'SerpApi', 'vercel-labs': 'Vercel Labs' };
+      const PACK_BRANDS = { vercel: 'Vercel AI SDK', 'typesafe-ai': 'TypeSafe', useosint: 'UseOSINT', mcollina: 'Matteo Collina', jakubkrehel: 'Jakub Krehel', anthropics: 'Anthropic', openai: 'OpenAI', huggingface: 'Hugging Face', googleworkspace: 'Google Workspace', 'minimax-ai': 'MiniMax', mattpocock: 'Matt Pocock', emilkowalski: 'Emil Kowalski', addyosmani: 'Addy Osmani', elevenlabs: 'ElevenLabs', wordpress: 'WordPress', 'fal-ai-community': 'fal.ai', runwayml: 'Runway', larksuite: 'Lark', veniceai: 'Venice AI', serpapi: 'SerpApi', 'vercel-labs': 'Vercel Labs' };
       function basePackName(key) {
         if (key.startsWith('aitmpl / ')) return key.slice(9);
         const [owner, repo] = key.split('/');
-        if (!/^((ai|agent)-)?skills?$|^(ai|cli|agents|plugins|mcp-marketplace)$/.test(repo)) return repo;
+        if (!/^((ai|agent)-)?skills?$|^(ai|cli|agents|plugins|mcp-marketplace|orm)$/.test(repo)) return repo;
         const brand = PACK_BRANDS[owner] || owner.replace(/-(dev|com|io|ai)$/, '').split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
         return brand + (repo === 'cli' ? ' CLI' : '');
       }
@@ -5339,7 +5339,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
       const packStars = (pack) => pack.list[0].stars ?? -1;
       const packGain = (pack) => pack.list[0].gain ?? -1;
       // Big AI companies first, then the most starred repos; aitmpl.com folders have no stars and end up last.
-      const AI_LABS = [/^anthropics\//, /^openai\//, /^google/, /^(microsoft|azure)\//, /^(meta-llama|facebookresearch)\//, /^nvidia/, /^xai-org\//, /^mistralai\//, /^deepseek-ai\//, /^huggingface\//, /^minimax-ai\//];
+      const AI_LABS = [/^anthropics\//, /^openai\//, /^google/, /^(microsoft|azure)\//, /^(meta-llama|facebookresearch)\//, /^nv(idia|labs)/, /^xai-org\//, /^mistralai\//, /^deepseek-ai\//, /^huggingface\//, /^minimax-ai\//];
       const labRank = (pack) => { const i = AI_LABS.findIndex((re) => re.test(pack.key)); return i < 0 ? AI_LABS.length : i; };
       const sortPacks = (packs) => packs.sort((a, b) => (state.cSort === 'hot' ? packGain(b) - packGain(a) : 0) || labRank(a) - labRank(b) || !!b.list[0].repo - !!a.list[0].repo || packStars(b) - packStars(a) || b.list.length - a.list.length);
       function packIcon(pack, size) {
@@ -5363,7 +5363,10 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
       const packInstall = (pack) => {
         if (!pack.list[0].repo) return '';
         const all = pack.list.map((c) => c.install.replace(/ --skill .*/, '')), whole = all.filter((x) => !x.includes('/tree/')); // a /tree/ address is one folder
-        return [...new Set(whole.length ? whole : all)].join(' && ');
+        // One command per repo, however its name is capitalised. The deep search finds everything the plain one does.
+        const cmds = new Map();
+        for (const x of whole.length ? whole : all) { const k = x.replace(' --full-depth', '').toLowerCase(); if (!cmds.has(k) || x.includes('--full-depth')) cmds.set(k, x); }
+        return [...cmds.values()].join(' && ');
       };
 
       function renderPacks() {
@@ -7353,7 +7356,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
       document.addEventListener('DOMContentLoaded',()=>{if(state.section==='anatomy')labRender()},{once:true});
       // Drawings and their styles (3.7 MB) load the first time someone opens Anatomy, in this order. A failed file is tried again on the next visit or tap.
       const anatomyStyles='anatomy-structure.css?v=parts1 anatomy-ecc.css anatomy-studio.css?v=studio9 anatomy-freefall.css?v=3 anatomy-vnlogos.css?v=1 anatomy-workflows.css?v=1 anatomy-interactions.css?v=e2de4e569a'.split(' ');
-      const anatomyScripts='anatomy-studio.js?v=purpose1 anatomy-ecc.js?v=purpose1 anatomy-language.js?v=vi16 anatomy-parts.js?v=5 anatomy-freefall.js?v=3 anatomy-vnlogos.js?v=1 anatomy-workflows.js?v=purpose1 anatomy-instant.js?v=5 anatomy-official.js?v=9 anatomy-official-data.js?v=8 anatomy-interactions.js?v=official7 anatomy-home.js?v=pixel1 anatomy-structure.js?v=auto2'.split(' ');
+      const anatomyScripts='anatomy-studio.js?v=purpose1 anatomy-ecc.js?v=purpose1 anatomy-language.js?v=vi16 anatomy-parts.js?v=5 anatomy-freefall.js?v=3 anatomy-vnlogos.js?v=1 anatomy-workflows.js?v=purpose1 anatomy-instant.js?v=5 anatomy-official.js?v=9 anatomy-official-data.js?v=9 anatomy-interactions.js?v=official7 anatomy-home.js?v=pixel1 anatomy-structure.js?v=auto2'.split(' ');
       let anatomyReady=null,anatomyTry=0;
       function loadAnatomy(){
         const add=(tag,attrs,where)=>new Promise((done,fail)=>{const el=Object.assign(document.createElement(tag),attrs,{onload:done,onerror:()=>{el.remove();fail()}});where(el)});

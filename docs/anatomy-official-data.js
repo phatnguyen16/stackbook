@@ -2415,3 +2415,298 @@ mod:ui/stack-viewer|chat:/stack|tree:Phiên này/¦This session/;~Skill: 21¦Ski
 mod:ui/tool-timing-badge|chat:Sao lượt này lâu vậy?¦Why was this turn so slow?|rank:npm test,95,12 s;Read 8 file¦Read 8 files,20,1.4 s;Edit cart.js,5,40 ms
 mod:ui/turn-inspector|chat:Ngữ cảnh đầy tới đâu rồi?¦How full is my context?|bars:Hệ thống¦System,30,18k;Lượt cũ¦Earlier,85,62k;Câu mới¦New,8,1k;Trả lời¦Reply,14,4k
 mod:ui/wrapped|chat:/wrapped|dash:Năm của bạn¦Your year;Phiên¦Sessions,412;Token,38M;Ngày¦Days,196`);
+
+// Added 29 December 2026.
+addOfficialPictures("mattpocock/skills",`
+implement|doc:Ticket 14;Thêm mã giảm giá¦Add discount codes;Giảm tối đa 50%¦Max 50% off|tree:shop/;~+discount.ts;~+discount.test.ts;~!cart.ts · gọi hàm mới¦cart.ts · calls it;~+Test qua, đã commit¦Tests pass, committed
+to-spec|chat:Vậy chốt: khách đặt cọc 20%¦Settled: guests pay a 20% deposit|doc:Spec: Đặt cọc¦Spec: Deposits;Vấn đề: đặt bàn rồi không đến¦Problem: no-shows;Cách làm: thu cọc 20%¦Solution: a 20% deposit;Không làm: trả góp¦Out of scope: installments
+to-tickets|doc:Spec: Đặt cọc¦Spec: Deposits;4 màn hình¦4 screens;2 API mới¦2 new APIs|route:+1. Lưu cọc¦1. Store deposit;2. Thu tiền¦2. Take payment;3. Màn hình¦3. Screens;!4. Hoàn cọc, chờ 2¦4. Refunds, after 2
+wayfinder|chat:Chuyển cả hệ thống bán hàng sang bản mới¦Move the whole sales system to a new one|tree:Bản đồ quyết định/¦Decision map/;~+Dùng database nào · xong¦Which database · settled;~!Chuyển dần hay một lần?¦Step by step or all at once?;~Còn mờ: báo cáo cũ¦Still foggy: old reports
+wizard|chat:Cài thanh toán: phải tự tạo tài khoản và khóa¦Set up payments: accounts and keys needed|code:$ ./setup.sh;Bước 1/4: mở trang khóa¦Step 1/4: open the keys page;Dán khóa vào đây: ****¦Paste the key here: ****;+ Đã lưu vào .env¦+ Saved to .env
+to-questionnaire|chat:Có nên mở quán ở Đà Nẵng? Phải hỏi chị Hoa¦Open a café in Da Nang? Hoa knows better|doc:Gửi chị Hoa¦For Hoa;1. Tiền thuê mỗi tháng?¦1. Rent per month?;2. Tuyển được ai ở đó?¦2. Who can we hire there?;3. Rủi ro lớn nhất?¦3. What is the biggest risk?
+writing-for-agents|doc:CLAUDE.md;900 dòng¦900 lines;Lặp ý 3 lần¦Repeats itself|vs:Trước¦Before:900 dòng¦900 lines,AI bỏ sót quy tắc¦AI misses rules;Sau¦After:120 dòng¦120 lines,Chi tiết ở file riêng¦Details in own files
+wait-what|chat:Upsert idempotent qua outbox nên retry an toàn¦Idempotent upsert via the outbox, so it is retry-safe|say:Gửi lại hai lần thì vẫn chỉ tạo một đơn hàng.¦Sending it twice still makes only one order.;Cùng ý, lời dễ hiểu¦Same point, plain words
+git-guardrails-claude-code|code:git reset --hard;git push --force|flag:-reset --hard: bị chặn¦reset --hard: blocked;-push --force: bị chặn¦push --force: blocked;+git status: vẫn chạy¦git status: still runs
+writing-beats|notes:Quán đầu tiên¦The first café;Đêm cháy bếp¦The kitchen fire;Khách quay lại¦Guests came back|time:Mở¦Open,Quán nhỏ 6 bàn¦A café with 6 tables;Biến cố¦Turn,!Đêm cháy bếp¦The night of the fire;Kết¦End,+Khách cũ góp tiền¦Regulars chip in
+loop-me|chat:Sáng nào mình cũng gom báo cáo bằng tay¦Every morning I collect reports by hand|loop:8 giờ sáng¦8 am daily;Gom 3 báo cáo¦Collect 3 reports;Bạn duyệt¦You approve;Gửi sếp¦Send to the boss
+claude-handoff|chat:Cuộc trò chuyện dài quá rồi. Làm nốt phần test nhé¦This chat is too long. Finish the tests|talk:Đã xong API, còn test¦API done, tests left;>Mình nhận, chạy nền luôn¦Got it, working in the background;>3 test mới, đều qua¦3 new tests, all pass
+pr|code:+ discount.ts;+ cart.ts;- old_sale.ts|doc:Thêm mã giảm giá¦Add discount codes;Vì sao: khách hỏi nhiều¦Why: customers keep asking;Thay đổi: 1 file mới¦What: 1 new file;Cách thử: nhập TET10¦How to test: enter TET10
+`);
+addOfficialPictures("microsoft/azure-skills",`
+microsoft-foundry|chat:Làm trợ lý trả lời câu hỏi bảo hành¦Build an assistant for warranty questions|route:+Tạo agent¦Create agent;+Đưa lên¦Deploy;Chấm 50 câu¦Grade 50 answers;!Sửa câu sai¦Fix wrong ones
+azure-diagnostics|web:Lỗi 502¦Error 502;Từ 9:14¦Since 9:14|time:9:10,Đưa bản mới lên¦New version goes live;9:14,-Hết bộ nhớ¦Out of memory;9:20,+Cách sửa: tăng lên 2 GB¦Fix: raise it to 2 GB
+azure-prepare|file:app.py;requirements.txt|tree:my-app/;~+azure.yaml;~+Dockerfile;~+infra/;~~+main.bicep
+azure-ai|audio:Cuộc gọi khách 12 phút¦12-minute customer call|doc:Lời thoại¦Transcript;Khách: máy không lên nguồn¦Customer: it won't turn on;Cảm xúc: bực mình¦Mood: annoyed;Kèm bản dịch tiếng Nhật¦With a Japanese translation
+azure-messaging|code:MessageLockLost;retry 5/5|flow:Mỗi tin xử lý mất 90 giây¦Each message takes 90 seconds;Khóa chỉ giữ 30 giây¦The lock lasts 30 seconds;Bật tự gia hạn khóa¦Turn on lock renewal
+azure-compute|chat:Web nhỏ, 2.000 khách/ngày, tối đa $50¦Small site, 2,000 visits a day, $50 at most|table:Máy¦Size,Mỗi tháng¦Monthly,Hợp không¦Fit;B1s,$8,!Hơi yếu¦Tight;B2s,$30,+Vừa¦Right;D4s,$140,-Thừa¦Too big
+azure-reliability|web:App đặt lịch¦Booking app;Chạy 1 vùng¦One zone;Không tự kiểm tra¦No health check|check:+Có sao lưu¦Backups are on;-Chỉ chạy ở 1 vùng¦Runs in one zone only;-Thiếu kiểm tra tình trạng¦No health check;!Sửa 2 chỗ này trước¦Fix these two first
+azure-app-onboard|chat:Mình có ý tưởng app đặt sân bóng¦I have an idea: an app to book football pitches|flow:Hỏi rõ bạn cần gì¦Asks what you need;Ước tính: $35/tháng¦Estimate: $35 a month;Chờ bạn duyệt¦Waits for your OK;App chạy trên Azure¦App runs on Azure
+azure-appservice-deploy|file:app.py;requirements.txt|web:shop.azurewebsites.net;Python 3.12;Đang chạy¦Running;Có HTTPS¦HTTPS on
+entra-agent-id|chat:Bot kế toán chỉ được đọc hóa đơn¦The finance bot may only read invoices|table:Agent,Đọc¦Read,Gửi¦Send;Bot kế toán¦Finance bot,+Được¦Yes,-Không¦No;Bot email¦Mail bot,-Không¦No,+Được¦Yes
+airunway-aks-setup|code:kubectl get nodes;3 nodes Ready|layers:Cụm AKS¦AKS cluster;Bộ điều khiển¦Controller;Máy có GPU¦GPU nodes;+Mô hình đang chạy¦Model running
+`);
+addOfficialPictures("leonxlnx/taste-skill",`
+design-taste-frontend|web:Chào mừng¦Welcome;Nút tím¦Purple button;3 thẻ giống nhau¦3 same cards|web:Phở Sớm, mở từ 5:30¦Phở Sớm, open from 5:30;Ảnh nồi nước dùng¦Photo of the broth;Giá in to¦Big prices;Gọi đặt¦Call to book
+`);
+addOfficialPictures("remotion-dev/skills",`
+remotion-docs|chat:Làm sao cho chữ mờ dần?¦How do I fade text in?|code:// remotion.dev/docs;interpolate(;  frame, [0, 20],;  [0, 1]);Tài liệu mới nhất¦Newest docs
+`);
+addOfficialPictures("emilkowalski/skills",`
+emil-design-eng|app:Menu;Hiện đột ngột¦Pops in;Chậm 400 ms¦Slow: 400 ms|vs:Trước¦Before:400 ms,Hiện từ giữa màn hình¦From mid-screen;Sau¦After:180 ms,Mở từ chính nút bấm¦Grows from the button
+apple-design|app:Tấm kéo¦Sheet;Vuốt xuống¦Swipe down|flow:Đi theo ngón tay từng điểm¦Follows your finger;Thả tay vẫn giữ đà¦Keeps its speed on release;Nảy nhẹ rồi dừng¦Springs softly to rest
+pick-ui-library|notes:Thông báo¦Toasts;Kéo thả¦Drag and drop;Biểu đồ¦Charts|table:Cần¦Need,Dùng¦Use;Thông báo¦Toasts,+Sonner;Kéo thả¦Drag and drop,+dnd kit;Biểu đồ¦Charts,+recharts
+ask-sonner|code:toast.promise(;  save())|app:Giỏ hàng¦Cart;Áo thun¦T-shirt;Nón¦Cap;Đang lưu…¦Saving…;✓ Đã lưu¦✓ Saved
+animate-expo|chat:Thẻ mở ra bị giật trên Android¦Cards stutter when they open on Android|bars:Trước¦Before,58,38 fps;Sau¦After,92,60 fps
+write-swift|code:class Order;  var total;  DispatchQueue|code:struct Order {;  let total: Int }; ;@MainActor;func load() async
+mobile-native|web:Web đặt bàn¦Booking site;Chạm bị nháy xanh¦Blue tap flash;Nút dưới bị che¦Button is hidden|check:+Hết nháy khi chạm¦No more tap flash;+Chừa chỗ cho tai thỏ¦Clears the notch;+Kéo không giật nền¦No page bounce;+Bàn phím đúng loại¦The right keyboard
+break-ui|app:Hồ sơ¦Profile;Lan;12 bài¦12 posts|flag:-Tên 60 chữ: tràn khung¦60-letter name: overflows;-0 bài: màn hình trống trơn¦0 posts: blank screen;!1.204.331 bài: đè lên nút¦1,204,331 posts: covers the button;+Email dài: vẫn ổn¦Long email: fine
+choreograph|web:Trang chủ¦Home;Tất cả cùng nhảy¦All jump at once|time:0 ms,Tiêu đề hiện¦Title appears;80 ms,Ảnh trượt lên¦Photo slides up;140 ms,Nút hiện sau cùng¦Button comes last;Nền¦Background,Đứng yên¦Stays still
+learn-taste|chat:Đừng bo tròn nữa, và bớt đổ bóng¦Stop rounding corners, and use fewer shadows|doc:DESIGN.md;Góc 4px, vì nhìn gọn hơn¦4px corners: they look tidier;Chỉ hộp nổi mới có bóng¦Shadows on pop-ups only;Lần sau AI tự nhớ¦The AI remembers next time
+`);
+addOfficialPictures("larksuite/cli",`
+lark-doc|chat:Thêm bảng giá vào tài liệu báo giá¦Add a price table to the quote|doc:Báo giá tháng 1¦January quote;Áo: 120.000đ¦T-shirt: $5;Nón: 80.000đ¦Cap: $3;Đã chèn ảnh mẫu¦Sample photo added
+lark-base|table:Khách¦Client,Đơn¦Orders;Lan,12;Bình,3|dash:Khách hàng¦Clients;Đơn¦Orders,15;Khách mới¦New,2;Cần gọi¦To call,1
+lark-drive|file:Hợp đồng.docx¦Contract.docx;Ảnh.zip¦Photos.zip;Giá.xlsx¦Prices.xlsx|tree:Dự án A/¦Project A/;~Hợp đồng/¦Contracts/;~~Hợp đồng.docx¦Contract.docx;~Ảnh/¦Photos/;~!Giá.xlsx · chỉ nhóm xem¦Prices.xlsx · team only
+lark-im|chat:Nhắn nhóm Kho: 3 giờ kiểm hàng¦Tell the Warehouse group: stock check at 3|talk:>3 giờ chiều nay kiểm hàng nhé¦Stock check at 3 pm today;Bình: ok¦Bình: ok;Chi: mình đến trễ 5 phút¦Chi: 5 minutes late
+lark-mail|mail:Khách hỏi giao hàng¦Delivery question;Bao giờ có hàng?¦When will it arrive?|mail:Re: Giao hàng¦Re: Delivery;Chào anh Nam¦Hi Nam;Hàng đến thứ Năm¦It arrives on Thursday;Bản nháp, chờ bạn gửi¦A draft, waiting for you
+lark-approval|notes:Xin nghỉ 2 ngày¦2 days off;Mua máy in¦Buy a printer;Tạm ứng¦Cash advance|check:+Nghỉ phép: đã duyệt¦Time off: approved;!Máy in: chờ kế toán¦Printer: with finance; Tạm ứng: chờ bạn¦Advance: waiting for you
+lark-meeting|chat:Hôm qua họp chốt gì?¦What did we settle yesterday?|time:00:04,Lan nêu giá mới¦Lan shows new prices;00:18,+Chốt: tăng 5%¦Settled: up 5%;00:31,!Bình gửi bảng giá¦Bình sends the list
+lark-workflow-meeting-summary|notes:Họp thứ Hai¦Monday meeting;Họp thứ Tư¦Wednesday meeting;Họp thứ Sáu¦Friday meeting|doc:Tuần 52¦Week 52;Đã chốt 4 việc¦4 decisions made;Cần làm 7 việc¦7 things to do;Trễ hạn: bảng giá¦Late: the price list
+lark-apps|chat:Làm app chấm công cho quán¦Make a clock-in app for the café|app:Chấm công¦Clock in;Lan 7:58;Bình 8:12;Chi, chưa vào¦Chi, not yet;Vào ca¦Start shift
+`);
+addOfficialPictures("vercel-labs/agent-skills",`
+vercel-composition-patterns|code:<Card;  isBig;  isSale;  hasIcon />|code:<Card>;  <Card.Icon />;  <Card.Title />;  <Card.Price />;</Card>
+vercel-react-native-skills|app:500 món¦500 dishes;Cuộn bị giật¦Jerky scroll|check:+Chỉ vẽ phần đang thấy¦Draws only what you see;+Ảnh được lưu đệm¦Photos are cached;+Chuyển động chạy riêng¦Motion on its own thread
+deploy-to-vercel|chat:Đưa app lên và gửi mình link¦Put my app online and send me the link|web:shop-lan.vercel.app;Đang chạy¦Live;Có HTTPS¦HTTPS on;Gửi bạn bè¦Share it
+vercel-react-view-transitions|app:Món ăn¦Dishes;Ảnh nhỏ¦Small photo|flow:Bấm vào ảnh nhỏ¦Tap the small photo;Ảnh lớn dần tại chỗ¦It grows in place;Trang mới hiện quanh ảnh¦The new page appears around it
+vercel-cli-with-tokens|code:VERCEL_TOKEN;= ********|code:$ vercel deploy --prod;Không cần mở trình duyệt¦No browser needed;> shop-lan.vercel.app
+vercel-optimize|mail:Hóa đơn tháng 12¦December bill;$214|flag:-Ảnh gốc 4 MB: tốn $96¦4 MB photos: cost $96;!Trang chủ dựng lại mỗi lượt xem¦Home is rebuilt on every visit;+Sửa 2 chỗ: còn khoảng $90¦Fix both: about $90
+writing-guidelines|doc:Hướng dẫn cài¦Install guide;Rất đơn giản!!!¦Super simple!!!;Vui lòng bấm…¦Please click…|flag:-Bỏ "rất đơn giản"¦Cut "super simple";!"Vui lòng bấm" → "Bấm"¦"Please click" → "Click";+Các bước rõ ràng¦The steps are clear
+`);
+addOfficialPictures("prisma/skills",`
+prisma-client-api|chat:Lấy 5 đơn trên 1 triệu, mới nhất trước¦Get 5 orders over $40, newest first|code:prisma.order.findMany({;  where: { total:;    { gt: 1000000 } },¦    { gt: 40 } },;  orderBy: { id: "desc" },;  take: 5 })
+prisma-cli|chat:Thêm cột số điện thoại cho khách¦Add a phone column for customers|code:$ prisma migrate dev;+ phone String?;$ prisma generate;Database đã cập nhật¦Database updated
+`);
+addOfficialPictures("higgsfield-ai/skills",`
+higgsfield-generate|chat:Mèo đi dạo phố lúc trăng lên¦A cat walks the city as the moon rises|art:film=cat city moon;Video 8 giây¦An 8-second video;Có cả ảnh, 3D, âm thanh¦Also images, 3D and audio
+higgsfield-product-photoshoot|img:Ảnh chụp bằng điện thoại¦A quick phone photo|art:product;Nền sạch, ánh sáng studio¦Clean set, studio light
+higgsfield-marketplace-cards|img:Bình giữ nhiệt¦A thermos|slides:Ảnh chính¦Main:Nền trắng¦White background;Kích thước¦Size:500 ml, cao 22 cm¦500 ml, 22 cm tall;Dùng thử¦In use:Mang đi leo núi¦On a hike;A+:So 3 màu¦3 colours side by side
+higgsfield-websites|chat:Làm web đặt lịch cắt tóc¦Make a barber booking site|web:Tiệm tóc Nam¦Nam's Barbershop;Chọn giờ¦Pick a time;Chọn thợ¦Pick a barber;Đặt lịch¦Book it
+higgsfield-brandkit|chat:Tiệm bánh mì tên Nắng¦A bakery called Nắng|art:logo;Logo, màu, kiểu chữ, ảnh dựng¦Logo, colours, type and mockups
+`);
+addOfficialPictures("neondatabase/agent-skills",`
+neon|chat:App mới cần database, đăng nhập, lưu ảnh¦A new app: database, login, photo storage|hub:Neon;Postgres;Đăng nhập¦Auth;Kho tệp¦Storage;Function
+neon-object-storage|file:avatar.png;menu.pdf|vs:Nhánh chính¦Main:240 ảnh¦240 photos,Khách đang xem¦Customers see these;Nhánh thử¦Test:Bản sao riêng¦Its own copy,Xóa thoải mái¦Safe to delete
+neon-functions|code:export default;  function pay()|code:$ neon deploy;1 function đã lên¦1 function is live;Nằm cạnh database¦Right next to the database;+ 200 OK
+neon-ai-gateway|code:OPENAI_KEY;CLAUDE_KEY;GEMINI_KEY|hub:Một khóa Neon¦One Neon key;GPT;Claude;Gemini;Llama
+neon-auth|web:App của bạn¦Your app;Ai cũng vào được¦Anyone gets in|app:Đăng nhập¦Sign in;Email;Google;Tạo tài khoản¦Sign up;Quên mật khẩu¦Forgot it?
+`);
+addOfficialPictures("microsoft/playwright-cli",`
+playwright-cli|chat:Vào shop, tìm áo đỏ rồi chụp màn hình¦Open the shop, find a red shirt, take a picture|code:$ playwright-cli open;$ playwright-cli click e15;$ playwright-cli screenshot;+ shop.png
+`);
+addOfficialPictures("currents-dev/playwright-best-practices-skill",`
+playwright-best-practices|code:wait(3000);click(".btn-2")|code:- wait(3000);+ getByRole("button");+   .click();20/20 lần đều qua¦20 of 20 runs pass
+`);
+addOfficialPictures("firebase/agent-skills",`
+firebase-auth-basics|chat:Cho khách đăng nhập bằng Google¦Let customers sign in with Google|flow:Bật Google trong Firebase¦Turn on Google in Firebase;Thêm nút đăng nhập¦Add the sign-in button;Lan đăng nhập, có mã riêng¦Lan signs in and gets her own ID
+firebase-hosting-basics|file:index.html;style.css|code:$ firebase deploy;Đưa 24 tệp lên¦24 files uploaded;+ shop-lan.web.app
+firebase-app-hosting-basics|code:next build;SSR: on|route:+GitHub;+Tự dựng¦Auto build;Cloud Run;Chạy thật¦Live
+firebase-data-connect|chat:App đánh giá phim, lưu bằng SQL¦A movie review app on SQL|erd:phim¦movies:+id,tên¦title;danh_gia¦reviews:+phim_id¦+movie_id,điểm¦score
+firebase-security-rules-auditor|code:allow read, write:;  if true|flag:-Ai cũng đọc được đơn hàng¦Anyone can read the orders;-Khách tự sửa được giá¦Buyers can change prices;+Đã viết luật chặt hơn¦Stricter rules written
+firebase-firestore|chat:Lấy 10 đơn mới nhất của Lan¦Get Lan's 10 newest orders|code:collection("orders");  where("user", "==",;    "lan");  orderBy("date", "desc");  limit(10)
+`);
+addOfficialPictures("cloudflare/skills",`
+wrangler|code:Error: no such;  binding: KV|code:# wrangler.toml;+ [[kv_namespaces]];+ binding = "KV";$ wrangler deploy;Đã chạy lại¦Running again
+workers-best-practices|code:let user = null;// dùng chung¦// shared by all|flag:-Biến chung: khách thấy dữ liệu của nhau¦Shared variable: users see each other's data;!Quên await 1 chỗ¦One missing await;+Khóa bí mật để đúng chỗ¦Secrets stored properly
+sandbox-stable|code:print(1 + 1);rm -rf /|vs:Trong hộp cát¦Sandbox:Chạy ra 2¦Prints 2,Xóa chỉ trong hộp¦Deletes only itself;App của bạn¦Your app:Không bị gì¦Untouched,Nhận kết quả¦Gets the answer
+nextjs-on-cloudflare|file:App Next.js¦Next.js app|route:+Kiểm tra¦Check;+Đổi sang vinext¦Move to vinext;Thử trên máy¦Test locally;Cloudflare Workers
+cf-cli|chat:Tạo database D1 rồi đưa app lên¦Create a D1 database and deploy my app|code:$ cf d1 create;+ shop-db;$ cf deploy;+ Đang chạy¦+ Live
+workers-profiling|chat:Worker bị báo vượt giới hạn CPU¦My Worker hits the CPU limit|rank:parseJSON(),88,61 ms;resize(),40,22 ms;log(),9,4 ms
+`);
+addOfficialPictures("coreyhaines31/marketingskills",`
+cold-email|chat:Chào hàng phần mềm kho cho chuỗi cà phê¦Pitch stock software to a café chain|mail:3 quán mới, kho ai lo?¦3 new cafés: who counts?;Chào chị Mai¦Hi Mai;Chị vừa mở 3 quán ở quận 7¦You just opened 3 cafés;15 phút thứ Tư được không?¦15 minutes on Wednesday?
+competitor-profiling|web:doithu.vn¦rival.com;Bảng giá¦Pricing;Đánh giá¦Reviews|table:Đối thủ¦Rival,Thấy gì¦Found;Giá¦Price,299k/tháng¦$12/month;Được khen¦Praised,+Dễ dùng¦Easy;Bị chê¦Disliked,-Hay lỗi¦Buggy;Ngày ghi¦Checked,29/12
+community-marketing|chat:Nhóm Discord 400 người mà im ắng¦400 people on Discord, but nobody talks|cal:Tháng 1¦January;5,Đón bạn mới¦Welcomes;12,Hỏi đáp¦Q&A hour;19,Khoe thành quả¦Show and tell;26,Khen thành viên¦Shout-outs
+image|chat:Ảnh bìa blog về trà đào¦A blog cover about peach tea|art:poster;Ảnh bìa 1200 × 630¦A 1200 × 630 cover;Kèm bản cho Instagram¦Plus one for Instagram
+directory-submissions|chat:Đăng app của mình ở đâu trước?¦Where should I list my app first?|rank:Product Hunt,95,Tuần 1¦Week 1;AlternativeTo,70,Tuần 1¦Week 1;G2,50,Sau¦Later;200 trang nhỏ¦200 tiny sites,8,Bỏ¦Skip
+aso|app:Sổ Chi¦SpendBook;App số 1¦App no. 1|vs:Trước¦Before:Tên: Sổ Chi¦Name: SpendBook,Ảnh trống¦Blank screenshot;Sau¦After:Sổ Chi: quản lý tiền¦SpendBook: budget,Ảnh: để dành 2 triệu¦Shot: saved $80
+prospecting|chat:Bán phần mềm kho cho quán cà phê¦Sell stock software to cafés|rank:Mộc · 3 quán mới¦Mộc · 3 new cafés,92,Gọi ngay¦Call now;Nắng · đang tuyển¦Nắng · hiring,70,Tuần này¦This week;An · 1 quán nhỏ¦An · one small café,20,Để sau¦Later
+sms|app:Giỏ hàng¦Cart;Áo đỏ¦Red shirt;Chưa trả tiền¦Not paid|talk:>Lan ơi, áo đỏ còn 2 cái. Giữ cho bạn tới 9 giờ tối nhé?¦Hi Lan, 2 red shirts left. Hold one until 9 pm?;Giữ giúp mình!¦Yes please!;>Nhắn DỪNG để thôi nhận tin¦Reply STOP to opt out
+offers|doc:Khóa học vẽ¦Drawing course;2 triệu¦$80;Ít người mua¦Few buyers|layers:8 buổi học¦8 lessons;Sửa bài riêng¦Personal feedback;Tặng bộ mẫu vẽ¦Sketch pack included;+Hoàn tiền trong 14 ngày¦14-day money back
+influencer-marketing|chat:Có 10 triệu, nên chọn KOL nào?¦$400 to spend. Which creator?|table:KOL¦Creator,Theo dõi¦Fans,Tương tác¦Engage;Mai Ăn Vặt¦Mai Eats,20k,+9%;Siêu Sao¦Big Star,2M,-0.4%;Bếp Nhà¦Home Cook,55k,!4%
+attribution|table:Kênh¦Channel,Tự báo¦Claims;Facebook,60;Google,55|big:90;đơn thật, không phải 115¦real orders, not 115;Facebook nhận thừa 38 đơn¦Facebook claims 38 too many;Bạn bè giới thiệu: 30 đơn¦Friends brought in 30
+product-marketing|chat:Bán app chi tiêu cho sinh viên¦We sell a budget app to students|doc:product-marketing.md;Khách: sinh viên ở trọ¦For: students who rent;Khác biệt: nhập bằng giọng nói¦Edge: add costs by voice;Giọng: thân, không hù dọa¦Voice: friendly, no scares
+`);
+addOfficialPictures("greensock/gsap-skills",`
+gsap-scrolltrigger|web:Trang giới thiệu¦Story page;Cuộn xuống¦Scroll down|time:0%,Ảnh được ghim lại¦The photo is pinned;50%,Chữ trượt qua ảnh¦Words slide past it;100%,+Thả ảnh, trang chạy tiếp¦The photo lets go
+gsap-performance|code:top: 100px;width: 50%|bars:top và width¦top and width,48,32 fps;transform,92,60 fps
+gsap-plugins|chat:Tách chữ, kéo thả, vẽ nét logo¦Split text, drag things, draw a logo|hub:GSAP;SplitText;Draggable;DrawSVG;Flip
+gsap-react|code:useEffect(() =>;  gsap.to(box))|code:useGSAP(() => {;  gsap.to(".box",;    { x: 100 });}, { scope: ref })
+gsap-utils|table:Đầu vào¦Input;150;50;47|table:Hàm¦Function,Vào¦In,Ra¦Out;clamp 0–100,150,+100;mapRange,50,+0.5;snap 10,47,+50
+gsap-frameworks|code:<script setup>;// Vue 3|code:onMounted(() =>;  ctx = gsap.context(…));onUnmounted(() =>;  ctx.revert());Svelte, Nuxt: tương tự¦Svelte, Nuxt: same idea
+`);
+addOfficialPictures("addyosmani/agent-skills",`
+code-review-and-quality|code:if (user = admin);  deleteAll()|flag:-Dòng 1: "=" khiến ai cũng là admin¦Line 1: "=" makes everyone admin;!Dòng 2: xóa mà không hỏi lại¦Line 2: deletes without asking;+Tên hàm rõ ràng¦Names are clear
+security-and-hardening|web:Ô tìm kiếm¦Search box;' OR 1=1 --|art:shield;Chặn 3 đường tấn công¦3 attacks blocked;Mọi dữ liệu nhập đều được kiểm¦Every input is checked
+frontend-ui-engineering|chat:Làm form đặt bàn¦Build a booking form|check:+Đẹp trên điện thoại¦Works on a phone;+Dùng được bằng bàn phím¦Works with a keyboard;+Báo lỗi ngay ở ô sai¦Errors sit next to the field;+Có trạng thái đang tải¦Shows when it is loading
+performance-optimization|web:Trang chủ¦Home;Tải 6,2 giây¦Loads in 6.2 s|line:92,88,62,58,34,22;6,2 giây còn 1,4 giây¦6.2 s down to 1.4 s;Đo trước rồi mới sửa¦Measured first, then fixed
+spec-driven-development|chat:Làm tính năng tích điểm¦Build a loyalty feature|check: Mục tiêu: khách quay lại¦Goal: repeat visits; Xong khi: 10 điểm đổi 1 ly¦Done when: 10 points buy a cup; Không làm: hạng VIP¦Not doing: VIP tiers;+Bạn duyệt rồi mới viết code¦You approve, then code starts
+documentation-and-adrs|chat:Vì sao mình chọn Postgres?¦Why did we pick Postgres?|doc:ADR 7: dùng Postgres¦ADR 7: use Postgres;Lý do: cần giao dịch chắc chắn¦Why: we need safe transactions;Đã xét: MongoDB¦Also weighed: MongoDB;Ngày 29/12¦29 December
+debugging-and-error-recovery|code:FAIL cart.test;expected 500;got 450|flow:Lặp lại được lỗi¦Make it fail again;Khoanh vùng: hàm giảm giá¦Narrow it down: discounts;Gốc: giảm hai lần¦Cause: discounted twice;Sửa và thêm test¦Fix it, add a test
+context-engineering|file:120 tệp¦120 files;Chat dài¦Long chat;Log 9 MB¦9 MB log|bins:Đưa vào¦Keep:Quy tắc¦Rules,2 file cần sửa¦2 files to edit;Tóm gọn¦Shorten:Chat cũ¦Old chat;Bỏ¦Drop:Log 9 MB¦9 MB log
+incremental-implementation|doc:Thanh toán¦Checkout;800 dòng¦800 lines|route:+Xem giỏ¦View cart;+Địa chỉ¦Address;Trả tiền¦Payment;Gửi email¦Email
+git-workflow-and-versioning|code:M cart.ts;M login.ts;M README.md|code:a1f Sửa lỗi giỏ hàng¦a1f Fix cart bug;b2c Đăng nhập Google¦b2c Add Google login;c3d Cập nhật README¦c3d Update README;tag v1.4.0
+idea-refine|chat:App gì đó giúp sinh viên tiết kiệm¦Some app that helps students save|art:funnel;12 ý, còn 3, chọn 1¦12 ideas, then 3, then 1;Nhắc trước ngày hết tiền¦A nudge before the money runs out
+browser-testing-with-devtools|web:Shop của tôi¦My shop;Nút không ăn¦Button is dead|table:Kiểm tra¦Check,Thấy gì¦Found;Console,-1 lỗi¦1 error;Mạng¦Network,-404 /cart;Tốc độ¦Speed,+1.8 s
+constraint-driven-development|chat:Cứ bí là AI lại tắt test¦The AI turns tests off when it gets stuck|doc:QUALITY.md;Không được tắt test¦Never skip a test;Trang tải dưới 2 giây¦Pages load in under 2 s;Muốn đổi phải hỏi bạn¦Any change needs your OK
+`);
+addOfficialPictures("mastra-ai/skills",`
+mastra|chat:Làm agent tra đơn hàng, nhớ khách cũ¦An agent that finds orders and remembers customers|code:new Agent({;  name: "Tra đơn",¦  name: "Orders",;  tools: { findOrder },;  memory })
+`);
+addOfficialPictures("intellectronica/agent-skills",`
+notion-api|chat:Thêm việc "Gọi khách" vào Notion¦Add "Call client" to Notion|table:Việc¦Task,Hạn¦Due;Gửi báo giá¦Send quote,28/12;+Gọi khách¦Call client,+30/12
+`);
+addOfficialPictures("mcollina/skills",`
+fastify-best-practices|chat:API đặt bàn bằng Fastify¦A booking API with Fastify|code:app.post("/book",;  { schema },;  async (req) =>;    save(req.body));Dữ liệu sai: tự báo 400¦Bad data: 400 by itself
+`);
+addOfficialPictures("spillwavesolutions/design-doc-mermaid",`
+design-doc-mermaid|code:login() →;  checkDb() →;  sendOtp()|route:Khách¦User;Đăng nhập¦Login;Database;+Gửi OTP¦Send OTP
+`);
+addOfficialPictures("nrwl/nx-ai-agents-config",`
+nx-workspace|code:$ nx build shop;ERROR: ui-kit|tree:workspace/;~apps/;~~!shop · bị kéo theo¦shop · breaks too;~libs/;~~-ui-kit · lỗi ở đây¦ui-kit · fails here;~~gio-hang¦cart
+`);
+addOfficialPictures("wshobson/agents",`
+typescript-advanced-types|code:type Order = {;  id, total,;  note }|code:type Draft =;  Partial<Order>;type Total =;  Pick<Order, "total">
+`);
+addOfficialPictures("browser-act/skills",`
+browser-act|chat:Lấy giá 20 phòng khách sạn¦Get the prices of 20 hotels|table:Khách sạn¦Hotel,Giá¦Price;Biển Xanh¦Blue Sea,820k¦$33;Sao Đêm¦Night Star,+640k¦+$26;Còn 18 nơi¦18 more,…
+browser-act-skill-forge|web:sanve.vn¦tickets.com;Tìm vé¦Search;Xem giá¦Prices|tree:san-ve/¦tickets/;~+SKILL.md;~+search.py;~+price.py;Lần sau dùng ngay¦Ready to use next time
+`);
+addOfficialPictures("typesafe-ai/skills",`
+typesafe-ai|mail:Khách viết¦Customer writes;Hàng vỡ rồi!¦It arrived broken!|rank:Khiếu nại¦Complaint,97,0.97;Hỏi giá¦Price question,6,0.06;Khen¦Praise,2,0.02
+`);
+addOfficialPictures("vercel/turborepo",`
+turborepo|code:$ turbo build;12 packages|bars:Lần đầu¦First run,92,4:10;Lần hai¦Second run,12,0:14
+`);
+addOfficialPictures("herdrdev/herdr",`
+herdr|chat:Chạy 3 agent cạnh nhau¦Run 3 agents side by side|slides:Ô 1¦Pane 1:Claude sửa lỗi¦Claude fixes a bug;Ô 2¦Pane 2:Codex viết test¦Codex writes tests;Ô 3¦Pane 3:Máy chủ chạy¦Server is running;Ô 4¦Pane 4:Chờ bạn trả lời¦Waiting for you
+`);
+addOfficialPictures("dietrichgebert/ponytail",`
+ponytail-review|code:+ class UserFactory;+   Builder;+ 240 dòng¦+ 240 lines|flag:-210 dòng không cần, cắt¦210 lines you don't need;!Chưa test lúc hết hàng¦Sold-out case has no test;+Phần tính tiền đúng¦The maths is right
+`);
+addOfficialPictures("obsidianmd/obsidian-skills",`
+obsidian-cli|chat:Tìm ghi chú về Kinh tế vĩ mô¦Find my macroeconomics notes|tree:Ghi chú/¦Vault/;~Kinh tế/¦Economics/;~~+Lạm phát.md¦Inflation.md;~~+Cung cầu.md¦Supply and demand.md;~Nhật ký/¦Journal/
+`);
+addOfficialPictures("firecrawl/cli",`
+firecrawl-search|chat:Học phí đại học ở Úc bao nhiêu?¦How much is university in Australia?|web:3 nguồn khớp câu hỏi¦3 sources that match;Trang trường¦University;Chính phủ¦Government;Báo¦News
+firecrawl-scrape|web:Trang giá¦Pricing page;Quảng cáo¦Ads;Menu|doc:# Bảng giá¦# Pricing;Gói cơ bản: 99k¦Basic: $4;Gói nhóm: 299k¦Team: $12;Đã bỏ menu và quảng cáo¦Menu and ads removed
+firecrawl-interact|web:Đơn hàng¦Orders;Trang 1/8¦Page 1 of 8|flow:Đăng nhập khi bạn cho phép¦Signs in with your OK;Bấm "Trang sau" 7 lần¦Clicks "Next" 7 times;Gom đủ 160 dòng¦Collects all 160 rows
+`);
+addOfficialPictures("firecrawl/skills",`
+firecrawl-build-search|app:App du lịch¦Travel app;Ô tìm kiếm¦Search box|code:firecrawl.search(;  "khách sạn Huế",¦  "hotels in Hue",;  { limit: 5 });+ 5 kết quả trong app¦+ 5 results in your app
+firecrawl-build-onboarding|code:// chưa có khóa¦// no key yet|check:+Đã lấy khóa API¦API key created;+Đã lưu vào .env¦Saved in .env;+Đã cài thư viện¦SDK installed;+Gọi thử: thành công¦Test call: works
+`);
+addOfficialPictures("expo/skills",`
+expo-dev-client|chat:Cho 5 bạn thử app trước¦Let 5 friends try the app first|route:+Tạo bản thử¦Dev build;+TestFlight;5 người cài¦5 installs;Sửa là thấy ngay¦Edits show live
+expo-module|code:// Swift;batteryLevel()|code:// JavaScript;import Battery;Battery.level();+ 0.82
+`);
+addOfficialPictures("nextlevelbuilder/ui-ux-pro-max-skill",`
+design|chat:Mở quán trà tên Lá¦Opening a tea shop called Lá|slides:Logo:Chiếc lá xanh¦A green leaf;Màu¦Colours:Xanh rêu, kem¦Moss and cream;Banner:Khai trương¦Grand opening;Slide:Giới thiệu quán¦About the shop
+ui-styling|app:Cài đặt¦Settings;Nút mặc định¦Plain buttons|code:<Card>;  <Switch /> Tối¦  <Switch /> Dark;  <Button>Lưu¦  <Button>Save;</Card>;shadcn/ui + Tailwind
+banner-design|chat:Banner giảm 30% cuối năm¦A 30% year-end sale banner|slides:Facebook:1200 × 630;Web:1920 × 600;Story:1080 × 1920;In¦Print:85 × 200 cm
+brand|doc:Bài đăng¦Post;MUA NGAY KẺO HẾT!!!¦BUY NOW!!!|flag:-Hét to: thương hiệu nói nhẹ nhàng¦Shouting: your brand speaks softly;!Màu đỏ nằm ngoài bảng màu¦Red is not in the palette;+Logo đặt đúng chỗ¦The logo is placed right
+slides|table:Quý¦Quarter,Thu¦Sales;3,2 tỷ¦$80k;4,3 tỷ¦$120k|slides:Mở đầu¦Open:Thu tăng 50%¦Sales up 50%;Vì sao¦Why:Có quán mới¦A new café;Biểu đồ¦Chart:2 lên 3 tỷ¦$80k to $120k;Đề xuất¦Ask:Mở thêm 1 quán¦Open one more
+`);
+addOfficialPictures("vercel/ai",`
+ai-sdk|chat:Thêm khung chat AI vào web của mình¦Add an AI chat to my site|code:streamText({;  model,;  prompt });Chữ hiện dần khi AI viết¦Words appear as the AI writes
+`);
+addOfficialPictures("insforge/insforge-skills",`
+insforge|chat:App ghi chú có đăng nhập và lưu ảnh¦A notes app with login and photos|hub:InsForge;Database;Đăng nhập¦Auth;Kho ảnh¦Storage;Email
+insforge-cli|chat:Tạo bảng khách hàng, chỉ chủ được sửa¦Create a customers table only owners can edit|table:khach_hang¦customers,Quyền¦Rule;Xem¦Read,+Nhân viên¦Staff;Sửa¦Edit,+Chủ¦Owner;Khách lạ¦Strangers,-Chặn¦Blocked
+`);
+addOfficialPictures("momentic-ai/skills",`
+momentic-test|web:Đặt vé¦Tickets;Chọn ghế¦Pick a seat|code:# dat-ve.test.yaml¦# booking.test.yaml;1. Bấm ghế A5¦1. Click seat A5;2. Thanh toán¦2. Pay;+ Thấy "Đặt xong"¦+ Sees "Booked"
+`);
+addOfficialPictures("obra/superpowers",`
+diagnosing-superpowers|chat:Sao phiên hôm qua làm đi làm lại?¦Why did yesterday's session repeat work?|time:10:05,Viết kế hoạch¦Plan written;10:40,-Bỏ qua kế hoạch¦Plan ignored;11:20,-Làm lại bước 2¦Step 2 done twice;Sửa¦Fix,+Đọc lại kế hoạch mỗi bước¦Re-read the plan each step
+`);
+addOfficialPictures("msmps/opentui-skill",`
+opentui|chat:Làm app nghe nhạc trong terminal¦A music player in the terminal|code:Danh sách nhạc¦Playlist;  1. Bài mở đầu¦  1. Opening song;  2. Đêm mưa¦  2. Rainy night;[=====-----] 1:24
+`);
+addOfficialPictures("jakubkrehel/skills",`
+better-ui|web:Thẻ sản phẩm¦Product card;Bo góc lệch¦Corners look off|table:Chỗ sửa¦Part,Trước¦Before,Sau¦After;Bo góc¦Corner,12,+20;Viền ảnh¦Outline,Xám¦Grey,+Đen 10%¦+Black 10%;Icon,Lệch¦Off,+Giữa¦+Centred
+better-typography|doc:Bài viết¦Article;Dòng dài 140 chữ¦140 letters a line;Số lệch cột¦Numbers jump|check:+Mỗi dòng tối đa 65 chữ¦Up to 65 letters a line;+Số thẳng cột¦Numbers line up;+Tiêu đề không rớt một chữ¦No lonely last word;+Ngoặc kép đúng kiểu¦Real quotation marks
+`);
+addOfficialPictures("clerk/skills",`
+clerk-setup|code:Next.js;// chưa có đăng nhập¦// no login yet|route:+Cài Clerk¦Add Clerk;+Dán khóa¦Paste keys;Nút đăng nhập¦Sign-in button;Thử đăng ký¦Try signing up
+clerk-custom-ui|app:Đăng nhập¦Sign in;Mẫu có sẵn¦Default look|app:Trà Lá¦Lá Tea;Số điện thoại¦Phone;Gửi mã¦Send code;Google
+clerk-backend-api|chat:Khóa tài khoản của Bình¦Block Bình's account|code:POST /users/user_2x/ban;{ "banned": true };+ Bình không vào được nữa¦+ Bình can't sign in now
+clerk-nextjs-patterns|code:/admin;ai cũng vào được¦anyone gets in|flag:+/admin: phải đăng nhập¦/admin: sign-in needed;+Nút xóa: kiểm lại quyền¦Delete: checks rights again;!Trang riêng tư: không lưu đệm chung¦Private pages: never share the cache
+clerk-webhooks|code:user.created;lan@mail.vn¦lan@mail.com|flow:Kiểm chữ ký: đúng là Clerk¦Check it really is Clerk;Thêm Lan vào database¦Add Lan to the database;Gửi email chào mừng¦Send a welcome email
+clerk-orgs|chat:Mỗi công ty một không gian riêng¦Give each company its own space|table:Người¦Person,Công ty A¦Company A,Công ty B¦Company B;Lan,+Quản lý¦Admin,-Không vào¦No access;Bình,Chỉ xem¦Viewer,+Quản lý¦Admin
+`);
+addOfficialPictures("resciencelab/opc-skills",`
+seo-geo|web:Mộc Café;Không AI nào nhắc¦No AI mentions it|talk:Quán yên tĩnh ở Huế?¦A quiet café in Hue?;>Mộc Café, mở tới 22 giờ¦Mộc Café, open until 10 pm;>Nguồn: moccafe.vn¦Source: moccafe.vn
+`);
+addOfficialPictures("useosint/skills",`
+is-this-photo-real|img:Cá mập giữa phố ngập¦A shark in a flooded street|flag:-Cá mập có trong ảnh khác từ 2005¦Same shark in a photo from 2005;-Bóng nước sai hướng¦The reflection points the wrong way;!Kết luận: ảnh ghép¦Verdict: a composite
+find-the-original-image|img:Ngọn hải đăng¦A lighthouse|time:2016,+Đăng đầu tiên: An chụp¦First post: by An;2019,Báo dùng lại¦A newspaper reuses it;2026,!Fanpage nhận là của mình¦A page claims it
+`);
+addOfficialPictures("alchaincyf/huashu-design",`
+huashu-design|chat:Trang giới thiệu app ngủ ngon¦A launch page for a sleep app|slides:Hướng A¦Option A:Đêm và trăng¦Night and moon;Hướng B¦Option B:Giấy, vẽ tay¦Paper, hand-drawn;Hướng C¦Option C:Chữ thật lớn¦Very big type;Bạn chọn B¦You pick B:Làm trọn bản B¦B is built in full
+`);
+addOfficialPictures("convex/agent-skills",`
+convex-expert|chat:Chat nhóm, tin hiện ngay cho mọi người¦Group chat where messages show at once|code:export const send =;  mutation({;    args: { text },;    handler: insert })
+`);
+addOfficialPictures("better-auth/skills",`
+better-auth-security-best-practices|web:Đăng nhập¦Sign in;Thử sai thoải mái¦Endless tries|check:+Sai 5 lần: khóa 1 phút¦5 wrong tries: 1-minute lock;+Chặn yêu cầu giả¦Fake requests are blocked;+Cookie chỉ đi qua HTTPS¦Cookies travel over HTTPS only;+Token được mã hóa¦Tokens are encrypted
+`);
+addOfficialPictures("solana-foundation/solana-dev-skill",`
+solana-dev|chat:Trang mua vé bằng ví Solana¦A ticket page that takes a Solana wallet|flow:Kết nối ví¦Connect the wallet;Viết chương trình bán vé¦Write the ticket program;Chạy thử bằng tiền giả¦Test it with play money;Bạn duyệt bản thật¦You approve the real one
+`);
+addOfficialPictures("Panniantong/Agent-Reach",`
+agent-reach|chat:Mọi người nói gì về máy pha A12?¦What do people say about the A12 coffee maker?|bins:Reddit:Bền¦It lasts,Hơi ồn¦A bit loud;YouTube:Có video thử¦Test video;X:Giá tốt¦Good price
+`);
+addOfficialPictures("Leonxlnx/cinetic",`
+cinetic|web:App đặt vé¦Ticket app;Nút đặt¦Book button|art:film=words phone tick;Phim giới thiệu 45 giây¦A 45-second launch film;Có nhạc và chuyển cảnh¦With music and cuts
+`);
+addOfficialPictures("NVlabs/nanolize",`
+nano-code2video|chat:Cây lớn lên trong 10 giây¦A tree growing in 10 seconds|art:film=seed plant flower;Một đoạn code ngắn, một video¦One short program, one video
+nano-coding|chat:Đổi tên ảnh theo ngày chụp¦Rename photos by date|vs:Viết dài¦Long way:6 file¦6 files,240 dòng¦240 lines;Nano:1 file,18 dòng¦18 lines
+`);
+addOfficialPictures("alibaba/open-code-review",`
+open-code-review|code:total * 0.1;retry(forever)|table:Dòng¦Line,Vấn đề¦Issue;12,!Số 0.1 là gì?¦What is 0.1?;13,-Thử lại mãi mãi¦Retries forever;40,+Ổn¦Fine
+`);
+addOfficialPictures("doorlessai/stickman-video-director",`
+directing-stickman-videos|doc:Kịch bản¦Script;Vì sao ta hay trì hoãn¦Why we put things off|art:film=person words tick;Người que, giọng đọc, phụ đề¦Stickman, voice, captions;MP4 cho Shorts, TikTok¦An MP4 for Shorts or TikTok
+`);
+addOfficialPictures("lemomo-ai/lemo-opuscar",`
+lemo-opuscar|chat:Phim biển đêm, kiểu tranh khắc Nhật¦A night sea film in Japanese woodblock style|art:film=boat moon lamp;Làm hoàn toàn bằng code¦Made entirely in code;Đổi sang màu nước, sơn dầu¦Or switch to watercolour or oil
+`);
+addOfficialPictures("doorlessai/explainer-video",`
+explainer-video|chat:Giải thích vì sao có mưa¦Explain why it rains|art:film=dawn cloud plant;Phim 3D có giọng đọc¦A 3D film with a voice-over;Chọn từ 133 mẫu¦Pick from 133 templates
+`);
+addOfficialPictures("",`
+ai-research/prompt-master|chat:pm: viết email xin nghỉ¦pm: write a leave email|doc:Câu lệnh rõ hơn¦A clearer prompt;Email xin nghỉ 2 ngày, gửi sếp¦Email my boss: 2 days off;Dưới 80 chữ, lịch sự¦Under 80 words, polite;Kèm luôn email viết sẵn¦Plus the finished email
+analytics/gtm-setup|code:Tag 1;Tag 1 copy;new tag (2)|tree:Container/;~+GA4 · Xem trang¦GA4 · Page view;~+GA4 · Mua hàng¦GA4 · Purchase;~+Ads · Gọi điện¦Ads · Call;~-Tag 1 copy · xóa¦Tag 1 copy · removed
+development/first-node-csv-worker|chat:Xuất 50.000 đơn ra CSV¦Export 50,000 orders to CSV|flow:Ghi yêu cầu vào SQLite¦Save the request in SQLite;Tiến trình riêng làm dần¦A worker does it in the back;Máy tắt giữa chừng, vẫn làm tiếp¦It carries on after a restart
+development/move-my-stack-to-cloudflare|code:AWS S3;Heroku;SendGrid|table:Đang dùng¦Now,Chuyển sang¦Move to,Mỗi tháng¦Monthly;S3,R2,+Bớt $18¦Save $18;Heroku,Workers,+Bớt $20¦Save $20;SendGrid,!Giữ lại¦Keep it,$0
+document-processing/pdf2word-cn|file:练习.pdf|doc:练习.docx;1. 填空 ________;2. 选择 A / B / C;Sửa được ngay trong Word¦Edit it right in Word
+document-processing/write-competition-application|chat:Ý tưởng dự thi: app phân loại rác¦Contest idea: an app that sorts waste|check:+Khác 3 bài cũ: dùng ảnh chụp¦New vs 3 past entries: uses photos;-Thiếu: số liệu chạy thử¦Missing: test results;-Thiếu: ảnh bản mẫu¦Missing: a prototype photo
+marketing/bluf-generator|mail:Về việc thuê kho¦About the warehouse;Tháng trước ta có…¦Last month we…|mail:Về việc thuê kho¦About the warehouse;Nên thuê kho B, rẻ hơn 20%¦Rent warehouse B: 20% cheaper;Vì sao: gần và đủ chỗ¦Why: close, with enough room;Trả lời trước thứ Sáu¦Please reply by Friday
+marketing/chunk-optimizer|doc:Phí ship¦Shipping;Nó cũng tính như trên¦It works as noted above|vs:Trước¦Before:"Nó" là gì?¦What is "it"?,Phải đọc lại¦You must re-read;Sau¦After:Phí ship 20k¦Shipping is $1,Đơn trên 300k: miễn phí¦Free over $12
+marketing/claim-source-checker|doc:Quảng cáo¦Ad copy;Pin dùng 2 ngày¦Battery lasts 2 days;Nặng 180 g¦Weighs 180 g|table:Nhận định¦Claim,Tài liệu ghi¦Source says;Pin 2 ngày¦2-day battery,-36 giờ¦36 hours;Nặng 180 g¦Weighs 180 g,+Đúng¦Correct;Chống nước¦Waterproof,!Không ghi¦Not stated
+marketing/eav-extractor|doc:Máy xay Z3¦Blender Z3;Nặng 1,2 kg, công suất 500 W¦Weighs 1.2 kg, 500 W motor|table:Thứ¦Item,Mục¦Attribute,Giá trị¦Value;Z3,Nặng¦Weight,1.2 kg;Z3,Công suất¦Power,500 W;Z3,Bảo hành¦Warranty,!Không ghi¦Not stated
+marketing/eeat-evaluator|doc:Kinh nghiệm chọn xe máy¦How to pick a motorbike;Tác giả: Admin¦By: Admin|check:-Ai viết? Không rõ¦Who wrote it? Unknown;!Có số liệu, thiếu nguồn¦Has numbers, no sources;+Có kể lần tự lái thử¦Tells of a real test ride
+marketing/get-quoted|mail:Nhà báo tìm người¦Reporter needs help;Chủ quán nói về giá cà phê¦A café owner on coffee prices|talk:Giá nhập tăng, bạn làm gì?¦Costs rose. What did you do?;Mình đổi sang ly nhỏ¦I moved to smaller cups;>Đây là câu trả lời 80 chữ, đúng lời bạn¦Here is an 80-word answer in your words
+marketing/information-density-checker|doc:Mở bài¦Intro;Trong thế giới hiện đại ngày nay…¦In today's modern world…|big:-60%;số chữ, vẫn đủ ý¦words, same facts;Bỏ: "trong thế giới ngày nay"¦Cut: "in today's world";Giữ: 3 con số, 1 điều kiện¦Kept: 3 numbers, 1 condition
+marketing/lexical-expander|chat:Từ liên quan tới "cà phê"¦Words related to "coffee"|hub:Cà phê¦Coffee;Espresso · loại¦Espresso · type;Hạt · phần¦Bean · part;Đồ uống · rộng¦Drink · broader;Trà · cùng nhóm¦Tea · sibling
+marketing/query-expansion|chat:giày chạy bộ¦running shoes|bins:So sánh¦Compare:Hãng nào êm?¦Which is softest?;Cách làm¦How to:Chọn cỡ sao?¦How to size?;Mua¦Buy:Dưới 1 triệu¦Under $40
+productivity/family-tree-builder|chat:Ông cố tên Trần Văn Ba, sinh 1910¦My great-grandfather: Tran Van Ba, born 1910|tree:Trần Văn Ba · 1910¦Tran Van Ba · 1910;~+Trần Văn Tư · có hồ sơ¦Tran Van Tu · on record;~~+Bố của bạn¦Your father;~!Trần Thị Năm · chưa chắc¦Tran Thi Nam · unsure
+scientific/city2graph|data:Đường phố và trạm xe buýt¦Streets and bus stops|art:map;Khu nào xa trạm nhất?¦Which area is farthest from a stop?;Khu Đông: đi bộ 14 phút¦East side: a 14-minute walk
+security/mcp-config-guard|code:"token":;  "sk-live-…";"pkg": "latest"|flag:-Khóa bị lộ trong file¦A key is exposed in the file;!Gói không khóa phiên bản¦The package version is not pinned;+Chỉ sửa khi bạn đồng ý¦Fixes only when you agree
+video/magic-hour-media|img:Ảnh chân dung + giọng nói¦A portrait + a voice clip|flow:Nghe đoạn giọng nói¦Listens to the voice clip;Khớp miệng từng âm¦Matches the lips to each sound;Video 12 giây, vẫn là gương mặt bạn¦A 12-second video, still your face
+web-data/polymarket|chat:Đội A vô địch được không?¦Will team A win the title?|line:20,28,25,40,52,61,58,64;Thị trường đoán 64%¦The market says 64%;Chỉ xem, không đặt cược¦Read-only, no betting
+web-development/lighthouse-md|web:shop.vn¦shop.com;Điểm 48¦Score 48|gauge:Điểm tốc độ¦Speed score;48,48, ảnh quá nặng¦48, heavy photos;91,91, đã nén ảnh¦91, photos fixed
+web-development/ovenlight|web:App trên máy tính¦App on your computer;localhost:3000|app:Thực đơn¦Menu;Phở;Bún chả;Gỏi cuốn¦Spring rolls;Mở trên điện thoại¦On your phone
+`);
