@@ -106,3 +106,4 @@ On a test machine with about 290 skills: 9 jobs, about half flagged with look-al
 - `stackbook.py`: the generator.
 - `stackbook.json`: the skills and plugins the website imports (`-o x.html` still builds the old single-file page).
 - `logo/d.svg`: the chosen logo.
+- `docs/anatomy-*.js|css`: loaded by `loadAnatomy()` in `docs/index.html` when someone first opens Anatomy, not by `<script>` tags. A new or changed file goes in its list `anatomyScripts` / `anatomyStyles` (order matters); raise its `?v=`.

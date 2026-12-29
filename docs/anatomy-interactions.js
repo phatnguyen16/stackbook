@@ -11982,7 +11982,7 @@ window.interactiveAnatomy=(root,d,t,esc,listing)=>{
   const [title,desc,html,rx,act,mount]=spec.render({s,t});
   const line=d.lines.findIndex(l=>rx.test(l));
   if(line<0)return false;
-  root.innerHTML='<section class="ai-scene"><small>'+t('MINH HỌA TƯƠNG TÁC','INTERACTIVE EXAMPLE')+'</small><h2>'+title+'</h2><p>'+desc+'</p><div class="ai-stage">'+html+'</div>'+(more?'<button type="button" class="btn btn-sm ai-more">'+(listing.older?t('← Về hình chính','← Back to the picture'):t('Thử một ví dụ bấm được →','Try a hands-on example →'))+'</button>':'')+(d.whole?'':'<details><summary>SKILL.md · '+t('Dòng ','Line ')+(line+1)+'</summary><pre>'+esc(d.lines[line])+'</pre></details>')+'</section>';
+  root.innerHTML='<section class="ai-scene"><small>'+t('MINH HỌA','ILLUSTRATION')+'</small><h2>'+title+'</h2><p>'+desc+'</p><div class="ai-stage">'+html+'</div>'+(more?'<button type="button" class="btn btn-sm ai-more">'+(listing.older?t('← Về hình chính','← Back to the picture'):t('Thử một ví dụ bấm được →','Try a hands-on example →'))+'</button>':'')+(d.whole?'':'<details><summary>SKILL.md · '+t('Dòng ','Line ')+(line+1)+'</summary><pre>'+esc(d.lines[line])+'</pre></details>')+'</section>';
   const stage=root.querySelector('.ai-stage'),swap=root.querySelector('.ai-more');
   if(swap)swap.onclick=()=>{listing.older=!listing.older;delete listing.interaction;window.interactiveAnatomy(root,d,t,esc,listing);root.querySelector('.ai-more')?.focus({preventScroll:true})};
   fitDrawing(stage,s);

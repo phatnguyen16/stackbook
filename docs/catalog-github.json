@@ -1,7 +1,7 @@
 {
 "generatedAt": "2026-12-24T12:23:01Z",
 "source": "skills.sh all-time leaderboard + GitHub",
-"count": 1360,
+"count": 1357,
 "skills": [
 {
 "path": "vercel-labs/skills/find-skills",
@@ -980,18 +980,6 @@
 "job": "Images, video & audio"
 },
 {
-"path": "emilkowalski/skills/review-animations",
-"name": "review-animations",
-"repo": "emilkowalski/skills",
-"description": "Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design engineering philosophy. Default to flagging; approval is earned.",
-"installs": 386036,
-"official": false,
-"scan": "unscanned",
-"install": "npx skills add https://github.com/emilkowalski/skills --skill review-animations",
-"url": "https://github.com/emilkowalski/skills",
-"job": "Design & UI"
-},
-{
 "path": "emilkowalski/skills/animation-vocabulary",
 "name": "animation-vocabulary",
 "repo": "emilkowalski/skills",
@@ -1012,18 +1000,6 @@
 "official": false,
 "scan": "review",
 "install": "npx skills add https://github.com/emilkowalski/skills --skill improve-animations",
-"url": "https://github.com/emilkowalski/skills",
-"job": "Design & UI"
-},
-{
-"path": "emilkowalski/skills/animate",
-"name": "animate",
-"repo": "emilkowalski/skills",
-"description": "Build an animation from scratch, making the decisions in the order that determines whether it feels right — should it animate at all, what purpose, which tool, which properties, which curve and duration, how it interrupts, how it exits. Writes the implementation. Use when asked to animate something, add motion, make a component feel alive, or build a transition. For critiquing existing motion use ",
-"installs": 300551,
-"official": false,
-"scan": "unscanned",
-"install": "npx skills add https://github.com/emilkowalski/skills --skill animate",
 "url": "https://github.com/emilkowalski/skills",
 "job": "Design & UI"
 },
@@ -1200,18 +1176,6 @@
 "install": "npx skills add https://github.com/coreyhaines31/marketingskills --skill site-architecture",
 "url": "https://github.com/coreyhaines31/marketingskills",
 "job": "Marketing & social"
-},
-{
-"path": "emilkowalski/skills/animation-performance",
-"name": "animation-performance",
-"repo": "emilkowalski/skills",
-"description": "Keep web animations inside the frame budget — animate composite-only properties, keep motion off the main thread when the page is busy, and find the cause when an animation drops frames. Use when an animation is janky, choppy, stutters, or drops frames; when choosing which property to animate; when deciding between CSS and JS animation on performance grounds; or when reaching for `will-change` or ",
-"installs": 154235,
-"official": false,
-"scan": "unscanned",
-"install": "npx skills add https://github.com/emilkowalski/skills --skill animation-performance",
-"url": "https://github.com/emilkowalski/skills",
-"job": "Design & UI"
 },
 {
 "path": "anthropics/skills/canvas-design",
