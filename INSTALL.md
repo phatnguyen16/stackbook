@@ -92,3 +92,5 @@ To get new versions on their own, run `/plugin`, open the `stackbook` marketplac
 ## Turning the popup off
 
 Say "turn the StackBook popup off for good". That creates `~/.config/stackbook/popup-off`. Delete the file to turn the popup back on.
+
+Stuck? Ask in #install-help on [Discord](https://discord.gg/kMD4gVg8Bw).
