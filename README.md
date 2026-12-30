@@ -67,9 +67,9 @@ Every skill has its own link to share. Open it and press **Copy link**.
 Type `/stackbook` or say "show my skills". StackBook finds the plugins and single skills on your computer, sorts them, and opens this page.
 
 - **By job or by plugin.** Open a plugin to see what is inside it.
-- **Look-alikes.** Skills that do the same job are linked to each other. StackBook compares names, descriptions and the instructions inside each `SKILL.md`. Open a skill to see how close the two are, or that they do the same job in different ways.
+- **Look-alikes.** Skills that do the same job are linked to each other. StackBook compares names, descriptions and the instructions inside each `SKILL.md`. Press **Compare look-alike sets** to see them side by side: how alike they are, the words they share, where each one comes from and which one you use most. Skills that belong to the same plugin are left out, because a plugin can only be switched off as a whole.
 - **Same skill, two tools.** When Claude Code and Codex both have a skill with the same name, its card says so if the two files are different. Open it to see the size of each copy, how many lines match, and a command that shows the exact changes. StackBook only reads; it never syncs or edits your skills.
-- **Clean up.** Plugins and skills that sat idle for 30 days, with a command to switch each one off. Nothing is deleted. The counts come from Claude Code's records on your computer, so use in claude.ai or Codex doesn't show.
+- **Clean up.** Press **Remove** on a skill, or **Switch off plugin**, and it goes to a bin at the bottom of the page. When you're ready, copy one request for Claude Code (or the commands, if you prefer Terminal). Single skills move to `~/.claude/skills-archive` and plugins are switched off, so nothing is deleted, and the page gives you the commands that put everything back. Plugins and skills that sat idle for 30 days are listed for you. The counts come from Claude Code's records on your computer, so use in claude.ai or Codex doesn't show.
 - **More than one computer?** **Add file** merges another `stackbook.json`. **Unload** clears the handbook from the browser.
 
 Nothing installed yet? Press **Try a sample handbook**.

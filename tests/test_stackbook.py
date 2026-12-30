@@ -414,6 +414,20 @@ class PictureLanguageTest(unittest.TestCase):
 
 
 @unittest.skipUnless(shutil.which("node"), "needs node")
+class LookAlikeGroupsTest(unittest.TestCase):
+    def test_groups_are_real_choices(self):
+        """Strong pairs first, same name counts as strong, and pairs inside one plugin or in a switched-off plugin are no choice."""
+        with open(os.path.join(os.path.dirname(__file__), "..", "docs", "index.html"), encoding="utf-8") as f:
+            page = f.read()
+        js = "const isSplit=()=>false;const PERSONAL_PLUGINS=[{name:'off',off:true}];const skill=(id,alike={})=>({id,name:id.split(':')[1],plugin:id.split(':')[0],overlaps:Object.keys(alike),alike});" \
+             "const PERSONAL_SKILLS=[skill('personal:a',{'personal:b':70,'x:c':5,'off:o':80,'gone:z':90}),skill('personal:b'),skill('x:c',{'x:d':90}),skill('x:d'),skill('y:a',{'personal:a':20}),skill('off:o')];" \
+             + page[page.index("      const bundled = "):page.index("      const twinCount = ")] + \
+             "const l=lookAlikes();console.log(JSON.stringify([l.groups.map(g=>[g.tier,...g.skills.map(s=>s.id)]),l.inside]))"
+        out = subprocess.run(["node", "-e", js], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(json.loads(out.stdout or out.stderr), [[[0, "personal:a", "personal:b", "y:a"], [2, "personal:a", "x:c"]], {"x": 1}])
+
+
+@unittest.skipUnless(shutil.which("node"), "needs node")
 class WebSearchTest(unittest.TestCase):
     def test_english_cards_say_what_a_skill_does(self):
         docs = os.path.join(os.path.dirname(__file__), "..", "docs")
