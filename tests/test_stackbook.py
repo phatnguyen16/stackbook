@@ -386,6 +386,7 @@ class PartsTest(unittest.TestCase):
         hand, paths = load("anatomy-vi.json"), load("anatomy-paths.json")
         inside = {i + "#" + f for i, p in paths.items() for f in p.get("files", {})}
         self.assertEqual((inside - set(hand["skills"]), len(inside) > 1000), (set(), True))
+        self.assertEqual({k for k, line in load("anatomy-en.json").items() if line.strip()}, inside)  # the same list, in English
         self.assertEqual([k for part in hand.values() for k, line in part.items() if not line.strip()], [])
         got = self.run_js("window.anatomyHeads=JSON.parse(fs.readFileSync(process.argv[1]+'/anatomy-vi.json','utf8')).heads;"
                           "console.log(JSON.stringify(['Common Pitfalls & Solutions','Step 2: Interpret the response','constructor','Zorble'].map(window.anatomyHeading)))")

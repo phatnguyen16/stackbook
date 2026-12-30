@@ -2153,7 +2153,7 @@
     #lab-overview:has(>.ai-scene){padding:0}
     #lab-remote[hidden],#lab-remote [hidden]{display:none}
     #lab-origin{color:var(--lab)}
-    #lab-paths,#lab-section{min-width:0;max-width:100%;flex:1 1 260px;padding:9px;border-radius:9px;background:var(--surface-card);color:inherit;border:1px solid var(--border-subtle)}
+    #lab-section{min-width:0;max-width:100%;flex:1 1 260px;padding:9px;border-radius:9px;background:var(--surface-card);color:inherit;border:1px solid var(--border-subtle)}
     .lab-bar{padding:12px 20px;border-bottom:1px solid var(--border-subtle);gap:14px}
     .lab-picked{min-width:0;flex:1 1 220px}
     .lab-picked>div{min-width:0;overflow-wrap:anywhere}
@@ -2282,7 +2282,7 @@
     @media(max-width:800px){.lab-bar{padding:16px}}
     @media(max-width:480px){#view-anatomy .btn{padding:0 11px}.lab-switch{width:100%}.lab-switch button{flex:1}.lab-bar{gap:12px}}
     /* One arrow for every select, light and dark */
-    :is(.toolbar-select,#lab-paths){appearance:none;padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2386868b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;text-overflow:ellipsis}
+    .toolbar-select{appearance:none;padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2386868b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;text-overflow:ellipsis}
 </style>
 <!-- Pixel icons: pixelarticons, MIT License, Copyright (c) 2019 Gerrit Halfmann. Pixel font: Handjet, SIL Open Font License 1.1, Copyright 2018 The Handjet Project Authors. Full texts: licenses.txt -->
 <style id="pixel-ui">
@@ -2447,8 +2447,8 @@ footer{border-top:3px solid var(--px)!important;background:var(--surface-card)}
 .modal-progress{height:14px!important;padding:3px;background:var(--surface-card)!important;border-bottom:2px solid var(--lo)}
 .modal-progress-bar{background:repeating-linear-gradient(90deg,var(--bar) 0 10px,#0000 10px 13px)!important}
 .lab-bar{padding:8px 12px!important;border:0!important}
-.lab-bar :is(strong,h2,b){color:var(--bar-ink)!important}
-.lab-bar :is(p,small,.lab-path,span):not(.lab-switch *,.skill-ico *){color:var(--bar-ink)!important}
+.lab-bar :is(strong,h2,b):not(.skill-pick *){color:var(--bar-ink)!important}
+.lab-bar :is(p,small,.lab-path,span):not(.lab-switch *,.skill-pick *,.skill-ico *){color:var(--bar-ink)!important}
 .palette-head{background:var(--face)!important}
 /* keys: raised, and pushed in when pressed */
 :is(.btn,.preset-chip,.drop-toggle-btn,.sort-btn,#return-top,.chip,.platform-tag,#setup-agent,.usecase-chip):not(.ai-stage *){border:2px solid!important;border-color:var(--up)!important;background-color:var(--face)!important;box-shadow:var(--o2)!important}
@@ -2484,6 +2484,22 @@ footer{border-top:3px solid var(--px)!important;background:var(--surface-card)}
 :is(.sort-btn,.sort-menu>button:is(:hover,:focus,[aria-checked=true],[aria-selected=true])) .sort-icon .icon-px .core{opacity:1!important}
 html:not([data-theme=dark]) :is(.sort-btn.sort-btn,.sort-menu.sort-menu>button:is(:hover,:focus,[aria-checked=true],[aria-selected=true])) i.sort-icon.sort-icon:is(.is-star,.is-hot,.is-worth){background:#2a2113!important}
 .sort-menu>button .sort-icon:not(.is-tool) .icon-px{width:24px!important;height:24px!important}
+/* the skills inside one collection: search on top, one row per skill */
+#lab-content:has(.skill-pick>.sort-menu:not([hidden])){overflow:visible}
+.skill-pick>.sort-menu{width:min(560px,calc(100vw - 32px));scroll-margin:76px 0 36px}
+.skill-pick .search-input{width:100%;height:44px;padding:0 12px;color:var(--ink);outline:0!important}
+#skill-pick-list{position:relative;max-height:min(420px,50dvh);margin-top:6px;overflow-y:auto;overscroll-behavior:contain}
+#skill-pick-list>div{display:grid;grid-template-columns:minmax(0,1fr) 18px;gap:12px;align-items:center;padding:7px 10px;color:var(--ink);cursor:pointer}
+#skill-pick-list b{overflow-wrap:anywhere}
+#skill-pick-list small{font-size:14px}
+#skill-pick-list mark{background:none;color:inherit;box-shadow:inset 0 -3px 0 0 var(--accent)}
+#skill-pick-list>div>svg{visibility:hidden}
+#skill-pick-list>[aria-selected=true]{background:var(--surface-control)}
+#skill-pick-list>[aria-selected=true]>svg{visibility:visible}
+#skill-pick-list>.is-on{background:var(--bar);color:var(--bar-ink)}
+#skill-pick-list>.is-on :is(small,mark){color:inherit;box-shadow:none}
+.skill-pick [role=status]{padding:8px 10px 2px}
+@media(max-width:800px){.skill-pick{flex:1 1 100%}.skill-pick>.sort-menu{left:0;right:0;width:auto}#skill-pick-list>div{min-height:44px}}
 footer{background:var(--face)!important}
 /* scroll bars and pointer */
 @media(hover:hover) and (pointer:fine){
@@ -3407,7 +3423,14 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
       <div id="lab-wait" role="status" class="lab-note" hidden></div>
       <div class="lab-box" id="lab-content" hidden>
         <div class="lab-bar lab-line"><div id="lab-current" class="lab-picked"></div>
-          <select id="lab-paths" hidden></select>
+          <div class="sort skill-pick" id="lab-paths" hidden>
+            <button type="button" class="sort-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="skill-pick-list"></button>
+            <div class="sort-menu" hidden>
+              <input type="search" class="search-input" role="combobox" aria-expanded="true" aria-controls="skill-pick-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" enterkeyhint="go">
+              <div role="listbox" id="skill-pick-list"></div>
+              <small role="status"></small>
+            </div>
+          </div>
           <div class="lab-switch"><button id="lab-map"></button><button id="lab-raw"></button></div>
         </div>
         <section id="lab-overview"></section>
@@ -7180,7 +7203,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         if(noFile(sel.remote)){
           lab('remote').classList.remove('is-notice');
           lab('status').textContent=sel.remote.mod?v('Đây là mod, tức là code, nên không có tệp SKILL.md.','This is a mod, which is code, so it has no SKILL.md file.'):v('Đây là app, không có tệp SKILL.md.','This is an app, so it has no SKILL.md file.');
-          lab('paths').hidden=lab('reload').hidden=true;
+          drawPicker([]);lab('reload').hidden=true;
           lab('origin').href=sel.remote.mod?sel.remote.url:'https://github.com/'+sel.repo;lab('origin').textContent='GitHub ↗';
           return;
         }
@@ -7198,12 +7221,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
           v('Chọn tệp cần giải phẫu','Select a file to inspect');
         if(sel.tree?.partial)lab('status').textContent+=' · '+errors.partial;
         const options=sel.tree?.files||[];
-        lab('paths').hidden=options.length<2;
-        lab('paths').disabled=!!sel.pending&&!sel.packed;
-        lab('paths').innerHTML='<option value="">'+esc(sel.remote.id==='community:gh:stablyai/orca'?v('Tổng quan Orca','Orca overview'):v('Chọn SKILL.md','Choose SKILL.md'))+' ('+options.length+')</option>'+
-          options.map(p=>'<option value="'+esc(p)+'">'+esc(p)+'</option>').join('');
-        if(sel.path && options.includes(sel.path))lab('paths').selectedIndex=options.indexOf(sel.path)+1;
-        lab('paths').setAttribute('aria-label',v('Các tệp trong kho mã','Repository files'));
+        drawPicker(options,!!sel.pending&&!sel.packed);
         lab('origin').href=sel.url||'https://github.com/'+sel.repo;
         lab('origin').textContent=sel.path?'SKILL.md ↗':'GitHub ↗';
         lab('reload').hidden=!!sel.pending||(!sel.error&&!!sel.raw);
@@ -7276,12 +7294,86 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
           if(labSelection===sel)labRender();
         }
       }
-      lab('paths').onchange=e=>{
-        if(!e.target.value&&labSelection.remote.id!=='community:gh:stablyai/orca')return;
-        const suffix=e.target.value?'#'+e.target.value:'';
-        if(location.protocol!=='file:')history.replaceState(null,'','#anatomy/'+encodeURIComponent(labSelection.remote.id+suffix));
-        readCommunity(labSelection.remote,e.target.value,labSelection.tree);
+      // The skills inside one collection: names with a one-line job, not file paths.
+      const picker=lab('paths'),[pickBtn,pickMenu]=picker.children,[pickFind,pickList,pickCount]=pickMenu.children;
+      let pickFiles=[],pickLines={},pickOn=0;
+      const pickName=p=>p?p.split('/').at(-2)||labSelection.repo.split('/')[1]:words('Tổng quan Orca','Orca overview');
+      const pickLine=p=>{const folder=p.replace(/\/?SKILL\.md$/i,'');return pickLines[labSelection.remote.id+'#'+p]||(folder===pickName(p)?'':folder)};
+      const englishLines=()=>englishLines.ready??=fetch('anatomy-en.json?v=1').then(r=>r.ok?r.json():Promise.reject()).catch(()=>{englishLines.ready=null;return null});
+      function drawPicker(files,busy=false){
+        picker.hidden=files.length<2;
+        if(picker.hidden)return closePicker();
+        pickFiles=[...files].sort((a,b)=>pickName(a).localeCompare(pickName(b)));
+        const n=files.length,orca=labSelection.remote.id==='community:gh:stablyai/orca';
+        if(orca)pickFiles.unshift('');
+        pickBtn.disabled=busy;
+        pickBtn.innerHTML=lineIcon('grid')+'<span>'+(labSelection.path||orca?words(n+' skill trong bộ này',n+' skills in this set'):words('Chọn 1 trong '+n+' skill','Pick one of '+n+' skills'))+'</span>'+lineIcon('down');
+        pickFind.placeholder=words('Tìm trong '+n+' skill…','Search '+n+' skills…');
+        pickFind.setAttribute('aria-label',pickFind.placeholder);
+        pickList.setAttribute('aria-label',words('Skill trong bộ này','Skills in this set'));
+        if(!pickMenu.hidden)drawPickList();
+      }
+      function drawPickList(){
+        const typed=fold(pickFind.value).split(/[\s/_-]+/).filter(Boolean),has=text=>typed.every(w=>fold(text).includes(w));
+        const mark=text=>{const at=typed.length?fold(text).indexOf(typed[0]):-1;return at<0||fold(text).length!==text.length?esc(text):esc(text.slice(0,at))+'<mark>'+esc(text.slice(at,at+typed[0].length))+'</mark>'+esc(text.slice(at+typed[0].length))};
+        const rows=pickFiles.filter(p=>has(p+' '+pickName(p)+' '+pickLine(p))).sort((a,b)=>has(pickName(b))-has(pickName(a)));
+        pickList.innerHTML=rows.map((p,i)=>'<div role="option" id="skill-pick-'+i+'" data-path="'+esc(p)+'" title="'+esc(p)+'" aria-selected="'+(p===(labSelection.path||''))+'"><span><b>'+mark(pickName(p))+'</b><small>'+esc(pickLine(p))+'</small></span>'+lineIcon('done')+'</div>').join('');
+        pickCount.textContent=!rows.length?words('Không có skill nào khớp.','No skill matches.'):typed.length?rows.length+' / '+pickFiles.length:'';
+        pickCount.hidden=!pickCount.textContent;
+        pickTo(typed.length?0:Math.max(0,rows.indexOf(labSelection.path||'')),!typed.length);
+        if(typed.length)pickList.scrollTop=0;
+      }
+      function pickTo(i,scroll=true){
+        const rows=pickList.children,row=rows[i];
+        rows[pickOn]?.classList.remove('is-on');
+        pickOn=i;
+        if(!row)return pickFind.removeAttribute('aria-activedescendant');
+        row.classList.add('is-on');
+        pickFind.setAttribute('aria-activedescendant',row.id);
+        const top=row.offsetTop,end=top+row.offsetHeight,view=pickList.clientHeight;
+        if(scroll&&(top<pickList.scrollTop||end>pickList.scrollTop+view))pickList.scrollTop=(top+end-view)/2;
+      }
+      async function openPicker(){
+        pickFind.value='';
+        pickMenu.hidden=false;
+        pickBtn.setAttribute('aria-expanded','true');
+        drawPickList();
+        pickMenu.scrollIntoView({block:'nearest'});
+        pickFind.focus({preventScroll:true});
+        const vi=state.lang==='vi',lines=await (vi?window.anatomyVietnamese?.():englishLines());
+        if(!lines||vi!==(state.lang==='vi')||lines===pickLines)return;
+        pickLines=lines;
+        if(pickMenu.hidden)return;
+        drawPickList();
+        pickMenu.scrollIntoView({block:'nearest'});
+      }
+      function closePicker(refocus){
+        pickMenu.hidden=true;
+        pickBtn.setAttribute('aria-expanded','false');
+        if(refocus)pickBtn.focus({preventScroll:true});
+      }
+      function pickSkill(row){
+        if(!row)return;
+        const path=row.dataset.path;
+        closePicker(true);
+        if(path===(labSelection.path||''))return;
+        if(location.protocol!=='file:')history.replaceState(null,'','#anatomy/'+encodeURIComponent(labSelection.remote.id+(path?'#'+path:'')));
+        readCommunity(labSelection.remote,path,labSelection.tree);
+      }
+      pickBtn.onclick=()=>pickMenu.hidden?openPicker():closePicker(true);
+      pickFind.oninput=drawPickList;
+      pickList.onpointermove=e=>{const row=e.target.closest('[role=option]');if(row)pickTo([...pickList.children].indexOf(row),false)};
+      pickList.onclick=e=>pickSkill(e.target.closest('[role=option]'));
+      picker.onkeydown=e=>{
+        if(e.isComposing)return;
+        const n=pickList.children.length,step={ArrowDown:1,ArrowUp:-1}[e.key];
+        if(pickMenu.hidden){if(step){e.preventDefault();openPicker()}return}
+        if(step){e.preventDefault();if(n)pickTo((pickOn+step+n)%n)}
+        else if(e.key==='Enter'&&e.target===pickFind){e.preventDefault();pickSkill(pickList.children[pickOn])}
+        else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closePicker(true)}
+        else if(e.key==='Tab')closePicker();
       };
+      document.addEventListener('pointerdown',e=>{if(!pickMenu.hidden&&!picker.contains(e.target))closePicker()});
       lab('reload').onclick=()=>readCommunity(labSelection.remote,labSelection.path,labSelection.tree,true);
       function loadLabLanguage(sel){
         if(sel.viRequested||!window.anatomyVietnamese)return;
