@@ -11,6 +11,7 @@
   <img src="https://img.shields.io/github/stars/phatnguyen16/stackbook?style=flat" alt="Stars">
   <img src="https://img.shields.io/badge/works%20with-Claude%20%C2%B7%20Codex%20%C2%B7%20ChatGPT%20%C2%B7%20Antigravity%20%C2%B7%20Gemini-26251e" alt="Works with Claude, Codex, ChatGPT, Antigravity, Gemini">
   <img src="https://img.shields.io/badge/license-MIT-f54e00" alt="MIT license">
+  <a href="https://discord.gg/kMD4gVg8Bw"><img src="https://img.shields.io/badge/chat-Discord-5865F2" alt="Join the Discord"></a>
 </p>
 
 A skill is a text file that teaches an AI assistant to do one job well, such as writing meeting notes or building a slide deck. StackBook helps you find good ones, see how they work, and keep track of the ones you have.
