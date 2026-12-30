@@ -2095,7 +2095,6 @@
       .seg-tab { height: auto; }
     }
     .footer-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; font-size: 13px; color: var(--ink-secondary); }
-    .footer-meta .warn { color: var(--state-review); font-weight: 600; }
     /* Security tags and scan filter removed */
     .comm-sidebar-group:has(#comm-scan-chips), hr.side-div:has(+ .comm-sidebar-group #comm-scan-chips), .metric-card .ctx-track { display: none; }
     :root{--lab:#255cce;--lab-wash:#edf3ff}
@@ -3439,7 +3438,6 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         <span id="footer-keys"></span>
       </div>
       <div class="footer-meta">
-        <span id="footer-catalog"></span>
         <span class="footer-links"><a href="https://github.com/phatnguyen16/stackbook" target="_blank" rel="noopener" id="footer-repo"></a> · <a href="https://github.com/phatnguyen16/stackbook/issues/new/choose" target="_blank" rel="noopener" id="footer-issue"></a></span>
       </div>
     </div>
@@ -3741,8 +3739,6 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
           footerKeys: "Press <span class=\"kbd\">⌘K</span> to search · <span class=\"kbd\">Esc</span> to close",
           footerRepo: "Source on GitHub",
           footerIssue: "Feedback / report a skill",
-          catLive: "aitmpl.com · bundled catalog", catCache: "aitmpl.com saved copy", catOffline: "aitmpl.com unreachable: showing 150 offline skills",
-          catGh: "GitHub list updated", catLabel: "Catalog",
           toastProfileSaved: "Community feed tailored to your role",
           toastProfileCleared: "Profile cleared",
           toastCopied: "Copied: "
@@ -3890,8 +3886,6 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
           footerKeys: "Nhấn <span class=\"kbd\">⌘K</span> để tìm · <span class=\"kbd\">Esc</span> để đóng",
           footerRepo: "Mã nguồn trên GitHub",
           footerIssue: "Góp ý / báo skill lỗi",
-          catLive: "aitmpl.com · danh mục đóng gói", catCache: "aitmpl.com bản đã lưu", catOffline: "Không tải được aitmpl.com: đang hiện 150 skill offline",
-          catGh: "Danh sách GitHub cập nhật", catLabel: "Catalog",
           toastProfileSaved: "Đã cập nhật gợi ý theo hồ sơ của bạn",
           toastProfileCleared: "Đã xóa hồ sơ gợi ý",
           toastCopied: "Đã copy: "
@@ -4766,7 +4760,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         document.getElementById('palette-legend').textContent = t('paletteLegend');
         document.getElementById('footer-copy').innerHTML = t('footerCopy');
         document.getElementById('footer-keys').innerHTML = t('footerKeys');
-        renderCatalogInfo();
+        renderFooterLinks();
         renderEcosystemStrip();
       }
 
@@ -7002,7 +6996,6 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
           starDate = snapshot?.updatedAt?.slice(0, 10) || '';
           if (!res.ok) return;
           const data = await res.json();
-          catalogInfo.ghAt = data.generatedAt || '';
           GITHUB_SKILLS = [...(data.skills || []), ...extraRepos].filter((g) => g && g.path && g.name && (g.app === true ? /^[\w.-]+\/[\w.-]+$/.test(g.repo) : g.install && INSTALL_RX.test(g.install))).map(mapGithub);
           setCatalog();
           renderStaticI18n();
@@ -7010,10 +7003,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         } catch (_) { /* opened from disk or offline: aitmpl only */ }
       }
 
-      const catalogInfo = { mode: 'offline', at: 0, ghAt: '' };
-      function renderCatalogInfo() {
-        const el = document.getElementById('footer-catalog');
-        if (!el) return;
+      function renderFooterLinks() {
         document.getElementById('footer-repo').textContent = t('footerRepo');
         const repoLink = document.getElementById('nav-repo');
         repoLink.href = document.getElementById('footer-repo').href;
@@ -7021,11 +7011,6 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         repoLink.setAttribute('aria-label', repoLink.title);
         repoLink.innerHTML = VNLOGOS_MONO_SVGS.github;
         document.getElementById('footer-issue').textContent = t('footerIssue');
-        const fmt = (d) => new Date(d).toLocaleDateString(state.lang === 'vi' ? 'vi-VN' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-        const live = catalogInfo.mode === 'live' ? t('catLive')
-          : catalogInfo.mode === 'cache' ? t('catCache') + ' (' + timeAgo(catalogInfo.at) + ')'
-          : '<span class="warn">' + t('catOffline') + '</span>';
-        el.innerHTML = t('catLabel') + ': ' + live + (catalogInfo.ghAt ? ' · ' + t('catGh') + ' ' + fmt(catalogInfo.ghAt) : '') + (starDate ? ' · ' + words('số sao ', 'stars ') + fmt(starDate) : '');
       }
 
       async function loadLiveCatalog() {
@@ -7041,7 +7026,6 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
             c.severity || '', c.downloads || 0, c.job
           ]).sort((a, b) => b[5] - a[5]);
           if (rows.length < 20) return;
-          catalogInfo.mode = 'live';
           setCatalog(rows);
           try { localStorage.setItem('stackbook_catalog_v2', JSON.stringify({ at: Date.now(), rows })); } catch (_) {}
           renderStaticI18n();
@@ -7113,7 +7097,6 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
       try {
         const cached = JSON.parse(localStorage.getItem('stackbook_catalog_v2') || 'null');
         const okCache = cached && Array.isArray(cached.rows) && cached.rows.length >= 20;
-        if (okCache) { catalogInfo.mode = 'cache'; catalogInfo.at = cached.at || 0; }
         setCatalog(okCache ? cached.rows : AITMPL_FALLBACK);
       } catch (_) { setCatalog(AITMPL_FALLBACK); }
       let library={};

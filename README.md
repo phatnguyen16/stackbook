@@ -185,7 +185,7 @@ Only install StackBook from `phatnguyen16/stackbook` on GitHub.
 
 ## Where the data comes from
 
-- **The catalogue** is a saved copy, kept in this repo. One part comes from aitmpl.com. The other is built from GitHub: the most-installed skills on skills.sh, plus picks added by hand. The page footer shows the date of the GitHub part.
+- **The catalogue** is a saved copy, kept in this repo. One part comes from aitmpl.com. The other is built from GitHub: the most-installed skills on skills.sh, plus picks added by hand.
 - **Stars** and the **Breaking out this week** board are set to refresh every Sunday night, Vietnam time, through a [GitHub Action](.github/workflows/weekly-stars.yml).
 - **Skill files** in Anatomy are read from their public GitHub repos when you open them.
 
