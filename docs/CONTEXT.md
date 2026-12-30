@@ -107,6 +107,7 @@ On a test machine with about 290 skills: 9 jobs, about half flagged with look-al
 - `stackbook.json`: the skills and plugins the website imports (`-o x.html` still builds the old single-file page).
 - `logo/d.svg`: the chosen logo.
 - `docs/anatomy-*.js|css`: loaded by `loadAnatomy()` in `docs/index.html` when someone first opens Anatomy, not by `<script>` tags. A new or changed file goes in its list `anatomyScripts` / `anatomyStyles` (order matters); raise its `?v=`.
+- Community, ready-made sets: `PACKS` in `docs/index.html`. A set with a `role` replaces the office sets when that role is chosen (only `student` so far); `does` holds one short line per skill, in both languages. No skill that aitmpl.com's scan rates HIGH or CRITICAL goes in a set; a test checks this.
 - Personal, look-alikes: `lookAlikes()` in `docs/index.html` turns each skill's `overlaps` into groups (three strengths, by `alike`). Pairs inside one plugin are only counted: Claude Code cannot switch off one skill of a plugin.
 - Personal, removing: every Remove button is `binButton(key)` (`s:<skill id>` or `p:<plugin>`) and only fills the in-memory `bin`; `binPlan()` writes the one command. The page itself never touches files.
 - `docs/anatomy-en.json` and the `skills` part of `docs/anatomy-vi.json`: one line per skill inside a collection (`<collection id>#<path>`), shown in Anatomy's skill picker (`drawPicker()` in `docs/index.html`). A collection added to `anatomy-paths.json` needs both; a test checks this.

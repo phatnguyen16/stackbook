@@ -475,7 +475,8 @@ console.log(JSON.stringify({ found: Object.fromEntries(JSON.parse(queries).map((
         # query -> (must be in the first two, must not appear at all)
         want = {"dịch tiếng anh": ("baoyu-translate", "cel-debugging"), "dich tieng anh": ("baoyu-translate", "cel-debugging"),
                 "học tiếng trung": ("teach", "animation-vocabulary"), "học toán": ("math-olympiad", "codebase-design"),
-                "đặt vé máy bay": ("govisit-toolkit", "routines"), "học sql": ("sql-queries", "book-to-skill"), "viết cv tiếng anh": ("resume-ats-optimizer", "baoyu-translate")}
+                "đặt vé máy bay": ("govisit-toolkit", "routines"), "học sql": ("sql-queries", "book-to-skill"), "viết cv tiếng anh": ("resume-ats-optimizer", "baoyu-translate"),
+                "thực tập": ("cover-letter-generator", "math-olympiad"), "bài tập nhóm": ("doc-coauthoring", "math-olympiad")}
         js = """const fs = require('fs'), [dir, queries] = process.argv.slice(1), read = (f) => JSON.parse(fs.readFileSync(dir + f, 'utf8'));
 eval(fs.readFileSync(dir + '/search.js', 'utf8'));
 const old = read('/community-snapshot.json'), list = [...read('/catalog-github.json').skills, ...(old.skills || old)];
@@ -484,7 +485,7 @@ console.log(JSON.stringify(Object.fromEntries(JSON.parse(queries).map((q) => [q,
         got = json.loads(out.stdout or out.stderr)
         self.assertEqual({q: got[q][:3] for q, (first, never) in want.items() if first not in got[q][:2] or never in got[q]}, {})
 
-    def test_office_packs_exist_in_the_catalog_and_lead_their_search(self):
+    def test_packs_exist_in_the_catalog_and_are_not_risky(self):
         root = os.path.join(os.path.dirname(__file__), "..", "docs")
         load = lambda n: json.load(open(os.path.join(root, n), encoding="utf-8"))
         html = open(os.path.join(root, "index.html"), encoding="utf-8").read()
@@ -493,9 +494,12 @@ console.log(JSON.stringify(Object.fromEntries(JSON.parse(queries).map((q) => [q,
         snapshot = load("community-snapshot.json")
         rows = snapshot if isinstance(snapshot, list) else snapshot["skills"]
         known = {s["id"].replace("community:", "") for s in rows} | {"gh:" + s["path"] for s in load("catalog-github.json")["skills"]}
-        self.assertEqual((len(ids), [i for i in ids if i not in known]), (15, []))
+        self.assertEqual((len(ids), [i for i in ids if i not in known]), (30, []))
         risky = {s["id"].replace("community:", "") for s in rows if s["severity"] in ("HIGH", "CRITICAL")}
         self.assertFalse(risky & set(ids))
+        # a set for a role says in both languages what each of its three skills does
+        said = [[len(re.findall("'.*?'", x)) for x in pair] for pair in re.findall(r"does: \{ vi: \[(.*?)\], en: \[(.*?)\]", block)]
+        self.assertEqual((block.count("role: 'student'"), said), (5, [[3, 3]] * 5))
 
     def test_weekly_star_gain_is_scaled_to_seven_days(self):
         import datetime, importlib.util

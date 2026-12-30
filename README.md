@@ -51,7 +51,7 @@ Three sections, each with its own colour. The buttons at the top switch between 
 
 2,400+ skills and plugins, plus an app, collected from aitmpl.com and GitHub.
 
-- **Ready-made sets** for common office work: meetings, email, slides, Excel and reports, documents and translation. One button copies the install command for all three skills in a set.
+- **Ready-made sets** for common office work: meetings, email, slides, Excel and reports, documents and translation. Choose **Student** and they change to essays, exam prep, presentations, group work and internships. One button copies the install command for all three skills in a set.
 - **Filters** by role, job and platform. Jobs come in two levels: pick a group such as Business, then a job inside it. Set up a profile and the list is ranked for your work.
 - **Plugin view** groups skills by the repo they come from, with the big AI companies first. **Look inside** lists what a plugin holds.
 - **Mod view** lists 61 mods for Claude Code: side panes, small games, safety checks. 54 come from [claude-code-templates](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/mods), with their install counts, and 7 ship inside Claude Code. A mod is code that runs with your permissions, so open its source before you install it.

@@ -1127,6 +1127,7 @@
     .pack li span:last-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
     .pack li button:hover span:last-child { text-decoration:underline; text-underline-offset:3px }
     .pack .btn { justify-content:center }
+    .pack li small { display:block; margin-top:2px; white-space:normal; font:400 13px/1.35 var(--font-sans); letter-spacing:0; color:var(--ink-muted) }
     @media(max-width:1180px) { .packs { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:minmax(230px,1fr); overflow-x:auto; scroll-snap-type:x proximity; margin-inline:calc(var(--pad)*-1); padding:0 var(--pad) 6px; scroll-padding-inline:var(--pad); scrollbar-width:none } .pack { scroll-snap-align:start } }
     .foryou-empty { display:grid; gap:12px; justify-items:center; max-width:44ch; margin:auto; padding:20px 0 4px; text-align:center; font-size:var(--text-sm); color:var(--ink-secondary) }
     .sample-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:20px 0 16px; padding:12px 16px; border:1px solid var(--personal-border); border-radius:14px; background:var(--personal-soft); color:var(--personal-soft-ink); font-size:var(--text-sm) }
@@ -3622,7 +3623,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
     <span id="toast-msg"></span>
   </div>
 
-  <script src="search.js?v=3"></script>
+  <script src="search.js?v=4"></script>
   <script>
     (function () {
       /* ----------------------------------------------------------------------
@@ -4145,13 +4146,24 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         return [...new Set(raw.filter((w) => DOMAIN_ACRONYMS.has(w) || (w.length >= 3 && !STOP_WORDS.has(w))))];
       }
 
-      // Ready-made sets for office work. Their skills also rank first when the search asks for that kind of work.
+      // Ready-made sets. Those with a role replace the office ones for that role; does = what each skill does, in the same order.
+      // Their skills also rank first when the search asks for that kind of work.
       const PACKS = [
         { id: 'meeting', icon: 'task', vi: 'Họp', en: 'Meetings', asks: 'họp|cuoc hop|bien ban|lich hop|meeting', skills: ['productivity/meeting-insights-analyzer', 'gh:openai/skills/notion-meeting-intelligence', 'gh:googleworkspace/cli/gws-calendar'] },
         { id: 'email', icon: 'pen', vi: 'Email', en: 'Email', asks: 'email|mail|gmail', skills: ['enterprise-communication/email-composer', 'gh:googleworkspace/cli/gws-gmail-triage', 'gh:blader/humanizer/humanizer'] },
         { id: 'slides', icon: 'pm', vi: 'Slide thuyết trình', en: 'Slides', asks: 'slide|slides|thuyet trinh|presentation|powerpoint', skills: ['gh:anthropics/skills/pptx', 'gh:anthropics/skills/theme-factory', 'gh:conardli/garden-skills/web-video-presentation'] },
         { id: 'reports', icon: 'ba-da', vi: 'Excel và báo cáo', en: 'Excel and reports', asks: 'excel|bang tinh|spreadsheet|bao cao', skills: ['gh:anthropics/skills/xlsx', 'enterprise-communication/excel-analysis', 'operations/weekly-ops-report'] },
-        { id: 'documents', icon: 'doc', vi: 'Tài liệu và dịch', en: 'Documents and translation', asks: 'tai lieu|van ban|dịch|word|pdf|translate|document', skills: ['gh:jimliu/baoyu-skills/baoyu-translate', 'gh:anthropics/skills/docx', 'gh:anthropics/skills/pdf'] }
+        { id: 'documents', icon: 'doc', vi: 'Tài liệu và dịch', en: 'Documents and translation', asks: 'tai lieu|van ban|dịch|word|pdf|translate|document', skills: ['gh:jimliu/baoyu-skills/baoyu-translate', 'gh:anthropics/skills/docx', 'gh:anthropics/skills/pdf'] },
+        { id: 'essay', role: 'student', vi: 'Viết luận', en: 'Essays', asks: 'viet luan|bai luan|tieu luan|luan van|khoa luan|essay|essays|dissertation', skills: ['scientific/openalex-database', 'business-marketing/content-research-writer', 'marketing/claim-source-checker'],
+          does: { vi: ['Tìm bài báo khoa học', 'Lập dàn ý, góp ý từng đoạn', 'Soi trích dẫn có đúng nguồn'], en: ['Finds research papers', 'Outlines and gives feedback', 'Checks quotes against sources'] } },
+        { id: 'exam', role: 'student', vi: 'Ôn thi', en: 'Exam prep', asks: 'on thi|on bai|hoc bai|exam|exams|exam prep', skills: ['gh:mattpocock/skills/teach', 'gh:virgiliojr94/book-to-skill/book-to-skill', 'gh:Aaryan1524/Visualize/visualize'],
+          does: { vi: ['Dạy từng bài, có câu hỏi ôn', 'Biến giáo trình thành trợ lý', 'Giải thích bằng hình động'], en: ['Short lessons with practice', 'Makes your textbook a helper', 'Explains with animation'] } },
+        { id: 'talk', role: 'student', vi: 'Thuyết trình nhóm', en: 'Presentations', asks: 'thuyet trinh nhom|group presentation', skills: ['gh:anthropics/skills/pptx', 'gh:anthropics/skills/theme-factory', 'gh:wondelai/skills/made-to-stick'],
+          does: { vi: ['Làm file PowerPoint', 'Phối màu và font cho slide', 'Sửa lời nói cho dễ nhớ'], en: ['Makes the PowerPoint file', 'Matches colours and fonts', 'Makes the message stick'] } },
+        { id: 'teamwork', role: 'student', vi: 'Làm việc nhóm', en: 'Group work', asks: 'lam viec nhom|bai tap nhom|group work|group project', skills: ['gh:phuryn/pm-skills/summarize-meeting', 'gh:anthropics/skills/doc-coauthoring', 'enterprise-communication/feedback-mastery'],
+          does: { vi: ['Ghi biên bản, ai làm gì', 'Cùng viết báo cáo', 'Góp ý bạn trong nhóm'], en: ['Minutes with who does what', 'Writes the report together', 'Gives a teammate feedback'] } },
+        { id: 'intern', role: 'student', vi: 'Xin thực tập', en: 'Internships', asks: 'thuc tap|xin viec|internship|internships', skills: ['career/resume-tailor', 'career/cover-letter-generator', 'career/interview-prep-generator'],
+          does: { vi: ['Sửa CV theo tin tuyển dụng', 'Viết thư xin việc', 'Luyện trả lời phỏng vấn'], en: ['Fits your CV to the job post', 'Writes the cover letter', 'Practises interview answers'] } }
       ];
       // Search itself lives in search.js. Skill -> score, best first; .info says how the query was read.
       function searchHits(list, query) {
@@ -5616,11 +5628,12 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
       };
 
       function renderPacks() {
-        const sets = PACKS.map((p) => ({ ...p, list: p.skills.map((id) => COMMUNITY_SKILLS.find((s) => s.id === 'community:' + id)).filter(Boolean) })).filter((p) => p.list.length);
+        const role = PACKS.find((p) => p.role && p.role === state.profile?.role)?.role;
+        const sets = PACKS.filter((p) => p.role === role).map((p) => ({ ...p, list: p.skills.map((id) => COMMUNITY_SKILLS.find((s) => s.id === 'community:' + id)).filter(Boolean) })).filter((p) => p.list.length);
         const box = document.getElementById('packs-section');
-        box.innerHTML = '<div class="sec-head"><div><div class="sec-kicker">' + words('Bộ skill có sẵn', 'Ready-made sets') + '</div><h2 class="sec-title">' + words('Bạn cần làm việc gì?', 'What do you need to do?') + '</h2></div></div><div class="packs">' +
+        box.innerHTML = '<div class="sec-head"><div><div class="sec-kicker">' + (role ? words('Bộ skill cho sinh viên', 'Sets for students') : words('Bộ skill có sẵn', 'Ready-made sets')) + '</div><h2 class="sec-title">' + (role ? words('Tuần này phải nộp gì?', 'What is due this week?') : words('Bạn cần làm việc gì?', 'What do you need to do?')) + '</h2></div></div><div class="packs">' +
           sets.map((p) => '<article class="pack"><h3>' + esc(p[state.lang]) + '</h3><ul>' +
-            p.list.map((s) => '<li><button type="button" data-pack-skill="' + esc(s.id) + '" title="' + esc(skillWhat(s)) + '">' + renderSkillIcon(s, 28) + '<span>' + esc(s.name) + '</span></button></li>').join('') +
+            p.list.map((s) => '<li><button type="button" data-pack-skill="' + esc(s.id) + '" title="' + esc(skillWhat(s)) + '">' + renderSkillIcon(s, 28) + '<span>' + esc(s.name) + (p.does ? '<small>' + esc(p.does[state.lang][p.skills.indexOf(s.id.replace('community:', ''))]) + '</small>' : '') + '</span></button></li>').join('') +
             '</ul><button type="button" class="btn btn-sm" data-pack-copy="' + p.id + '">' + lineIcon('copy') + words('Copy lệnh cài ' + p.list.length + ' skill', 'Copy install for ' + p.list.length) + '</button></article>').join('') + '</div>';
         box.querySelectorAll('[data-pack-skill]').forEach((b) => b.addEventListener('click', () => openDrawer('community', b.dataset.packSkill)));
         box.querySelectorAll('[data-pack-copy]').forEach((b) => b.addEventListener('click', () => {
