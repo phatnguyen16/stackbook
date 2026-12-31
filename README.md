@@ -21,13 +21,13 @@ It comes in two parts:
 - **A website**, in English or Vietnamese. Nothing to install.
 - **A small plugin** for your AI tool. It lists the skills you have, and asks which one to use before a task.
 
-**[Open StackBook on the web](https://phatnguyen16.github.io/stackbook/)**
+**[Open StackBook on the web](https://stackbook.org/)**
 
 ![The Community page: a search box, role shortcuts, and ready-made sets for meetings, email, slides, Excel and documents](docs/readme/community.png)
 
 ## Start here
 
-**Just looking?** [Open the website](https://phatnguyen16.github.io/stackbook/). Type a task in the search box, or start from one of the ready-made sets.
+**Just looking?** [Open the website](https://stackbook.org/). Type a task in the search box, or start from one of the ready-made sets.
 
 **Want your own skills in it?** In Claude Code, send these one at a time:
 
@@ -91,8 +91,8 @@ You can also paste a `SKILL.md` or open one from your computer. Your browser rea
 
 Two pages worth a look:
 
-- [Freefall](https://phatnguyen16.github.io/stackbook/#anatomy/community%3Agh%3Awalidboulanouar%2Ffreefall), a voice and screen app, explained with a short 3D film.
-- [vnlogos](https://phatnguyen16.github.io/stackbook/#anatomy/community%3Agh%3ARinNguyens%2Fvnlogos%2Fvnlogos), a searchable library of almost 3,000 Vietnamese bank, brand, food, province and tech logos and icons.
+- [Freefall](https://stackbook.org/#anatomy/community%3Agh%3Awalidboulanouar%2Ffreefall), a voice and screen app, explained with a short 3D film.
+- [vnlogos](https://stackbook.org/#anatomy/community%3Agh%3ARinNguyens%2Fvnlogos%2Fvnlogos), a searchable library of almost 3,000 Vietnamese bank, brand, food, province and tech logos and icons.
 
 ## The popup
 
