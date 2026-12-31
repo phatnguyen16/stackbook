@@ -2041,6 +2041,7 @@
       .cards-grid.list-mode :is(.skill-desc,.foot-note,.foot-link){display:none}
     }
     @media(max-width:639px){
+      .foryou-row-note{white-space:normal}
       .search-input,#palette-input,.text-input,.text-area{font-size:16px}
       .search-kbd{display:none}
       .search-input{padding-left:44px}
@@ -4083,7 +4084,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         pSort: 'relevance',
         pView: 'grid',
         cQuery: '',
-        cRole: 'All',
+        cRole: savedProfile?.role || 'All', cRoleAuto: true, // auto: set by the profile, lifted while searching or inside one plugin
         cJob: 'All',
         cGroup: 'skill',
         cPlugin: 'All',
@@ -4155,16 +4156,31 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         { id: 'reports', icon: 'ba-da', vi: 'Excel và báo cáo', en: 'Excel and reports', asks: 'excel|bang tinh|spreadsheet|bao cao', skills: ['gh:anthropics/skills/xlsx', 'enterprise-communication/excel-analysis', 'operations/weekly-ops-report'] },
         { id: 'documents', icon: 'doc', vi: 'Tài liệu và dịch', en: 'Documents and translation', asks: 'tai lieu|van ban|dịch|word|pdf|translate|document', skills: ['gh:jimliu/baoyu-skills/baoyu-translate', 'gh:anthropics/skills/docx', 'gh:anthropics/skills/pdf'] },
         { id: 'essay', role: 'student', vi: 'Viết luận', en: 'Essays', asks: 'viet luan|bai luan|tieu luan|luan van|khoa luan|essay|essays|dissertation', skills: ['scientific/openalex-database', 'business-marketing/content-research-writer', 'marketing/claim-source-checker'],
-          does: { vi: ['Tìm bài báo khoa học', 'Lập dàn ý, góp ý từng đoạn', 'Soi trích dẫn có đúng nguồn'], en: ['Finds research papers', 'Outlines and gives feedback', 'Checks quotes against sources'] } },
+          does: { vi: ['Tìm bài báo khoa học', 'Lập dàn ý, góp ý từng đoạn', 'Soi trích dẫn có đúng nguồn'], en: ['Finds research papers', 'Outlines and gives feedback', 'Checks quotes against sources'] },
+          more: ['gh:anthropics/skills/docx', 'Xuất bài ra file Word đúng định dạng', 'Turns the essay into a clean Word file'] },
         { id: 'exam', role: 'student', vi: 'Ôn thi', en: 'Exam prep', asks: 'on thi|on bai|hoc bai|exam|exams|exam prep', skills: ['gh:mattpocock/skills/teach', 'gh:virgiliojr94/book-to-skill/book-to-skill', 'gh:Aaryan1524/Visualize/visualize'],
-          does: { vi: ['Dạy từng bài, có câu hỏi ôn', 'Biến giáo trình thành trợ lý', 'Giải thích bằng hình động'], en: ['Short lessons with practice', 'Makes your textbook a helper', 'Explains with animation'] } },
+          does: { vi: ['Dạy từng bài, có câu hỏi ôn', 'Biến giáo trình thành trợ lý', 'Giải thích bằng hình động'], en: ['Short lessons with practice', 'Makes your textbook a helper', 'Explains with animation'] },
+          more: ['gh:intellectronica/agent-skills/youtube-transcript', 'Lấy lời giảng từ video YouTube để ôn', 'Gets the text of a YouTube lecture'] },
         { id: 'talk', role: 'student', vi: 'Thuyết trình nhóm', en: 'Presentations', asks: 'thuyet trinh nhom|group presentation', skills: ['gh:anthropics/skills/pptx', 'gh:anthropics/skills/theme-factory', 'gh:wondelai/skills/made-to-stick'],
-          does: { vi: ['Làm file PowerPoint', 'Phối màu và font cho slide', 'Sửa lời nói cho dễ nhớ'], en: ['Makes the PowerPoint file', 'Matches colours and fonts', 'Makes the message stick'] } },
+          does: { vi: ['Làm file PowerPoint', 'Phối màu và font cho slide', 'Sửa lời nói cho dễ nhớ'], en: ['Makes the PowerPoint file', 'Matches colours and fonts', 'Makes the message stick'] },
+          more: ['gh:cathrynlavery/diagram-design/diagram-design', 'Vẽ sơ đồ để chèn vào slide', 'Draws diagrams for your slides'] },
         { id: 'teamwork', role: 'student', vi: 'Làm việc nhóm', en: 'Group work', asks: 'lam viec nhom|bai tap nhom|group work|group project', skills: ['gh:phuryn/pm-skills/summarize-meeting', 'gh:anthropics/skills/doc-coauthoring', 'enterprise-communication/feedback-mastery'],
-          does: { vi: ['Ghi biên bản, ai làm gì', 'Cùng viết báo cáo', 'Góp ý bạn trong nhóm'], en: ['Minutes with who does what', 'Writes the report together', 'Gives a teammate feedback'] } },
+          does: { vi: ['Ghi biên bản, ai làm gì', 'Cùng viết báo cáo', 'Góp ý bạn trong nhóm'], en: ['Minutes with who does what', 'Writes the report together', 'Gives a teammate feedback'] },
+          more: ['gh:phuryn/pm-skills/survey-design', 'Soạn bảng khảo sát cho bài nhóm', 'Writes the survey for your project'] },
         { id: 'intern', role: 'student', vi: 'Xin thực tập', en: 'Internships', asks: 'thuc tap|xin viec|internship|internships', skills: ['career/resume-tailor', 'career/cover-letter-generator', 'career/interview-prep-generator'],
-          does: { vi: ['Sửa CV theo tin tuyển dụng', 'Viết thư xin việc', 'Luyện trả lời phỏng vấn'], en: ['Fits your CV to the job post', 'Writes the cover letter', 'Practises interview answers'] } }
+          does: { vi: ['Sửa CV theo tin tuyển dụng', 'Viết thư xin việc', 'Luyện trả lời phỏng vấn'], en: ['Fits your CV to the job post', 'Writes the cover letter', 'Practises interview answers'] },
+          more: ['career/linkedin-profile-optimizer', 'Sửa hồ sơ LinkedIn cho nhà tuyển dụng thấy', 'Gets your LinkedIn seen by recruiters'] }
       ];
+      // role -> skill id -> what its set says about it. The suggestions, the role filter and the ranking all read this, so they agree with the sets on screen.
+      const ROLE_SETS = {};
+      PACKS.filter((p) => p.role).forEach((p) => {
+        const byId = ROLE_SETS[p.role] ??= {};
+        p.skills.forEach((id, i) => { byId['community:' + id] = { set: p, does: { vi: p.does.vi[i], en: p.does.en[i] }, order: Object.keys(byId).length }; });
+      });
+      PACKS.filter((p) => p.role).forEach((p) => { ROLE_SETS[p.role]['community:' + p.more[0]] = { set: p, next: true, does: { vi: p.more[1], en: p.more[2] }, order: Object.keys(ROLE_SETS[p.role]).length }; });
+      // Your own role also takes in the jobs you ticked in your profile.
+      const inRole = (s, role) => (s.roles || []).includes(role) || !!ROLE_SETS[role]?.[s.id] ||
+        (role === state.profile?.role && (state.profile.useCases || []).some((u) => (s.useCases || []).includes(u)));
       // Search itself lives in search.js. Skill -> score, best first; .info says how the query was read.
       function searchHits(list, query) {
         const asked = PACKS.filter((p) => p.asks.split('|').some((w) => stackSearch.says(query, w))).flatMap((p) => p.skills.map((id) => 'community:' + id));
@@ -4188,7 +4204,9 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
       const RECENT = 'stackbook-recent-searches';
       const recentSearches = () => { try { const x = JSON.parse(localStorage.getItem(RECENT)); return Array.isArray(x) ? x.filter((q) => typeof q === 'string').slice(0, 5) : []; } catch { return []; } };
       const rememberSearch = (query) => { const q = query.trim().slice(0, 80); if (q.length > 1) try { localStorage.setItem(RECENT, JSON.stringify([q, ...recentSearches().filter((x) => x.toLowerCase() !== q.toLowerCase())].slice(0, 5))); } catch {} };
-      const SEARCH_IDEAS = { vi: ['viết biên bản họp', 'làm slide', 'soi hợp đồng', 'vẽ sơ đồ quy trình', 'phân tích Excel', 'đòi nợ khách'], en: ['meeting minutes', 'make slides', 'review a contract', 'process diagram', 'analyze Excel', 'chase an invoice'] };
+      const SEARCH_IDEAS = { vi: ['viết biên bản họp', 'làm slide', 'soi hợp đồng', 'vẽ sơ đồ quy trình', 'phân tích Excel', 'đòi nợ khách'], en: ['meeting minutes', 'make slides', 'review a contract', 'process diagram', 'analyze Excel', 'chase an invoice'],
+        student: { vi: ['viết tiểu luận', 'ôn thi', 'thuyết trình', 'bài tập nhóm', 'xin thực tập', 'học tiếng Trung'], en: ['essay', 'exam', 'make slides', 'group work', 'internship', 'learn a language'] } };
+      const searchIdeas = () => (SEARCH_IDEAS[state.profile?.role] || SEARCH_IDEAS)[state.lang];
 
       // A plugin fits when its own name fits, or when several of its skills do.
       function searchPlugins(kind, query) {
@@ -4218,6 +4236,11 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         let score = 0;
         const reasons = [];
 
+        const known = ROLE_SETS[profile.role]?.[skill.id];
+        if (known) {
+          const { set, next, does, order } = known;
+          return { score: 300 - order, matchPct: 99, reasons: [(next ? words('Thêm cho bộ ', 'Goes with ') : words('Trong bộ ', 'In the set ')) + set[state.lang] + ': ' + does[state.lang]] };
+        }
         if (profile.role && (skill.roles || []).includes(profile.role)) {
           score += 45;
           const rObj = ROLES.find((r) => r.id === profile.role);
@@ -4239,7 +4262,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         if (customRaw) {
           const hayStr = fold(
             skill.name + ' ' + skill.what + ' ' + (skill.whatVi || '') + ' ' + skill.description + ' ' + skill.job + ' ' +
-            (skill.roles || []).join(' ') + ' ' + (skill.keywords || []).join(' ')
+            (skill.roles || []).filter((r) => r !== profile.role).join(' ') + ' ' + (skill.keywords || []).join(' ')
           );
           const hayWords = new Set(hayStr.split(/[^a-z0-9]+/).filter(Boolean));
           const tokens = extractTokens(customRaw);
@@ -4270,9 +4293,6 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
               reasons.push(state.lang === 'vi' ? 'Khớp mô tả công việc của bạn' : 'Matches your custom workflow');
             }
           }
-        }
-
-        if (score > 0) {
         }
 
         const clamped = Math.max(0, score);
@@ -4961,6 +4981,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
           if (prof) localStorage.setItem('stackbook_profile_v1', JSON.stringify(prof));
           else localStorage.removeItem('stackbook_profile_v1');
         } catch (_) {}
+        state.cRole = prof?.role || 'All'; state.cRoleAuto = true;
         updateNavCta();
       }
 
@@ -5435,7 +5456,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
       const PRESET_PROFILES = {
         ba: { role: 'ba-da', customRole: 'Business Analytics / PL-300', useCases: ['data-sql', 'prd'], customGoal: 'Power BI dashboards, SQL queries, KPI reports' },
         pm: { role: 'pm', customRole: '', useCases: ['prd', 'ui-slides'], customGoal: 'PRDs, stakeholder specs, pitch decks' },
-        student: { role: 'student', customRole: 'International student', useCases: ['study', 'docs-pdf'], customGoal: 'ôn thi PTE, HSK flashcards, APA citations' },
+        student: { role: 'student', customRole: '', useCases: ['study', 'docs-pdf'], customGoal: '' },
         vibe: { role: 'vibe-coder', customRole: 'Indie / Vibe Coder', useCases: ['vibe-webapp', 'ui-slides'], customGoal: 'vibe code web app, Next.js Tailwind, Supabase RLS, deploy Vercel' }
       };
 
@@ -5655,8 +5676,9 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
           rec: recommendForUser(c, state.profile)
         }));
 
+        const onScreen = (s) => { const known = ROLE_SETS[state.profile?.role]?.[s.id]; return !!known && !known.next; }; // already offered in a set above
         let worth = analyzed
-          .filter((x) => !x.match)
+          .filter((x) => !x.match && !onScreen(x.c) && (!state.profile?.role || inRole(x.c, state.profile.role)))
           .sort((a, b) => b.rec.score - a.rec.score || (b.c.pop || 0) - (a.c.pop || 0) || a.c.name.localeCompare(b.c.name));
         if (['stars', 'hot'].includes(state.cSort) && !state.profile) worth = rankRepos(worth, false, state.cSort === 'hot' ? 'gain' : 'stars');
         const covered = analyzed
@@ -5684,7 +5706,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
               '<span class="foryou-title"><span class="foryou-title-dot is-worth" aria-hidden="true">' + lineIcon('worth') + '</span>' + esc(state.profile ? t('worthTitlePersonal') : t('worthTitleDefault')) + '</span>' +
               (counted.worth ? '<span class="badge-pill badge-community">' + number(worth.length) + ' ' + esc(t('gapsUnit')) + '</span>' : '') +
             '</div>' +
-            worth.slice(0, 3).map(({ c, rec }) => {
+            worth.slice(0, ROLE_SETS[state.profile?.role] ? 5 : 3).map(({ c, rec }) => {
               const gap = (state.lang === 'vi' && c.gapHintVi) ? c.gapHintVi : c.gapHint;
               const badge = false
                 ? ' ' + scanBadgeHtml(c.scan)
@@ -5725,8 +5747,9 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
 
         document.querySelector('[data-go-personal]')?.addEventListener('click', () => switchSection('personal'));
 
+        const cRole = state.cRoleAuto && (state.cQuery.trim() || state.cPlugin !== 'All') ? 'All' : state.cRole;
         const facetOk = (s, skip) =>
-          (skip === 'role' || state.cRole === 'All' || (s.roles || []).includes(state.cRole)) &&
+          (skip === 'role' || cRole === 'All' || inRole(s, cRole)) &&
           (skip === 'job' || state.cJob === 'All' || inJob(state.cJob, s.job)) &&
           (skip === 'plugin' || state.cPlugin === 'All' || packOf(s) === state.cPlugin) &&
           (skip === 'plat' || state.cPlatform === 'All' || (s.platforms || []).includes(state.cPlatform)) &&
@@ -5745,13 +5768,13 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         const roleChips = [{ id: 'All', label: t('allRolesLabel'), count: countOf(rolePool) }, ...ROLES.map((r) => ({
           id: r.id,
           label: r.short[state.lang],
-          count: countOf(rolePool.filter((s) => (s.roles || []).includes(r.id)))
-        }))].filter((r) => r.count > 0 || r.id === 'All' || r.id === state.cRole);
+          count: countOf(rolePool.filter((s) => inRole(s, r.id)))
+        }))].filter((r) => r.count > 0 || r.id === 'All' || r.id === cRole);
         document.getElementById('comm-role-chips').innerHTML = roleChips.map((r) =>
-          '<button type="button" class="job-btn" data-crole="' + esc(r.id) + '" aria-pressed="' + (state.cRole === r.id) + '"><span>' + esc(r.label) + '</span><span>' + number(r.count) + '</span></button>'
+          '<button type="button" class="job-btn" data-crole="' + esc(r.id) + '" aria-pressed="' + (cRole === r.id) + '"><span>' + esc(r.label) + '</span><span>' + number(r.count) + '</span></button>'
         ).join('');
         document.querySelectorAll('[data-crole]').forEach((b) => {
-          b.addEventListener('click', () => { state.cRole = b.dataset.crole; renderCommunity(); });
+          b.addEventListener('click', () => { state.cRole = b.dataset.crole; state.cRoleAuto = false; renderCommunity(); });
         });
 
         jobList(document.getElementById('comm-job-chips'), state.cJob, (key) => countOf(key === 'All' ? jobPool : jobPool.filter((s) => inJob(key, s.job))), (key) => { state.cJob = key; renderCommunity(); });
@@ -5789,7 +5812,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
           b.addEventListener('click', () => { state.cPlatform = b.dataset.cplat; renderCommunity(); });
         });
 
-        const extraFilterCount = modMode ? Number(state.cMod !== 'All') : (state.cRole !== 'All' ? 1 : 0) + (state.cJob !== 'All' ? 1 : 0) + (state.cPlatform !== 'All' ? 1 : 0) + (state.cScan !== 'all' ? 1 : 0) + (state.cHideCovered ? 1 : 0);
+        const extraFilterCount = modMode ? Number(state.cMod !== 'All') : (cRole !== 'All' ? 1 : 0) + (state.cJob !== 'All' ? 1 : 0) + (state.cPlatform !== 'All' ? 1 : 0) + (state.cScan !== 'all' ? 1 : 0) + (state.cHideCovered ? 1 : 0);
         const filterToggleBtn = document.getElementById('comm-filter-toggle');
         if (filterToggleBtn) {
           filterToggleBtn.textContent = t('filtersBtn') + (extraFilterCount ? ' (' + extraFilterCount + ')' : '');
@@ -5806,7 +5829,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         let visible = analyzed
           .map((item) => ({ ...item, qScore: q ? qHits.get(item.c) || 0 : 1 }))
           .filter(({ c, match, qScore }) => {
-            if (state.cRole !== 'All' && !(c.roles || []).includes(state.cRole)) return false;
+            if (cRole !== 'All' && !inRole(c, cRole)) return false;
             if (state.cJob !== 'All' && !inJob(state.cJob, c.job)) return false;
             if (state.cPlugin !== 'All' && packOf(c) !== state.cPlugin) return false;
             if (state.cPlatform !== 'All' && !c.platforms.includes(state.cPlatform)) return false;
@@ -5828,7 +5851,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         }
 
         document.getElementById('community-hits').textContent = q ? number(visible.length) + ' / ' + number(COMMUNITY_SKILLS.length) : '';
-        const hasCommFilters = Boolean(q || state.cPlugin !== 'All' || state.cRole !== 'All' || state.cJob !== 'All' || state.cPlatform !== 'All' || state.cScan !== 'all' || state.cHideCovered);
+        const hasCommFilters = Boolean(q || state.cPlugin !== 'All' || cRole !== 'All' || state.cJob !== 'All' || state.cPlatform !== 'All' || state.cScan !== 'all' || state.cHideCovered);
         document.getElementById('community-summary').innerHTML =
           '<span><strong>' + number(visible.length) + '</strong> ' + esc(t('skillsShown')) +
           (state.profile && state.cSort === 'recommended' ? ' · ' + esc(t('rankedSuffix')) : '') + '</span>' +
@@ -5909,7 +5932,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         }).join('') ||
           '<div class="empty-state">' +
             '<span>' + (q && !qHits.size ? words('Không có skill nào khớp “', 'No skill matches “') + esc(q) + words('”. Thử một câu khác:', '”. Try another search:') : esc(t('noMatchCommunity'))) + '</span>' +
-            (q && !qHits.size ? '<div class="quick-prompts">' + SEARCH_IDEAS[state.lang].slice(0, 4).map((x) => '<button type="button" class="quick-prompt-btn" data-search="' + esc(x) + '">' + esc(x) + '</button>').join('') + '</div>' : '') +
+            (q && !qHits.size ? '<div class="quick-prompts">' + searchIdeas().slice(0, 4).map((x) => '<button type="button" class="quick-prompt-btn" data-search="' + esc(x) + '">' + esc(x) + '</button>').join('') + '</div>' : '') +
             (() => {
               const vi = state.lang === 'vi';
               const drops = [];
@@ -6527,7 +6550,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
           const part = (title, list, end = '') => list.length ? '<div class="suggest-start" role="group" aria-label="' + title + '"><div class="suggest-title"><span class="eyebrow-dot"></span>' + title + end + '</div><div class="quick-prompts">' + list.map(chip).join('') + '</div></div>' : '';
           const recent = recentSearches();
           open(part(words('Vừa tìm', 'Recent'), recent, '<button type="button" class="link-btn" tabindex="-1" data-forget>' + words('Xóa', 'Clear') + '</button>') +
-            part(words('Thử tìm theo việc', 'Search by the job'), SEARCH_IDEAS[state.lang].filter((x) => !recent.includes(x))));
+            part(words('Thử tìm theo việc', 'Search by the job'), searchIdeas().filter((x) => !recent.includes(x))));
         };
         const open = (html) => {
           box.setAttribute('aria-label', words('Gợi ý', 'Suggestions'));
@@ -7113,7 +7136,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         return best;
       }
       const JOB_ROLES = { 'Documents & writing': ['student', 'ops-legal', 'marketing'], 'Email & meetings': ['pm', 'ops-legal'], 'Data & charts': ['ba-da'], 'Product & projects': ['ba-da', 'pm'], 'Marketing & social': ['marketing'], 'Sales & support': ['marketing'], 'Finance & accounting': ['ops-legal'], 'Legal & compliance': ['ops-legal'], 'HR & careers': ['student', 'ops-legal'], 'Operations': ['ops-legal'], 'Design & UI': ['designer'], 'Images, video & audio': ['designer', 'marketing'], 'Research & learning': ['student', 'pm'], 'Science & health': ['student'], 'Web, app & game dev': ['engineer', 'vibe-coder'], 'Testing & code review': ['engineer'], 'Cloud & databases': ['engineer'], 'Security': ['engineer'], 'AI models & apps': ['engineer'], 'Agents & automation': ['engineer', 'vibe-coder'] };
-      const JOB_CASES = { 'Documents & writing': ['docs-pdf', 'writing'], 'Data & charts': ['data-sql'], 'Product & projects': ['prd'], 'Design & UI': ['ui-slides'], 'Testing & code review': ['code-review'], 'Marketing & social': ['writing'], 'Research & learning': ['study'], 'Science & health': ['study'], 'Web, app & game dev': ['vibe-webapp'] };
+      const JOB_CASES = { 'Documents & writing': ['docs-pdf', 'writing'], 'Data & charts': ['data-sql'], 'Product & projects': ['prd'], 'Design & UI': ['ui-slides'], 'Testing & code review': ['code-review'], 'Marketing & social': ['writing'], 'Research & learning': ['study'],  'Web, app & game dev': ['vibe-webapp'] };
       const SEV_SCAN = { LOW: 'safe', MEDIUM: 'review', HIGH: 'risky', CRITICAL: 'risky' };
 
       const ACTION_RX = /\b(skill|use|helps?|creat|build|generat|writ|analy[sz]|convert|manag|review|search|run|automat|design|extract|edit|deploy|test|track|send|find|make|turn|check|audit|guide|optimi[sz]|plan|research|summari[sz]|transcri|translat|render|scrap|crawl|monitor|debug|refactor|scaffold|integrat|connect|query|fetch|draft|format|clean|organi[sz]|schedul|post|publish|compar|valid|lint|fix)\w*/i;

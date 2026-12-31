@@ -500,6 +500,11 @@ console.log(JSON.stringify(Object.fromEntries(JSON.parse(queries).map((q) => [q,
         # a set for a role says in both languages what each of its three skills does
         said = [[len(re.findall("'.*?'", x)) for x in pair] for pair in re.findall(r"does: \{ vi: \[(.*?)\], en: \[(.*?)\]", block)]
         self.assertEqual((block.count("role: 'student'"), said), (5, [[3, 3]] * 5))
+        # ...and names one more skill to add next, which no student set already holds
+        student = re.findall(r"'(.*?)'", " ".join(re.findall(r"role: 'student'.*?skills: \[(.*?)\]", block)))
+        self.assertEqual(len(student), 15)
+        more = re.findall(r"more: \['(.*?)', '.+?', '.+?'\]", block)
+        self.assertEqual((len(more), [i for i in more if i not in known or i in risky or i in student]), (5, []))
 
     def test_weekly_star_gain_is_scaled_to_seven_days(self):
         import datetime, importlib.util
