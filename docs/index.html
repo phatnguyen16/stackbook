@@ -5647,6 +5647,17 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         const bar = document.getElementById('comm-group-switch');
         if (bar.getBoundingClientRect().top < 70) { window.scrollBy(0, bar.getBoundingClientRect().top - 90); }
       }
+      // One paste installs a whole set: skills of one source share a command and nothing stops to ask, so the next command gets its turn.
+      // ";" and "$HOME" read the same in zsh, bash and PowerShell. Everything lands in the home folder, so it works in every project.
+      const setInstall = (list) => {
+        const repos = new Map(), templates = [];
+        for (const { install } of list) {
+          const [, from, name] = install.match(/^npx skills add (.+) --skill (\S+)$/) || [];
+          if (from) repos.set(from, [...(repos.get(from) || []), name]); else templates.push(install.split(' --skill ')[1]);
+        }
+        return [...(templates.length ? ['npx -y claude-code-templates@latest --yes --directory "$HOME" --skill ' + templates.join(',')] : []),
+          ...[...repos].map(([from, names]) => 'npx -y skills add ' + from + ' --skill ' + names.join(' ') + ' -g -y')].join('; ');
+      };
       // Apps have no SKILL.md and no install command: send people to the releases page of the repo.
       const appGet = (c, cls) => '<a class="' + cls + '" target="_blank" rel="noopener noreferrer" href="https://github.com/' + esc(c.repo) + '/releases/latest">' + words('Tải app', 'Get the app') + ' ↗</a>';
       // Apps get an Anatomy button only when a scene was drawn for them.
@@ -5668,10 +5679,11 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         box.innerHTML = '<div class="sec-head"><div><div class="sec-kicker">' + (role ? words('Bộ skill cho sinh viên', 'Sets for students') : words('Bộ skill có sẵn', 'Ready-made sets')) + '</div><h2 class="sec-title">' + (role ? words('Tuần này phải nộp gì?', 'What is due this week?') : words('Bạn cần làm việc gì?', 'What do you need to do?')) + '</h2></div></div><div class="packs">' +
           sets.map((p) => '<article class="pack"><h3>' + esc(p[state.lang]) + '</h3><ul>' +
             p.list.map((s) => '<li><button type="button" data-pack-skill="' + esc(s.id) + '" title="' + esc(skillWhat(s)) + '">' + renderSkillIcon(s, 28) + '<span>' + esc(s.name) + (p.does ? '<small>' + esc(p.does[state.lang][p.skills.indexOf(s.id.replace('community:', ''))]) + '</small>' : '') + '</span></button></li>').join('') +
-            '</ul><button type="button" class="btn btn-sm" data-pack-copy="' + p.id + '">' + lineIcon('copy') + words('Copy lệnh cài ' + p.list.length + ' skill', 'Copy install for ' + p.list.length) + '</button></article>').join('') + '</div>';
+            '</ul><button type="button" class="btn btn-sm" data-pack-copy="' + p.id + '">' + lineIcon('copy') + words('Copy 1 lệnh cài cả ' + p.list.length, 'Copy install, all ' + p.list.length) + '</button></article>').join('') + '</div>';
         box.querySelectorAll('[data-pack-skill]').forEach((b) => b.addEventListener('click', () => openDrawer('community', b.dataset.packSkill)));
         box.querySelectorAll('[data-pack-copy]').forEach((b) => b.addEventListener('click', () => {
-          copyAction(b, sets.find((p) => p.id === b.dataset.packCopy).list.map((s) => s.install).join(' && '));
+          const { list } = sets.find((p) => p.id === b.dataset.packCopy);
+          copyAction(b, setInstall(list), words('Đã copy. Dán vào Terminal một lần là cài đủ ' + list.length + ' skill.', 'Copied. Paste it into Terminal once to install all ' + list.length + '.'));
           track('copy-pack/' + b.dataset.packCopy);
         }));
       }
@@ -6993,14 +7005,14 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
       function platformLabels(platforms){
         return platforms.map(p=>'<span class="agent-label">'+platformIconHtml(p)+esc(p)+'</span>').join(' ');
       }
-      async function copyAction(btn,value){
+      async function copyAction(btn,value,note){
         try{
           try{await navigator.clipboard.writeText(value)}catch{
             const box=Object.assign(document.createElement('textarea'),{value,readOnly:true});box.style.cssText='position:fixed;top:0;opacity:0;font-size:16px';
             (btn.closest('[role="dialog"]')||document.body).append(box);box.select();const copied=document.execCommand('copy');box.remove();btn.focus({preventScroll:true});if(!copied)throw 0;
           }
-          showToast(t('toastCopied')+value.replace(/-/g,'\u2011'));
-          if(btn.dataset.copyInstall||btn.id==='drawer-copy-install'||btn.id==='drawer-copy'){
+          showToast(note||t('toastCopied')+value.replace(/-/g,'\u2011'));
+          if(btn.dataset.copyInstall||btn.dataset.packCopy||btn.id==='drawer-copy-install'||btn.id==='drawer-copy'){
             const label=btn.innerHTML;
             btn.classList.add('copied');
             btn.disabled=true;

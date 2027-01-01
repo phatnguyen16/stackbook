@@ -506,6 +506,27 @@ console.log(JSON.stringify(Object.fromEntries(JSON.parse(queries).map((q) => [q,
         more = re.findall(r"more: \['(.*?)', '.+?', '.+?'\]", block)
         self.assertEqual((len(more), [i for i in more if i not in known or i in risky or i in student]), (5, []))
 
+    def test_one_paste_installs_every_skill_of_a_set(self):
+        docs = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs")
+        html = open(os.path.join(docs, "index.html"), encoding="utf-8").read()
+        cut = lambda start, end: html[html.index(start):html.index(end, html.index(start)) + len(end)]
+        js = cut("const PACKS = [", "\n      ];") + cut("const setInstall = ", "\n      };") + """
+const load = (f) => JSON.parse(require('fs').readFileSync(process.argv[1] + f, 'utf8'));
+const github = new Map(load('/catalog-github.json').skills.map((s) => ['gh:' + s.path, s.install]));
+console.log(JSON.stringify(PACKS.map((p) => {
+  const list = p.skills.map((id) => ({ install: github.get(id) || 'npx claude-code-templates@latest --skill ' + id }));
+  return [list.map((s) => s.install.split(' --skill ')[1]), setInstall(list)];
+})));"""
+        out = subprocess.run(["node", "-e", js, docs], capture_output=True, text=True, encoding="utf-8")
+        sets = json.loads(out.stdout or out.stderr)
+        self.assertEqual(len(sets), 10)
+        for names, command in sets:
+            parts = command.split("; ")
+            # no step may stop and ask, or the ones after it never run
+            self.assertTrue(all(re.match(r"npx -y (skills add https://\S+ --skill [\w. -]+ -g -y|claude-code-templates@latest --yes --directory \"\$HOME\" --skill [\w./,-]+)$", x) for x in parts), command)
+            asked = [n for x in parts for n in re.split(r"[ ,]", x.split(" --skill ")[1].replace(" -g -y", ""))]
+            self.assertEqual(sorted(asked), sorted(names))
+
     def test_weekly_star_gain_is_scaled_to_seven_days(self):
         import datetime, importlib.util
         path = os.path.join(os.path.dirname(__file__), "..", "scripts", "update_repo_stars.py")
