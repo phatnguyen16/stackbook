@@ -3797,7 +3797,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
           roleLabel: "Role:",
           jobLabel: "Job:",
           platformLabel: "Platform:",
-          rankedSuffix: "ranked for your profile",
+          rankedSuffix: "best match first, then stars",
           hidingCoveredSuffix: "hiding already covered",
           noMatchCommunity: "No community skills match your current filters.",
           similarFlag: "You already have a similar skill —",
@@ -3944,7 +3944,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
           roleLabel: "Ngành / Role:",
           jobLabel: "Đầu việc:",
           platformLabel: "Nền tảng:",
-          rankedSuffix: "xếp hạng theo hồ sơ",
+          rankedSuffix: "khớp nhất trước, rồi tới sao",
           hidingCoveredSuffix: "đang ẩn skill đã có",
           noMatchCommunity: "Không có skill cộng đồng nào khớp bộ lọc hiện tại.",
           similarFlag: "Bạn đã có skill tương tự —",
@@ -4175,9 +4175,9 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
       const ROLE_SETS = {};
       PACKS.filter((p) => p.role).forEach((p) => {
         const byId = ROLE_SETS[p.role] ??= {};
-        p.skills.forEach((id, i) => { byId['community:' + id] = { set: p, does: { vi: p.does.vi[i], en: p.does.en[i] }, order: Object.keys(byId).length }; });
+        p.skills.forEach((id, i) => { byId['community:' + id] = { set: p, does: { vi: p.does.vi[i], en: p.does.en[i] } }; });
       });
-      PACKS.filter((p) => p.role).forEach((p) => { ROLE_SETS[p.role]['community:' + p.more[0]] = { set: p, next: true, does: { vi: p.more[1], en: p.more[2] }, order: Object.keys(ROLE_SETS[p.role]).length }; });
+      PACKS.filter((p) => p.role).forEach((p) => { ROLE_SETS[p.role]['community:' + p.more[0]] = { set: p, next: true, does: { vi: p.more[1], en: p.more[2] } }; });
       // Your own role also takes in the jobs you ticked in your profile.
       const inRole = (s, role) => (s.roles || []).includes(role) || !!ROLE_SETS[role]?.[s.id] ||
         (role === state.profile?.role && (state.profile.useCases || []).some((u) => (s.useCases || []).includes(u)));
@@ -4238,8 +4238,8 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
 
         const known = ROLE_SETS[profile.role]?.[skill.id];
         if (known) {
-          const { set, next, does, order } = known;
-          return { score: 300 - order, matchPct: 99, reasons: [(next ? words('Thêm cho bộ ', 'Goes with ') : words('Trong bộ ', 'In the set ')) + set[state.lang] + ': ' + does[state.lang]] };
+          const { set, next, does } = known;
+          return { score: 300, matchPct: 99, set: true, reasons: [(next ? words('Thêm cho bộ ', 'Goes with ') : words('Trong bộ ', 'In the set ')) + set[state.lang] + ': ' + does[state.lang]] };
         }
         if (profile.role && (skill.roles || []).includes(profile.role)) {
           score += 45;
@@ -5563,6 +5563,19 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
           }).join('') + '</ol>';
       }
 
+      // Best match first, as the card shows it; equal matches go by GitHub stars.
+      const byFit = (a, b) => b.rec.matchPct - a.rec.matchPct || (b.c.stars ?? -1) - (a.c.stars ?? -1) || b.rec.score - a.rec.score || (b.c.pop || 0) - (a.c.pop || 0) || a.c.name.localeCompare(b.c.name);
+      // Among equal matches a repository gets one slot before its other skills, except in the sets picked by hand.
+      function rankFit(rows) {
+        const seen = new Set();
+        rows.sort(byFit).forEach((x) => {
+          const key = x.rec.matchPct + ' ' + packOf(x.c);
+          x.later = !x.rec.set && (!x.c.stars || seen.has(key));
+          seen.add(key);
+        });
+        return rows.sort((a, b) => b.rec.matchPct - a.rec.matchPct || a.later - b.later);
+      }
+
       // Give each leading repository one slot before showing its other skills.
       function rankRepos(rows, searching = false, key = 'stars') {
         const main = c => c.repo && c.repo.endsWith('/' + c.name.toLowerCase()) ? 1 : 0;
@@ -5677,13 +5690,11 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         }));
 
         const onScreen = (s) => { const known = ROLE_SETS[state.profile?.role]?.[s.id]; return !!known && !known.next; }; // already offered in a set above
-        let worth = analyzed
-          .filter((x) => !x.match && !onScreen(x.c) && (!state.profile?.role || inRole(x.c, state.profile.role)))
-          .sort((a, b) => b.rec.score - a.rec.score || (b.c.pop || 0) - (a.c.pop || 0) || a.c.name.localeCompare(b.c.name));
+        let worth = rankFit(analyzed.filter((x) => !x.match && !onScreen(x.c) && (!state.profile?.role || inRole(x.c, state.profile.role))));
         if (['stars', 'hot'].includes(state.cSort) && !state.profile) worth = rankRepos(worth, false, state.cSort === 'hot' ? 'gain' : 'stars');
         const covered = analyzed
           .filter((x) => !!x.match)
-          .sort((a, b) => b.rec.score - a.rec.score || (b.c.pop || 0) - (a.c.pop || 0) || a.c.name.localeCompare(b.c.name));
+          .sort(byFit);
 
         const counted = { worth: worth.length < COMMUNITY_SKILLS.length, covered: PERSONAL_SKILLS.length > 0 };
         const fyTabs = document.getElementById('foryou-tabs');
@@ -5847,7 +5858,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
           const rank = { safe: 0, review: 1, risky: 3 };
           visible.sort((a, b) => (rank[a.c.scan] ?? 2) - (rank[b.c.scan] ?? 2) || b.rec.score - a.rec.score);
         } else {
-          visible.sort((a, b) => (q ? b.qScore - a.qScore : 0) || b.rec.score - a.rec.score || (b.c.pop || 0) - (a.c.pop || 0) || a.c.name.localeCompare(b.c.name));
+          visible = q ? visible.sort((a, b) => b.qScore - a.qScore || byFit(a, b)) : rankFit(visible);
         }
 
         document.getElementById('community-hits').textContent = q ? number(visible.length) + ' / ' + number(COMMUNITY_SKILLS.length) : '';
@@ -6888,7 +6899,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
       const sortHints=()=>({
         stars:['star',state.cGroup==='plugin'?words('Anthropic, OpenAI… rồi đến nhiều sao','Anthropic, OpenAI… then most stars'):words('Tổng sao từ trước đến nay','All-time total')],
         hot:['hot',words('Tăng sao nhanh nhất 7 ngày qua','Fastest growing in 7 days')],
-        recommended:['worth',words('Theo hồ sơ của bạn','Based on your profile')],
+        recommended:['worth',words('Khớp hồ sơ trước, rồi tới sao','Best match, then GitHub stars')],
         name:['az',words('Theo bảng chữ cái','Alphabetical')],
         relevance:['target',words('Hợp nhất lên đầu','Best match first')],
         overlaps:['covered',words('Có nhiều skill giống nó','Many skills like it')],
