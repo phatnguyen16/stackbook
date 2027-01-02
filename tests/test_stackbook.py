@@ -414,12 +414,14 @@ for(const f of ['anatomy-instant.js','anatomy-official.js','anatomy-official-dat
 const used={},bad=[];let twins=0,last=['',''];
 for(const [id,spec] of officialPictures){const repo=id.split('/').slice(0,2).join('/');used[spec[3]]=(used[spec[3]]||0)+1;if(last[0]===repo&&last[1]===spec[3])twins++;last=[repo,spec[3]];
  for(tall of [false,true]){const html=officialPicture({id,name:id.split('/').pop()}).render({s:{},t:v=>v})[2];if(!html.includes('data-place="'+spec[3]+'"')||/NaN|undefined|null/.test(html.replace(/>[^<]*</g,'><').replace(/aria-label="[^"]*"/g,'')))bad.push([id,spec[3],tall])}}
-console.log(JSON.stringify({total:officialPictures.size,places:Object.keys(used).length,most:Math.max(...Object.values(used)),twins,bad:bad.slice(0,5)}));"""
+const won=['workers-profiling','aimlapi-costs','sentry','top-web-vulnerabilities','cc-skill-clickhouse-io'].filter(n=>[...officialPictures].some(([id,s])=>id.endsWith('/'+n)&&['podium','race'].includes(s[3])));
+console.log(JSON.stringify({won,total:officialPictures.size,places:Object.keys(used).length,most:Math.max(...Object.values(used)),twins,bad:bad.slice(0,5)}));"""
         docs = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs")
         out = subprocess.run(["node", "-e", js, docs], capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(out.returncode, 0, out.stderr[-800:])
         got = json.loads(out.stdout)
         self.assertEqual(got["bad"], [])
+        self.assertEqual(got["won"], [])  # the slowest, dearest or most broken thing never gets the trophy
         self.assertGreater(got["places"], 30)
         self.assertLess(got["most"] / got["total"], 0.1)
         self.assertLess(got["twins"], 5)
@@ -474,7 +476,7 @@ console.log(JSON.stringify(['viết SQL', 'brain', 'họp', 'đọc pdf', 'quả
 
     def test_real_queries_and_typos_on_the_real_catalog(self):
         docs = os.path.join(os.path.dirname(__file__), "..", "docs")
-        want = {"t3": "t3code", "t3 code": "t3code", "ecc": "everything-claude-code", "đòi nợ khách": "invoice-chase", "doi no khach": "invoice-chase", "exel": "xlsx",
+        want = {"shad cn": "shadcn", "processdoc": "process-doc", "t3": "t3code", "t3 code": "t3code", "ecc": "everything-claude-code", "đòi nợ khách": "invoice-chase", "doi no khach": "invoice-chase", "exel": "xlsx",
                 "powerpont": "pptx", "playright": "playwright", "frontned design": "frontend-design", "soi hợp đồng": "review-contract",
                 "bien ban hop": "board-minutes", "anthropic slide": "pptx", "skill openai về bảo mật": "security-threat-model", "xóa nền ảnh": "image-edit"}
         js = """const fs = require('fs'), [dir, queries] = process.argv.slice(1);

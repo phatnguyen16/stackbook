@@ -64,7 +64,7 @@ const CONCEPTS = Object.entries({
   // everyday life
   'du lich|di du lich|dat ve|ve may bay|dat ve may bay|may bay|dat phong|khach san|chuyen di|book a flight|book flight|book a hotel|book hotel|travel|trip|flight|flights|hotel|hotels': '=travel govisit trip itinerary flight flights hotel hotels', 'mua sam|mua hang|mua do|san sale|do cu|shopping': '=recommerce doordash',
   'đặt đồ ăn|giao đồ ăn|mon an|food delivery': '=doordash', 'quan ly thoi gian|sap xep thoi gian|thoi gian bieu|time management': '=gws_calendar schedule_meeting task tasks',
-  'luan van|do an tot nghiep|đồ án|khoa luan|bai luan|essay|tieu luan': 'scientific_writing paper academic essay citation content_research_writer openalex_database claim_source_checker', 'trich dan|citation': 'citation citations zotero', 'bai bao|paper|papers': 'paper papers literature arxiv pubmed',
+  'luan van|do an tot nghiep|đồ án|khoa luan|bai luan|viet luan|essay|tieu luan': 'scientific_writing paper academic essay citation content_research_writer openalex_database claim_source_checker', 'trich dan|citation': 'citation citations zotero', 'bai bao|paper|papers': 'paper papers literature arxiv pubmed',
   // writing and language
   'giong van|van phong|viet lai|sua van': 'writing voice tone style rewrite humanizer', 'giong nguoi|bot giong ai|bo giong ai|humanize': 'humanizer unslop deslop', 'dich|dich thuat|translate|phien dich': 'translate translation localization i18n', 'viet truyen|truyen|ke chuyen|storytelling': 'story storytelling novel', 'kich ban|script': 'script storyboard scripter screenplay',
   // pictures, video, sound
@@ -143,7 +143,7 @@ const vocabulary = (list) => {
     const names = new Map(), known = new Set(base.keys());
     for (const s of list) { const c = card(s); for (const w of c.title.trim().split(' ')) names.set(w, (names.get(w) || 0) + 1); for (const w of (c.body + c.pack).split(' ')) known.add(w); }
     for (const w of names.keys()) known.add(w);
-    v = { names, known, size: list.length, vi: list.at(-1)?.whatVi, targets: [...new Map([...[...names].filter(([w]) => /^[a-z]{4,}$/.test(w)), ...base])] };
+    v = { names, known, glued: new Set(list.map((x) => card(x).glued)), size: list.length, vi: list.at(-1)?.whatVi, targets: [...new Map([...[...names].filter(([w]) => /^[a-z]{4,}$/.test(w)), ...base])] };
     words.set(list, v);
   }
   return v;
@@ -167,8 +167,10 @@ const literal = new Set(); // queries the reader asked to search as typed
 const parse = (query, list) => {
   if (!biggest || list.length > biggest.length) biggest = list;
   const v = vocabulary(biggest), raw = accented(query).split(' ').filter(Boolean), marked = raw.some((w) => fold(w) !== w), fixed = [], ideas = [], extra = [];
+  // "shad cn" is shadcn, a name we have, and not a typo.
+  const named = v.glued.has(plain(query).replaceAll(' ', ''));
   let maker = null;
-  const typed = raw.map((w) => { const f = fold(w); if (f !== w || literal.has(query)) return w; const to = correct(f, v); if (to) fixed.push([w, to]); return to || w; });
+  const typed = raw.map((w) => { const f = fold(w); if (f !== w || named || literal.has(query)) return w; const to = correct(f, v); if (to) fixed.push([w, to]); return to || w; });
   const flat = typed.map(fold), used = flat.map(() => false), open = typed.length > 1 ? flat.at(-1) : '';
   for (const c of CONCEPTS) for (let i = 0; i + c.key.length <= flat.length; i++) {
     if (c.key.some((w, k) => used[i + k] || flat[i + k] !== w)) continue;

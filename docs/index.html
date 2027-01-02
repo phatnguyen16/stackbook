@@ -595,7 +595,8 @@
     .group-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .import-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .plugin-panel { display: grid; gap: 12px; padding: 16px 18px; margin: 14px 0 22px; border: 1px solid var(--border-subtle); border-radius: 14px; background: var(--surface-card); }
-    .plugin-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .plugin-panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .plugin-panel-head > .skill-id-wrap { flex: 1 1 220px; }
     .plugin-panel h3 { margin: 0; font-size: var(--text-h3); overflow-wrap: anywhere; }
     .plugin-panel p { margin: 2px 0 0; font-size: var(--text-sm); color: var(--ink-secondary); }
     .plugin-jobs { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -1118,7 +1119,7 @@
     .scan-unscanned { color: var(--ink-secondary); background: var(--surface-control); }
     .scan-risky { color: #b91c1c; background: rgba(185, 28, 28, 0.10); }
     #personal-setup { display:none; max-width:1080px; margin:clamp(28px,4vw,64px) auto; }
-    #view-personal.needs-setup > :not(#personal-setup) { display:none }
+    #view-personal.needs-setup > :not(#personal-setup) { display:none!important }
     .packs { display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:var(--space-4) }
     .pack { display:flex; flex-direction:column; gap:10px; padding:18px; border:1px solid var(--line, var(--border-subtle)); border-radius:18px; background:var(--surface-card); min-width:0 }
     .pack h3 { margin:0; font-size:17px; letter-spacing:-.02em }
@@ -1824,12 +1825,12 @@
       #personal-reset{margin-top:10px}
       .toolbar{position:sticky;top:56px;z-index:4;min-height:54px;column-gap:12px;margin:-8px 0 12px;padding:8px 0 10px;background:var(--bg-paper)}
       .toolbar>div:first-child{overflow-wrap:anywhere}
-      .cards-grid.list-mode .skill-card{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px 28px;padding:16px 20px}
+      .cards-grid.list-mode .skill-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 28px;padding:16px 20px}
       .cards-grid.list-mode .skill-head{justify-content:start}
       .cards-grid.list-mode .skill-id-wrap{flex:0 1 auto}
-      .cards-grid.list-mode .skill-desc{grid-column:1;margin:0;padding-left:54px}
-      .cards-grid.list-mode .skill-facts{grid-area:1/2/3/3}
-      .cards-grid.list-mode .skill-foot{grid-area:1/3/3/4;gap:18px;min-width:250px;max-width:320px}
+      .cards-grid.list-mode .skill-desc{margin:0;padding-left:54px}
+      .cards-grid.list-mode .skill-facts{grid-area:2/2}
+      .cards-grid.list-mode .skill-foot{grid-area:1/2;gap:18px;min-width:250px}
       .cards-grid.list-mode .foot-link{max-width:155px}
       footer{padding:30px 0}
       .eco-group{gap:24px}
@@ -2039,6 +2040,9 @@
       .modal-body,.modal-head,.modal-foot,.drawer-head,.drawer-body{padding-inline:20px}
       .cards-grid.list-mode .skill-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;padding:12px 14px}
       .cards-grid.list-mode :is(.skill-desc,.foot-note,.foot-link){display:none}
+      .cards-grid.list-mode .skill-head{grid-column:1/-1}
+      .cards-grid.list-mode .skill-facts{grid-area:2/1}
+      .cards-grid.list-mode .skill-foot{grid-area:2/2;min-width:0}
     }
     @media(max-width:639px){
       .foryou-row-note{white-space:normal}
@@ -2458,7 +2462,7 @@ footer{border-top:3px solid var(--px)!important;background:var(--surface-card)}
 :is(.btn,.preset-chip,.drop-toggle-btn,.sort-btn,#return-top):not(.ai-stage *):hover{background-color:var(--surface-putty)!important}
 :is(.btn,.preset-chip,.drop-toggle-btn,.sort-btn,#return-top,.chip):not(.ai-stage *):active,.chip[aria-pressed="true"]{border-color:var(--down)!important;translate:0 1px;box-shadow:var(--o2)!important}
 :is(.btn-primary,.btn-accent,.btn-personal,.btn-community:not(.skill-foot *),#banner-open-ob,#drawer-copy-install,#setup-copy,#setup-copy2,.preset-chip[aria-pressed="true"],.chip[aria-pressed="true"]):not(.ai-stage *){background-color:var(--accent)!important;border-color:#ffffff80 #0000004d #0000004d #ffffff80!important;box-shadow:var(--o2)!important}
-:is(.btn-primary,.btn-accent,.btn-personal,.btn-community:not(.skill-foot *),#banner-open-ob):not(.ai-stage *):hover{background-color:var(--accent-hover)!important}
+:is(.btn-primary,.btn-accent,.btn-personal,.btn-community:not(.skill-foot *),#banner-open-ob,#setup-copy,#setup-copy2):not(.ai-stage *):hover{background-color:var(--accent-hover)!important}
 /* the top bar works like a task bar: the open tab is the pushed-in one */
 .topbar{background:var(--face)!important;box-shadow:inset 0 2px 0 0 var(--hi)}
 :is(.seg-switch,.group-switch,.view-switch,.lang-switch,.lab-switch,.scope-tabs):not(.ai-stage *){background:none!important;box-shadow:none!important;border:0!important;gap:6px!important;overflow:visible!important}
@@ -2865,9 +2869,9 @@ const W={
  paint:{light:1,tones:[['#ffffff','#fff3a6 #7fb2ff #ffab4c #7fdc8a #ff8a94 #101010','#101010','#101010'],['#fffdf5','#ffe0ef #9ad8ff #ffd23f #a6e36b #ff9d7a #131326','#131326','#131326']],look:'o',
   top:c=>bar(c.name+'.bmp')+'<span class="w-menu">'+say('Tệp','File')+'　'+say('Sửa','Edit')+'　'+say('Hình','Image')+'</span>',side:()=>tools.map((d,i)=>'<span'+(i===1?' class="on"':'')+'>'+tool(d)+'</span>').join(''),
   bot:()=>'<span class="w-now"></span>'+['#000','#7f7f7f','#8a1c1c','#e33','#f80','#fd3','#1a7f37','#5c5','#0aa','#6cf','#123b9e','#46f','#7a2da0','#f6a','#6b3e1d','#fff'].map(x=>'<i style="background:'+x+'"></i>').join('')},
- term:{tones:[['#04140a','#0d3a1f #0f4a27 #12552d #0b4422 #3b3a10 #b6ffca','#7dffa4','#3dff7f'],['#160c02','#3c2406 #4a2d08 #58350a #43300c #4d1d0a #ffe2ad','#ffc15e','#ff9d1f'],['#03121c','#0b3145 #0d3c55 #104761 #0b3f4a #3a2245 #d1f3ff','#8fe3ff','#38bdf8']],look:'h',
+ term:{tones:[['#04140a','#0d3a1f #0f4a27 #4a4a10 #0c5a2a #6b1d1d #b6ffca','#7dffa4','#3dff7f'],['#160c02','#3c2406 #4a2d08 #58350a #24521e #7c2013 #ffe2ad','#ffc15e','#ff9d1f'],['#03121c','#0b3145 #0d3c55 #104761 #0b5a42 #6b1f42 #d1f3ff','#8fe3ff','#38bdf8']],look:'h',
   top:c=>'<span>C:\\SKILLS\\'+c.name.toUpperCase().slice(0,22)+'&gt;<u></u></span><span class="w-dim">80×25</span>'},
- plan:{tones:[['#0d2870','#1d469f #2a5bbd #30549c #1f5f92 #5b4590 #ffffff','#e6efff','#bcd2ff'],['#0a3d3a','#11615b #177a73 #2c6b55 #0f7a5c #5d4d5a #ffffff','#dcfff6','#9df0dd']],look:'h',
+ plan:{tones:[['#0d2870','#1d469f #2a5bbd #30549c #17734f #9a3350 #ffffff','#e6efff','#bcd2ff'],['#0a3d3a','#11615b #177a73 #2c6b55 #0f7a4a #94394f #ffffff','#dcfff6','#9df0dd']],look:'h',
   top:c=>'<span>'+say('BẢN VẼ','DRAWING')+' '+c.no+'</span><b>'+c.name+'</b><span class="w-dim">1 : '+(c.n%4+1)*5+'</span>'},
  quest:{tones:[['#286b33','#fff4cf #9fdcff #ffcf5a #c6f27a #ff9b8a #1c1410','#ffffff','#1c1410'],['#2456a6','#fff4cf #b9e6ff #ffd45f #a9ee9a #ff9fa8 #14132a','#ffffff','#14132a'],['#7a4a2a','#fff0c9 #a8dcf5 #ffc44d #b9e07c #ff9a7c #1e120a','#ffffff','#1e120a']],look:'o',talk:1,
   top:c=>'<span>'+pix('heart',{k:'#1c1410',r:'#f2405a',w:'#fff'},2).repeat(3)+'</span><b>'+c.name+'</b><span>'+pix('coin',{k:'#1c1410',y:'#ffd23f',w:'#fff6b8',o:'#d98a12'},2)+'×'+two(c.n%90+7)+'</span>'},
@@ -2895,7 +2899,7 @@ const W={
   top:c=>'<b>'+c.name.replace(/-/g,' ')+'</b><span>'+say('Số','No.')+' '+(c.n%300+1)+'</span><span>'+say('Bản sáng','Morning edition')+'</span>'},
  mine:{light:1,tones:[['#c6c9d2','#ffffff #a9c4ff #ffd66b #a8e0ae #ff9d9d #14151c','#14151c','#5b5f6d'],['#cfc6ba','#fffaf0 #b2cdf5 #ffcf6b #b4dca0 #ffa394 #1b140d','#1b140d','#6e6252']],look:'b',
   top:c=>led(c.n%90+10)+'<span class="w-smile">'+pix('face',{k:'#151515',y:'#ffdd2e'},2)+'</span>'+led(c.n%700+100)},
- radar:{tones:[['#1a0508','#ffe9e4 #ffb3a0 #ffc857 #ff8f7a #ff5964 #1a0508','#ffd9d2','#ff4d5a'],['#0a1210','#eafff2 #9fd8c0 #ffd257 #6dffae #ff6b6b #07110d','#d6ffe8','#2fbf7f']],look:'f',sweep:1,
+ radar:{tones:[['#1a0508','#ffe9e4 #ffb3a0 #ffc857 #7ee0a2 #ff5964 #1a0508','#ffd9d2','#ff4d5a'],['#0a1210','#eafff2 #9fd8c0 #ffd257 #6dffae #ff6b6b #07110d','#d6ffe8','#2fbf7f']],look:'f',sweep:1,
   top:c=>'<span class="w-warn">'+say('GIÁM SÁT','WATCH')+'</span><b>'+c.name+'</b><span>'+two(c.n%24)+':'+two(c.n%60)+'</span>'}
 };
 const LOOKS={ // [cell, outline, light on top, shade below]
@@ -3048,7 +3052,7 @@ const dress=root=>{
  const name=window.stackbookWorldName?.()||'skill';
  if(stage.querySelector('.sbf')){stage.dataset.world='film';return}
  const drawn=!!stage.querySelector('.draw37');
- let [w,tone,n]=worldOf(name,window.stackbookWorldJob?.(),!drawn);
+ let [w,tone,n]=worldOf(name,window.stackbookWorldJob?.(),!drawn);if(w==='lcd'&&stage.querySelector('[data-marks]'))w='mine'; // a grey screen cannot show right and wrong
  const world=W[w],[ground,six,on,line]=world.tones[tone],[paper,sky,sun,sea,rose,ink]=six.split(' ');
  const c={name:esc(name),n,no:two(n%90+10)+'-'+'ABCDEF'[n%6],time:two(n%12+8)+':'+two(n%60)};
  const set=(e)=>{e.dataset.world=w;for(const [k,v] of Object.entries({ground,paper,sky,sun,sea,rose,ink,on,line}))e.style.setProperty('--w-'+k,v)};
@@ -3163,7 +3167,9 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
 /* ---- header: words on the left, the machine on the right ---- */
 .vend,.shelf{min-width:0}
 @media(min-width:960px){
- #view-community .hero,#view-personal .hero{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(500px,45%);grid-template-rows:1fr auto auto 1fr;column-gap:48px;align-items:center;padding:38px 0 44px!important}
+ #view-personal .hero{--gap-top:minmax(0,110px)}
+ @media(max-width:1059px){#nav-cta{display:none}}
+ #view-community .hero,#view-personal .hero{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(500px,45%);grid-template-rows:var(--gap-top,1fr) auto auto 1fr;column-gap:48px;align-items:center;padding:38px 0 44px!important}
  :is(#view-community,#view-personal) .hero>:is(.hero-head,.hero-focal){width:auto!important;max-width:none!important}
  :is(#view-community,#view-personal) .hero-head{grid-area:2/1}:is(#view-community,#view-personal) .hero-focal{grid-area:3/1;align-self:start;margin-top:18px!important}
  #view-community .vend,#view-personal .shelf{grid-area:1/2/5/3}
@@ -3241,7 +3247,8 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
 .skill-card::before{content:"";position:absolute;inset:0 0 auto;height:8px;background:var(--tone);border-bottom:2px solid var(--px)}
 .skill-head .skill-ico{width:54px!important;height:54px!important}
 .skill-card:hover{translate:-3px -3px!important}
-.skill-card:is(:hover,:focus-within) .skill-foot .btn-community{background-color:var(--accent)!important;color:var(--accent-ink)!important;border-color:#ffffff80 #0000004d #0000004d #ffffff80!important}
+/* #_ only lifts this above the .btn rule, which counts as an id */
+:is(.skill-card,#_):is(:hover,:focus-within) .skill-foot .btn-community{background-color:var(--accent)!important;color:var(--accent-ink)!important;border-color:#ffffff80 #0000004d #0000004d #ffffff80!important}
 .skill-foot .foot-link{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 
 /* ---- this week's risers: an arcade score table ---- */
@@ -3279,7 +3286,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
  .vend-slot .skill-ico{width:36px!important;height:36px!important}.vend-col b{font-size:15px;min-height:50px;letter-spacing:0}
  .vend-tray ul{grid-template-columns:minmax(0,1fr);gap:10px}.vend-tray li button{grid-template-columns:45px minmax(0,1fr);justify-items:start;text-align:left;gap:12px}
  .shelf{padding:0 8px 10px}.shelf-top{margin:0 -8px 10px}.shelf-row{grid-template-columns:minmax(0,1fr);gap:4px}.shelf-row h3{margin:0}.shelf-lcd{font-size:16px;white-space:normal}
- .tv-bar{grid-template-columns:1fr 1fr}.tv-ch{order:-1;grid-column:1/-1;min-height:46px;justify-content:center}.tv-bar .btn.btn{font-size:17px!important;gap:8px!important}
+ .tv-bar{grid-template-columns:repeat(2,minmax(0,1fr))}.tv-ch{order:-1;grid-column:1/-1;min-height:46px;justify-content:center}.tv-bar .btn.btn{font-size:17px!important;gap:8px!important}
  #view-anatomy #lab-content{padding:8px!important;margin-inline:4px!important}
 }
 :root[data-theme=dark] :is(.vend,.shelf)::after{background:linear-gradient(90deg,#4a403b 0 64px,#0000 64px calc(100% - 64px),#4a403b calc(100% - 64px))}
@@ -3771,7 +3778,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
     <span id="toast-msg"></span>
   </div>
 
-  <script src="search.js?v=64a89d1d"></script>
+  <script src="search.js?v=370652e0"></script>
   <script>
     (function () {
       /* ----------------------------------------------------------------------
@@ -5034,7 +5041,9 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         if (window.goatcounter?.count) send(); else window.addEventListener('load', send, { once: true });
       }
 
+      const dropLabAlert = () => { if (lab('alert').textContent) { lab('alert').textContent = ''; labPanel(''); } };
       function switchSection(sec, opts) {
+        if (state.section === 'anatomy' && sec !== 'anatomy') dropLabAlert();
         state.section = sec;
         if (usingSample && sec !== 'personal') closeSample();
         if (!opts?.keepRoute) setRoute(sectionRoute());
@@ -5328,7 +5337,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
           el.classList.remove('job-tree');
           el.innerHTML = [['', total], ...rows].map(([k, n]) =>
             '<button type="button" class="job-btn" aria-pressed="' + ((active || '') === k) + '" data-key="' + esc(k) + '"><span class="job-btn-left">' + renderSkillIcon(k ? icon(k) : { job: 'All' }, 22) + '<span>' + esc(k ? label(k) : t('allLabel')) + '</span></span><span>' + number(n) + '</span></button>').join('');
-          el.querySelectorAll('[data-key]').forEach((b) => b.addEventListener('click', () => { pick(b.dataset.key || null); renderPersonalCatalog(); }));
+          el.querySelectorAll('[data-key]').forEach((b) => b.addEventListener('click', () => { pick(b.dataset.key || null); renderPersonalCatalog(); el.querySelector('[data-key="' + CSS.escape(b.dataset.key) + '"]')?.focus({ preventScroll: true }); }));
         };
         const pickPlugin = (p) => { state.pPlugin = p; state.pJob = null; if (p) state.pGroup = 'plugin'; };
         const byPlugin = state.pGroup === 'plugin';
@@ -5360,12 +5369,12 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         panel.innerHTML = !state.pPlugin ? '' :
           '<div class="plugin-panel"><div class="plugin-panel-head"><div class="skill-id-wrap">' + renderSkillIcon(pluginIcon(state.pPlugin), 36) + '<div><h3>' + esc(pluginLabel(state.pPlugin)) + '</h3>' +
             '<p>' + skillCount(inPlugin.length) + (info && info.version ? ' · v' + esc(info.version) : '') + '</p></div></div>' +
-            '<div class="plugin-panel-actions">' + (state.pPlugin === 'personal' ? '' : info?.off ? '<span class="badge-pill">' + words('Đang tắt', 'Switched off') + '</span>' : binButton('p:' + state.pPlugin)) + '<button type="button" class="btn btn-sm" data-close>' + words('Xem tất cả', 'Show all') + '</button></div></div>' +
+            '<div class="plugin-panel-actions">' + (state.pPlugin === 'personal' ? '' : binButton('p:' + state.pPlugin)) + '<button type="button" class="btn btn-sm" data-close>' + words('Xem tất cả', 'Show all') + '</button></div></div>' +
             (info && info.description ? '<p>' + esc(info.description) + '</p>' : '') +
             (parts.length ? '<dl class="plugin-parts">' + parts.map(([label, list]) => '<div><dt>' + label + '</dt><dd><ul class="plugin-names">' + list.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul></dd></div>').join('') + '</dl>' : '') +
             (jobCounts.length ? '<div class="plugin-jobs">' + jobCounts.map(([j, n]) => '<button type="button" class="chip" aria-pressed="' + (state.pJob === j) + '" data-job="' + esc(j) + '">' + esc(jobLabel(j)) + ' ' + n + '</button>').join('') + '</div>' : '') + '</div>';
         panel.querySelector('[data-close]')?.addEventListener('click', () => { pickPlugin(null); renderPersonalCatalog(); });
-        panel.querySelectorAll('[data-job]').forEach((b) => b.addEventListener('click', () => { state.pJob = state.pJob === b.dataset.job ? null : b.dataset.job; renderPersonalCatalog(); }));
+        panel.querySelectorAll('[data-job]').forEach((b) => b.addEventListener('click', () => { state.pJob = state.pJob === b.dataset.job ? null : b.dataset.job; renderPersonalCatalog(); panel.querySelector('[data-job="' + CSS.escape(b.dataset.job) + '"]')?.focus({ preventScroll: true }); }));
 
         const q = state.pQuery.trim();
         const hits = q ? searchHits(PERSONAL_SKILLS, q) : null, hl = (v) => stackSearch.mark(v, hits?.info);
@@ -5512,12 +5521,13 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
       /* The bin. "Remove" only marks things here; one command then moves skills to an archive and switches plugins off. */
       const bin = new Set();
       const binKey = (s) => s.plugin === 'personal' ? 's:' + s.id : 'p:' + s.plugin;
-      const binButton = (key, small) => '<button type="button" class="btn btn-sm bin-btn' + (small ? ' is-small' : '') + '" data-bin="' + esc(key) + '"></button>';
+      // A plugin that is already off has nothing to switch off, and undoing it would turn it on.
+      const binButton = (key, small) => key[0] === 'p' && PERSONAL_PLUGINS.find((p) => p.name === key.slice(2))?.off ? '<span class="badge-pill">' + words('Đang tắt', 'Switched off') + '</span>' : '<button type="button" class="btn btn-sm bin-btn' + (small ? ' is-small' : '') + '" data-bin="' + esc(key) + '"></button>';
       function binPlan() {
         const items = [...bin].map((key) => {
           const id = key.slice(2), list = PERSONAL_SKILLS.filter((s) => key[0] === 'p' ? s.plugin === id : s.id === id && s.plugin === 'personal'), p = key[0] === 'p' && PERSONAL_PLUGINS.find((x) => x.name === id);
           if (!list.length && !p) { bin.delete(key); return null; } // gone from a newer handbook
-          return { key, plugin: key[0] === 'p', name: key[0] === 'p' ? id : list[0].name, icon: key[0] === 'p' ? pluginIcon(id) : list[0], count: list.length, tokens: list.reduce((n, s) => n + listTokens(s), 0), folder: key[0] === 's' ? list[0].folder : '', source: p ? p.source : '' };
+          return { key, plugin: key[0] === 'p', name: key[0] === 'p' ? id : list[0].name, icon: key[0] === 'p' ? pluginIcon(id) : list[0], count: list.length, tokens: list.reduce((n, s) => n + listTokens(s), 0), folder: key[0] === 's' ? list[0].folder : '', rest: key[0] === 's' && list[0].folder ? (list[0].copies || []).map((c) => c.tool).filter((x) => x !== 'Claude Code').map(toolName).join(', ') : '', source: p ? p.source : '' };
         }).filter(Boolean);
         const folders = [...new Set(items.map((x) => x.folder).filter(Boolean))], sources = items.map((x) => x.source).filter(Boolean), from = (dir) => folders.map((f) => dir + f).join(' ');
         return {
@@ -5551,7 +5561,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         const ask = words('Chạy đúng các lệnh dưới đây giúp mình rồi báo kết quả. Đây là cất skill vào kho và tắt plugin, đừng xóa hẳn thứ gì.', 'Run exactly these commands and tell me the result. They archive skills and switch plugins off; do not delete anything.') + '\n\n' + plan.run;
         const step = (n, title, inner) => '<li><b aria-hidden="true">' + n + '</b><div><strong>' + title + '</strong>' + inner + '</div></li>';
         const copy = (what, label, cls) => '<button type="button" class="btn btn-sm' + cls + '" data-bin-copy="' + what + '"' + (usingSample ? ' disabled' : '') + '>' + lineIcon('copy') + label + '</button>';
-        body.innerHTML = '<ul class="bin-list">' + plan.items.map((x) => '<li>' + renderSkillIcon(x.icon, 28) + '<div><strong>' + esc(x.name) + '</strong><small>' + (x.plugin ? words('Plugin, tắt luôn ', 'Plugin, switches off ') + skillCount(x.count) : words('Skill lẻ, cất vào kho', 'Single skill, moves to the archive')) + (x.folder || x.source ? '' : words(' · phải tự tắt', ' · by hand')) + '</small></div>' + binButton(x.key) + '</li>').join('') + '</ul>' +
+        body.innerHTML = '<ul class="bin-list">' + plan.items.map((x) => '<li>' + renderSkillIcon(x.icon, 28) + '<div><strong>' + esc(x.name) + '</strong><small>' + (x.plugin ? words('Plugin, tắt luôn ', 'Plugin, switches off ') + skillCount(x.count) : words('Skill lẻ, cất vào kho', 'Single skill, moves to the archive')) + (x.folder || x.source ? '' : words(' · phải tự tắt', ' · by hand')) + (x.rest ? words(' · bản trong ' + esc(x.rest) + ' vẫn còn', ' · the copy in ' + esc(x.rest) + ' stays') : '') + '</small></div>' + binButton(x.key) + '</li>').join('') + '</ul>' +
           (usingSample ? '<p class="bin-note">' + words('Đây là sổ mẫu nên nút copy đang khóa. Nạp sổ của bạn để dọn thật.', 'This is the sample handbook, so copying is off. Load your own to clean up for real.') + '</p>' : '') +
           (plan.run ? '<ol class="bin-steps">' +
             step(1, words('Copy rồi dán vào Claude Code', 'Copy, then paste into Claude Code'), '<p>' + words('Claude sẽ chạy lệnh cho bạn.', 'Claude runs the commands for you.') + '</p>' + copy('ask', words('Copy câu nhờ Claude', 'Copy the request'), ' btn-primary')) +
@@ -5584,7 +5594,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
       document.getElementById('bin-open').addEventListener('click', openBin);
       document.getElementById('bin-close').addEventListener('click', closeBin);
       document.getElementById('bin-backdrop').addEventListener('click', closeBin);
-      document.getElementById('bin-empty').addEventListener('click', () => { bin.clear(); syncBin(); });
+      document.getElementById('bin-empty').addEventListener('click', () => { bin.clear(); syncBin(); document.querySelector('#view-personal [data-bin]')?.focus({ preventScroll: true }); });
 
       /* ----------------------------------------------------------------------
          9. COMMUNITY VIEW RENDERERS (PROFILE BANNER + "FOR YOU" + CATALOG)
@@ -5703,7 +5713,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
           rows.map(([r, c]) => {
             const what = c ? skillWhat(c) : words(r.vi || 'Chưa có mô tả tiếng Việt. Bấm tên để đọc trên GitHub.', r.en || r.about);
             return '<li><b>' + (rising.repos.indexOf(r) + 1) + '</b>' + (c ? renderSkillIcon(c, 36) : risingIcon(r)) + '<div><a href="https://github.com/' + esc(r.repo) + '" target="_blank" rel="noopener noreferrer" title="' + esc(r.repo) + '">' + esc(r.repo.split('/')[1]) + ' ↗</a>' +
-              (c ? '<button type="button" class="link-btn" data-open-comm="' + esc(c.id) + '" aria-label="' + esc(see + ' ' + c.name) + '">' + esc(t('addBtn')) + '</button>' : '') + '</div>' +
+              (c ? '<button type="button" class="link-btn" data-open-comm="' + esc(c.id) + '" aria-label="' + esc(see + ' ' + c.name) + '">' + esc(c.app ? words('Xem app →', 'See the app →') : t('addBtn')) + '</button>' : '') + '</div>' +
               '<span class="repo-gain" title="' + esc(number(r.stars) + words(' sao, tạo ngày ', ' stars, created ') + r.created + (r.sinceCreation ? words(' · tính trung bình từ ngày tạo', ' · averaged since creation') : '')) + '">↑ ' + compact(r.gain) + '</span>' +
               '<small title="' + esc(what) + '">' + esc(what) + '</small></li>';
           }).join('') + '</ol>';
@@ -6381,8 +6391,8 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         const reader = new FileReader();
         const error = document.getElementById('setup-error');
         error.textContent = '';
-        const reportError = () => {
-          const message = SETUP_TEXT[state.lang].error;
+        const reportError = (empty) => {
+          const message = empty === true ? words('Sổ tay này chưa có skill nào. Cài vài skill rồi gõ lại /stackbook.', 'This handbook has no skills yet. Install a few, then type /stackbook again.') : SETUP_TEXT[state.lang].error;
           error.textContent = message;
           if (PERSONAL_SKILLS.length || state.section !== 'personal') showToast(message);
         };
@@ -6412,7 +6422,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
             renderAll();
             showToast(merge ? words('Đã thêm ', 'Added ') + number(PERSONAL_SKILLS.length - before) + words(' skill mới · tổng ', ' new skills · total ') + number(PERSONAL_SKILLS.length) : words('Đã nạp ', 'Imported ') + skillCount(PERSONAL_SKILLS.length) + ' · ' + t('privacy'));
           } else {
-            reportError();
+            reportError(Array.isArray(parsed) && !parsed.length);
           }
         };
         reader.readAsText(file);
@@ -6763,11 +6773,13 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
             const title = kind === 'personal' ? words('Của bạn', 'Yours') : PERSONAL_SKILLS.length ? words('Community · chưa cài', 'Community · not installed') : 'Community';
             return col(title, rows, all);
           };
-          const board = risingHits(q, !searchHits(COMMUNITY_SKILLS, q).size).map((r) => '<button type="button" role="option" tabindex="-1" aria-selected="false" class="suggest-all" data-kind="community" data-type="board" data-key="' + esc(r.repo) + '">' + esc(r.repo.split('/')[1]) + words(' ↗ đang lên trên GitHub, chưa kiểm tra', ' ↗ rising on GitHub, not checked') + '</button>').join('');
-          open(searchFix(q) + (alone ? [here] : [here, here === 'personal' ? 'community' : 'personal']).map(column).join('') + board + seeMods);
+          const rise = risingHits(q, !searchHits(COMMUNITY_SKILLS, q).size), tight = (x) => fold(x).replace(/[^a-z0-9]/g, '');
+          const first = rise.some((r) => tight(r.repo.split('/')[1]) === tight(q)); // the very name typed goes on top
+          const board = rise.map((r) => '<button type="button" role="option" tabindex="-1" aria-selected="false" class="suggest-all" data-kind="community" data-type="board" data-key="' + esc(r.repo) + '">' + esc(r.repo.split('/')[1]) + words(' ↗ đang lên trên GitHub, chưa kiểm tra', ' ↗ rising on GitHub, not checked') + '</button>').join('');
+          open(searchFix(q) + (first ? board : '') + (alone ? [here] : [here, here === 'personal' ? 'community' : 'personal']).map(column).join('') + (first ? '' : board) + seeMods);
         };
         input.addEventListener('input', show);
-        input.addEventListener('focus', () => { if (box.hidden) show(); });
+        input.addEventListener('focus', (e) => { if (box.hidden && !e.relatedTarget?.closest('[role=dialog]')) show(); }); // not when a closing dialog hands the focus back
         input.addEventListener('click', () => { if (box.hidden) show(); });
         input.addEventListener('keydown', (e) => {
           const all = options();
@@ -7924,7 +7936,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
       document.addEventListener('DOMContentLoaded',()=>{if(state.section==='anatomy')labRender()},{once:true});
       // Drawings and their styles (3.7 MB) load the first time someone opens Anatomy, in this order. A failed file is tried again on the next visit or tap.
       const anatomyStyles='anatomy-structure.css?v=parts1 anatomy-ecc.css anatomy-studio.css?v=studio9 anatomy-freefall.css?v=3 anatomy-vnlogos.css?v=1 anatomy-workflows.css?v=1 anatomy-interactions.css?v=9996f9ca anatomy-mods.css?v=1'.split(' ');
-      const anatomyScripts='anatomy-studio.js?v=purpose1 anatomy-ecc.js?v=purpose1 anatomy-language.js?v=vi16 anatomy-parts.js?v=5 anatomy-freefall.js?v=3 anatomy-vnlogos.js?v=1 anatomy-workflows.js?v=purpose1 anatomy-instant.js?v=7c7424f8 anatomy-official.js?v=8caf50f1 anatomy-official-data.js?v=fddaac33 anatomy-mods.js?v=1 anatomy-interactions.js?v=official7 anatomy-home.js?v=pixel1 anatomy-structure.js?v=170119b3'.split(' ');
+      const anatomyScripts='anatomy-studio.js?v=purpose1 anatomy-ecc.js?v=purpose1 anatomy-language.js?v=vi16 anatomy-parts.js?v=5 anatomy-freefall.js?v=3 anatomy-vnlogos.js?v=1 anatomy-workflows.js?v=purpose1 anatomy-instant.js?v=7c7424f8 anatomy-official.js?v=045d1719 anatomy-official-data.js?v=fddaac33 anatomy-mods.js?v=1 anatomy-interactions.js?v=official7 anatomy-home.js?v=pixel1 anatomy-structure.js?v=170119b3'.split(' ');
       let anatomyReady=null,anatomyTry=0;
       function loadAnatomy(){
         const add=(tag,attrs,where)=>new Promise((done,fail)=>{const el=Object.assign(document.createElement(tag),attrs,{onload:done,onerror:()=>{el.remove();fail()}});where(el)});
@@ -8218,6 +8230,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         if(route.startsWith('#skill/'))return openSkillRoute(route);
         if(route!=='#anatomy'&&!route.startsWith('#anatomy/'))return;
         if(route==='#anatomy'){
+          dropLabAlert();
           if(back&&labRoute()!==route)labSelection=null;
           asAddress(()=>switchSection('anatomy'));
           return;
