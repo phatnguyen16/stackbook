@@ -2,7 +2,7 @@
    stackSearch.hits(list, query) gives a Map of skill -> score, best first. Its .info says how the query was read. */
 (() => {
 const fold = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').toLowerCase();
-const accented = (v) => String(v ?? '').normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const accented = (v) => String(v ?? '').normalize('NFC').toLowerCase().replace(/c\+\+/g, ' cpp ').replace(/c#/g, ' csharp ').replace(/(^|[\s(,])\.net(?![a-z])/g, '$1 dotnet ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const pad = (v) => ' ' + v + ' ';
 const plain = (v) => pad(fold(accented(v)));
 
@@ -18,7 +18,7 @@ const CONCEPTS = Object.entries({
   'sql|truy van|co so du lieu|database|query': 'sql query queries postgres bigquery database',
   'bieu do|do thi|truc quan|chart|charts': 'chart charts viz visualization dataviz plot infographic', 'bieu do gantt|gantt': 'gantt',
   'dashboard|bang dieu khien': 'dashboard dashboards', 'bao cao|report': 'report reporting reports', 'bao cao tuan|weekly report': 'weekly digest report',
-  'slide|slides|thuyet trinh|presentation|deck|powerpoint|pptx|trinh chieu': 'slide slides deck pptx powerpoint presentation ppt',
+  'slide|slides|thuyet trinh|presentation|deck|powerpoint|power point|pptx|trinh chieu': 'slide slides deck pptx powerpoint presentation ppt',
   'tai lieu|van ban|document': 'doc docs document documents docx documentation', 'word|docx|file word': 'docx word',
   'excel|bang tinh|spreadsheet|xlsx|file excel': 'xlsx spreadsheet excel sheets xls csv', 'pdf|file pdf': 'pdf',
   'phan tich du lieu|data analysis': 'analyze analysis analytics data explore', 'phan tich|analyze': 'analyze analysis analytics', 'du lieu|data': 'data dataset',
@@ -97,12 +97,12 @@ const CONCEPTS = Object.entries({
 }).flatMap(([keys, to]) => keys.split('|').map((k) => ({ key: fold(k).split(' '), exact: fold(k) === k ? null : k.normalize('NFC').split(' '), strict: to[0] === '=', to: to.replace('=', '').split(' ').map((w) => w.replace(/_/g, ' ')) }))).sort((a, b) => b.key.length - a.key.length || b.key.join('').length - a.key.join('').length);
 
 // Verbs say little alone: they only lift skills whose name carries the same action.
-const ACTIONS = { viet: 'write writer writing draft composer', soan: 'write draft composer writing', write: 'write writer writing draft', tao: 'create creator generate generator builder build', lam: 'create creator builder build', dung: 'build builder', ve: 'draw diagram design', create: 'create creator generate builder', build: 'build builder', soi: 'review check audit', kiem: 'check review audit validate', ra: 'review audit', xem: 'view read', doc: 'read reader extract', sua: 'edit fix editing', chinh: 'edit editing', chuyen: 'convert to' };
+const ACTIONS = { __proto__: null, viet: 'write writer writing draft composer', soan: 'write draft composer writing', write: 'write writer writing draft', tao: 'create creator generate generator builder build', lam: 'create creator builder build', dung: 'build builder', ve: 'draw diagram design', create: 'create creator generate builder', build: 'build builder', soi: 'review check audit', kiem: 'check review audit validate', ra: 'review audit', xem: 'view read', doc: 'read reader extract', sua: 'edit fix editing', chinh: 'edit editing', chuyen: 'convert to' };
 const SKIP = new Set(('on ban cho voi cua cac mot nhung nay kia day duoc khong hay hoac nhu tu den trong ngoai tren duoi sau truoc chao xin cam minh giup tai the and for with from that this are was you your how can help me please thanks want need use make file files skill skills plugin plugins sep boss tra loi gi nao de la co a an to of in my i is it do gui dung tim can muon chay cach sao nhanh dep tot nhat mien phi free best nhe nha oi hi hello a toi em anh chi ho them ve bang trong khi neu thi cung rat qua bi cai con chiec bo ra vao len xuong theo mau tu').split(' '));
 const SKIP_EXACT = new Set('cho với của các một những này được không hay hoặc như từ đến trong ngoài trên dưới sau trước xin mình giúp tại để là có gửi dùng tìm cần muốn chạy cách sao nhanh đẹp tốt nhất phí nhé ơi tôi em anh chị hộ thêm về bằng khi nếu thì cũng rất quá bị ra vào lên xuống theo mẫu sếp gì nào cái làm thế ai mà và'.split(' '));
 
 // Companies: "openai bảo mật" means security skills made by OpenAI.
-const MAKERS = { anthropic: /^anthropics$/, openai: /^openai$/, google: /^google|^googlechrome$|^googleworkspace$|^firebase$/, microsoft: /^(microsoft|azure)$/, vercel: /^vercel/, cloudflare: /^cloudflare$/, huggingface: /^huggingface$/, stripe: /^stripe$/, elevenlabs: /^elevenlabs$/, minimax: /^minimax/, amplitude: /^amplitude$/, heygen: /^heygen/ };
+const MAKERS = { __proto__: null, anthropic: /^anthropics$/, openai: /^openai$/, google: /^google|^googlechrome$|^googleworkspace$|^firebase$/, microsoft: /^(microsoft|azure)$/, vercel: /^vercel/, cloudflare: /^cloudflare$/, huggingface: /^huggingface$/, stripe: /^stripe$/, elevenlabs: /^elevenlabs$/, minimax: /^minimax/, amplitude: /^amplitude$/, heygen: /^heygen/ };
 
 const SYLLABLE = /^(ngh|ng|nh|th|tr|ch|ph|kh|gh|gi|qu|[bcdghklmnpqrstvx])?[aeiouy]{1,3}(ng|nh|ch|[cmnpt])?$/;
 const distance = (a, b, max) => { // edits between two words; two swapped letters count as one

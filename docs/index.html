@@ -2261,6 +2261,7 @@
     .lab-group h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tone)}
     .lab-group h3 span{font:500 12px/20px var(--font-mono);background:var(--wash);color:var(--ink);padding:0 7px;border-radius:10px}
     .lab-matches{max-height:min(32vh,276px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--border-strong) transparent;padding:0 3px}
+    .lab-matches [data-lab-more]{margin:6px 0 5px}
     .lab-matches p{margin:12px 7px;color:var(--ink-secondary);font-size:14px}
     #lab-results button{display:flex;width:100%;gap:10px;align-items:center;border:0;padding:10px;background:none;text-align:left;border-radius:9px;color:var(--ink);overflow-wrap:anywhere}
     #lab-results button:is(:hover,:focus-visible){background:var(--wash,var(--lab-wash))}
@@ -3624,7 +3625,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
     <span id="toast-msg"></span>
   </div>
 
-  <script src="search.js?v=4"></script>
+  <script src="search.js?v=5"></script>
   <script>
     (function () {
       /* ----------------------------------------------------------------------
@@ -4111,41 +4112,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
       };
       const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       const fold = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').toLowerCase();
-      const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const hasPhrase = (text, phrase) => new RegExp('(?:^|[^a-z0-9])' + escRe(phrase) + '(?:$|[^a-z0-9])').test(text);
       const displaySkillName = (idOrName) => String(idOrName ?? '').replace(/^(?:personal|stackbook|community):/, '');
-
-      const STOP_WORDS = new Set([
-        'on', 'ban', 'cao', 'bao', 'cho', 'lam', 'viet', 'thi', 'voi', 'cua', 'cac', 'mot',
-        'nhung', 'nay', 'kia', 'day', 'duoc', 'khong', 'hay', 'hoac', 'nhu', 'tu', 'den',
-        've', 'trong', 'ngoai', 'tren', 'duoi', 'sau', 'truoc', 'chao', 'xin', 'cam', 'minh',
-        'giup', 'tao', 'tai', 'the', 'and', 'for', 'with', 'from', 'that', 'this', 'are', 'was',
-        'you', 'your', 'how', 'can', 'help', 'me', 'please', 'thanks', 'thank', 'looks',
-        'great', 'want', 'need', 'use', 'make', 'build', 'create', 'file', 'files'
-      ]);
-      const DOMAIN_ACRONYMS = new Set([
-        'sql', 'dax', 'pte', 'hsk', 'prd', 'ui', 'ux', 'pm', 'da', 'ba', 'bi',
-        'ai', 'qa', 'ci', 'cd', 'pr', 'api', 'pdf', 'ocr', 'csv', 'git', 'mcp',
-        'seo', 'sop', 'apa', 'kpi', 'srs', 'doc', 'mvp', 'rls'
-      ]);
-
-      const ALIAS_GROUPS = [
-        ['prd', 'spec', 'doc', 'proposal', 'dac ta', 'tai lieu'],
-        ['chart', 'xlsx', 'csv', 'spreadsheet', 'bieu do', 'power bi', 'powerbi', 'dax', 'bao cao'],
-        ['sql', 'query', 'bigquery', 'postgres', 'truy van', 'data'],
-        ['pdf', 'ocr', 'merge', 'split', 'word', 'docx'],
-        ['slide', 'slides', 'deck', 'pptx', 'powerpoint', 'thuyet trinh'],
-        ['widget', 'ui', 'frontend', 'design', 'artifact', 'giao dien'],
-        ['writing', 'voice', 'tone', 'style', 'comms', 'email', 'khach hang', 'giong van'],
-        ['study', 'exam', 'pte', 'hsk', 'ielts', 'flashcard', 'on thi', 'sinh vien'],
-        ['code', 'git', 'debug', 'bug', 'python', 'sua loi'],
-        ['vibe', 'vibecode', 'webapp', 'mvp', 'landing', 'saas', 'nextjs', 'react', 'tailwind', 'supabase', 'rls', 'vercel', 'deploy', 'unslop']
-      ];
-
-      function extractTokens(foldedText) {
-        const raw = foldedText.split(/[^a-z0-9]+/).filter(Boolean);
-        return [...new Set(raw.filter((w) => DOMAIN_ACRONYMS.has(w) || (w.length >= 3 && !STOP_WORDS.has(w))))];
-      }
 
       // Ready-made sets. Those with a role replace the office ones for that role; does = what each skill does, in the same order.
       // Their skills also rank first when the search asks for that kind of work.
@@ -4227,6 +4194,20 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
       /* ----------------------------------------------------------------------
          5. ALGORITHMIC RECOMMENDER ENGINE (ROLE + USE CASES + FREE TEXT + SCAN)
          ---------------------------------------------------------------------- */
+      // Skill -> how well it fits the best of the jobs and goals typed by hand, from the same engine as the search box.
+      let wished = {};
+      function wishHits(profile) {
+        const key = (profile.customRole || '') + '\n' + (profile.customGoal || '');
+        if (wished.key !== key || wished.list !== COMMUNITY_SKILLS) {
+          const fit = new Map();
+          for (const text of new Set(key.split(/[,;.\n]+/).map((x) => x.trim()).filter(Boolean))) {
+            const hits = searchHits(COMMUNITY_SKILLS, text), best = Math.max(...hits.values());
+            for (const [s, v] of hits) if (!(fit.get(s)?.share >= v / best)) fit.set(s, { share: v / best, text });
+          }
+          wished = { key, list: COMMUNITY_SKILLS, fit };
+        }
+        return wished.fit;
+      }
       function recommendForUser(skill, profile) {
         if (!profile || (!profile.role && !profile.customRole && !(profile.useCases || []).length && !profile.customGoal)) {
           const base = (skill.pick ? 15 : 0) + 50;
@@ -4258,41 +4239,10 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
           reasons.push(labels.join(' · '));
         }
 
-        const customRaw = fold((profile.customRole || '') + ' ' + (profile.customGoal || '')).trim();
-        if (customRaw) {
-          const hayStr = fold(
-            skill.name + ' ' + skill.what + ' ' + (skill.whatVi || '') + ' ' + skill.description + ' ' + skill.job + ' ' +
-            (skill.roles || []).filter((r) => r !== profile.role).join(' ') + ' ' + (skill.keywords || []).join(' ')
-          );
-          const hayWords = new Set(hayStr.split(/[^a-z0-9]+/).filter(Boolean));
-          const tokens = extractTokens(customRaw);
-          const extraPhrases = new Set();
-          for (const grp of ALIAS_GROUPS) {
-            if (grp.some((g) => (g.includes(' ') ? hasPhrase(customRaw, g) : tokens.includes(g)))) {
-              grp.forEach((g) => extraPhrases.add(g));
-            }
-          }
-          let hits = 0;
-          const matchedTerms = [];
-          tokens.forEach((tok) => {
-            if (hayWords.has(tok)) {
-              hits += 1;
-              if (matchedTerms.length < 2) matchedTerms.push(tok);
-            }
-          });
-          extraPhrases.forEach((phrase) => {
-            if (tokens.includes(phrase)) return;
-            const matched = phrase.includes(' ') ? hasPhrase(hayStr, phrase) : hayWords.has(phrase);
-            if (matched) hits += 0.6;
-          });
-          if (hits >= 1) {
-            score += Math.min(36, Math.round(hits * 12));
-            if (matchedTerms.length) {
-              reasons.push((state.lang === 'vi' ? 'Khớp từ khóa “' : 'Matches “') + matchedTerms.join(', ') + '”');
-            } else {
-              reasons.push(state.lang === 'vi' ? 'Khớp mô tả công việc của bạn' : 'Matches your custom workflow');
-            }
-          }
+        const wish = wishHits(profile).get(skill);
+        if (wish) {
+          score += 24 + Math.round(wish.share * 36);
+          reasons.push(words('Hợp với “', 'Fits “') + wish.text + '”');
         }
 
         const clamped = Math.max(0, score);
@@ -4918,14 +4868,19 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
       // Addresses: #personal, #anatomy/…, #skill/<id> for one Community skill, nothing for Community itself.
       const skillRoute = (s) => '#skill/' + encodeURI(s.id.replace(/^community:/, '')).replace(/#/g, '%23');
       function sectionRoute() {
-        if (state.section !== 'anatomy') return state.section === 'personal' ? '#personal' : '';
+        return state.section === 'anatomy' ? labRoute() : state.section === 'personal' ? '#personal' : '';
+      }
+      function labRoute() {
         const picked=labSelection?.remote||(labSelection?.kind==='community'?labSelection.skill:null), selected=picked===HOME_SKILL?null:picked;
         const child=labSelection?.chosen||(labSelection?.remote?.bundle&&labSelection.path);
         return '#anatomy'+(selected?'/'+encodeURIComponent(selected.id+(child?'#'+child:'')):'');
       }
-      function setRoute(route) {
+      // Opening a view adds a step for the Back button. Reading an address or closing a drawer only corrects the current one.
+      let readingRoute = false;
+      function setRoute(route, same = readingRoute) {
         if (location.protocol === 'file:' || location.hash === route || location.hash.startsWith('#sb=')) return;
-        history.replaceState(null, '', location.pathname + location.search + route);
+        if (!same) history.replaceState({ y: scrollY }, '');
+        history[same ? 'replaceState' : 'pushState'](null, '', location.pathname + location.search + route);
       }
       // Anonymous click counts (GoatCounter). Only public Community names are sent, never anything from Personal.
       function track(event) {
@@ -5962,7 +5917,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
               const tryDrop = (key, label, patch) => {
                 const saved = { cPlugin: state.cPlugin, cRole: state.cRole, cJob: state.cJob, cPlatform: state.cPlatform, cScan: state.cScan };
                 Object.assign(state, patch);
-                const n = COMMUNITY_SKILLS.filter((s) => facetOk(s, '')).length;
+                const n = COMMUNITY_SKILLS.filter((s) => facetOk(s, key === 'cRole' ? 'role' : '')).length;
                 Object.assign(state, saved);
                 if (n) drops.push('<button type="button" class="btn btn-sm" data-drop-filter="' + key + '">' + esc((vi ? 'Bỏ lọc ' : 'Remove ') + label) + ' (' + n + ')</button>');
               };
@@ -6325,9 +6280,10 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         if (s.mod && state.cGroup !== 'mod') { state.cGroup = 'mod'; state.cMod = 'All'; renderCommunity(); } // the list behind the drawer shows mods too
         if(!state.openDrawer)trail.length=0;
         else if(!returning&&state.openDrawer.id!==id)trail.push(state.openDrawer);
+        const inside=!!state.openDrawer;
         byId('drawer-back').hidden=!trail.length;
         state.openDrawer = { kind, id, compareId: compareId || null };
-        setRoute(kind === 'community' ? skillRoute(s) : sectionRoute());
+        setRoute(kind === 'community' ? skillRoute(s) : sectionRoute(), inside || readingRoute);
 
         document.getElementById('drawer-icon').innerHTML = renderSkillIcon(s, 54);
         document.getElementById('drawer-title').textContent = s.name;
@@ -6444,7 +6400,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
 
       function closeDrawer() {
         state.openDrawer = null;
-        if (location.hash.startsWith('#skill/')) setRoute(sectionRoute());
+        if (location.hash.startsWith('#skill/')) setRoute(sectionRoute(), true);
         document.getElementById('drawer-backdrop').classList.add('hidden');
         document.getElementById('detail-drawer').classList.add('hidden');
         releaseDialog(drawer);
@@ -7067,7 +7023,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
       }
       document.addEventListener('keydown',e=>{
         if(!activeDialog||e.key!=='Tab')return;
-        const nodes=[...activeDialog.querySelectorAll('button:not(:disabled),input,textarea,select,[tabindex="0"]')].filter(el=>el.tabIndex>=0&&el.getClientRects().length);
+        const nodes=[...activeDialog.querySelectorAll('button:not(:disabled),a[href],summary,input,textarea,select,[tabindex="0"]')].filter(el=>el.tabIndex>=0&&el.getClientRects().length);
         const pos=nodes.indexOf(document.activeElement);
         if(pos<0||(!e.shiftKey&&pos===nodes.length-1)||(e.shiftKey&&pos===0)){
           e.preventDefault();
@@ -7853,7 +7809,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
           lab(panel).hidden=panel!==which;
           lab(btn).setAttribute('aria-expanded',String(which===panel));
         }
-        if(which==='chooser'){labResults();lab('search').focus()}
+        if(which==='chooser'){labLimit=100;labResults();lab('search').focus()}
         else lab('search').value='';
         if(which==='editor')lab('text').focus();
       }
@@ -7872,6 +7828,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         if(selection.kind==='community')void readCommunity(selection.skill,selection.chosen||'');
         lab('title').focus({preventScroll:true});
       }
+      let labLimit=100;
       function labResults(){
         const q=lab('search').value.trim(),hits=q&&{personal:searchHits(PERSONAL_SKILLS,q),community:searchHits(COMMUNITY_SKILLS,q),mod:searchMods(q)},part=r=>r.skill.mod?'mod':r.kind;
         const ranked=rankRepos(COMMUNITY_SKILLS.map(c=>({c,rec:{score:0}})));
@@ -7881,8 +7838,9 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
           ...MODS.map(skill=>({skill,kind:'community',name:skill.name}))];
         const score=r=>hits[part(r)].get(r.skill)||0;
         const found=q?rows.filter(score).sort((a,b)=>score(b)-score(a)):rows;
-        const groups={personal:[],community:[],mod:[]};
+        const groups={personal:[],community:[],mod:[]},total={personal:0,community:0,mod:0};
         found.forEach((r,i)=>{
+          if(++total[part(r)]>labLimit)return;
           const detail=r.kind==='personal'?r.skill.plugin:r.skill.author;
           const row='<button type="button" data-pick="'+i+'" title="'+esc(r.name)+'">'+renderSkillIcon(r.skill,26)+'<span class="lab-name">'+stackSearch.mark(r.name,q?hits[part(r)].info:null)+'</span>'+(detail?'<small>'+esc(detail)+'</small>':'')+'</button>';
           groups[part(r)].push(row);
@@ -7890,10 +7848,17 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         function group(kind,label){
           const matches=groups[kind];
           const empty=kind==='personal'&&!PERSONAL_SKILLS.length?words('Bạn chưa thêm skill vào Personal.','No skills added to Personal yet.'):words('Không có kết quả trong ','No matches in ')+label+'.';
-          return '<section class="lab-group" aria-label="'+label+'"><h3>'+label+'<span>'+matches.length.toLocaleString(state.lang)+'</span></h3><div class="lab-matches">'+(matches.join('')||'<p>'+empty+'</p>')+'</div></section>';
+          return '<section class="lab-group" aria-label="'+label+'"><h3>'+label+'<span>'+number(total[kind])+'</span></h3><div class="lab-matches">'+(matches.join('')||'<p>'+empty+'</p>')+(total[kind]>matches.length?'<button type="button" class="btn btn-sm" data-lab-more>'+esc(t('showMore'))+' ('+number(total[kind]-matches.length)+')</button>':'')+'</div></section>';
         }
         lab('results').innerHTML=group('personal','Personal')+group('community','Community')+(groups.mod.length?group('mod','Mod'):'');
-        lab('results').onclick=e=>{const b=e.target.closest('[data-pick]');if(b){const r=found[Number(b.dataset.pick)];inspectSkill(r)}};
+        lab('results').onclick=e=>{
+          if(e.target.closest('[data-lab-more]')){
+            const boxes=()=>[...lab('results').querySelectorAll('.lab-matches')],box=e.target.closest('.lab-matches'),i=boxes().indexOf(box),y=box.scrollTop,n=box.querySelectorAll('[data-pick]').length;
+            labLimit+=200;labResults();
+            const next=boxes()[i];next.scrollTop=y;next.querySelectorAll('[data-pick]')[n].focus({preventScroll:true});
+            return;
+          }
+          const b=e.target.closest('[data-pick]');if(b){const r=found[Number(b.dataset.pick)];inspectSkill(r)}};
       }
       function loadLabText(raw,file){
         if(!raw.trim()||raw.includes('\0')||raw.length>1000000){lab('alert').textContent=words('Chọn tệp văn bản có nội dung, tối đa 1 MB.','Choose a non-empty text file up to 1 MB.');return}
@@ -7922,7 +7887,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
       lab('search').onfocus=lab('search').onclick=()=>{
         if(lab('chooser').hidden)labPanel('chooser');
       };
-      lab('search').oninput=()=>lab('chooser').hidden?labPanel('chooser'):labResults();
+      lab('search').oninput=()=>{labLimit=100;lab('chooser').hidden?labPanel('chooser'):labResults()};
       lab('search').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){
           const results=lab('results');
           const first=lab('search').value.trim()?results.querySelector('[data-pick="0"]'):results.querySelector('button');
@@ -7953,18 +7918,18 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         }
       };
       const SETUP_CMDS = {
-        claude: '/plugin marketplace add phatnguyen16/stackbook\n/plugin install stackbook',
+        claude: '/plugin install stackbook --marketplace phatnguyen16/stackbook',
         codex: 'codex plugin marketplace add phatnguyen16/stackbook',
         agy: 'agy plugin install https://github.com/phatnguyen16/stackbook',
         gemini: 'gemini extensions install https://github.com/phatnguyen16/stackbook',
         other: 'npx skills add phatnguyen16/stackbook'
       };
       const SETUP_NOTES = {
-        vi: { claude: 'Gõ lần lượt 2 dòng này trong Claude Code.',
+        vi: { claude: 'Dán dòng này vào Claude Code. Máy báo lỗi thì cập nhật Claude Code trước (cần bản 2.1.275 trở lên).',
           codex: 'Sau đó mở Plugins, cài StackBook, vào /hooks bấm tin cậy hook StackBook rồi mở luồng mới.',
           agy: 'Chạy lệnh này trong Terminal.', gemini: 'Chạy lệnh này trong Terminal.',
           other: 'Chạy trong Terminal. Dùng được cho Cursor, Copilot, Windsurf, Cline và hơn 70 agent khác.' },
-        en: { claude: 'Type these two lines in Claude Code, one at a time.',
+        en: { claude: 'Paste this line into Claude Code. If it fails, update Claude Code first (2.1.275 or later).',
           codex: 'Then open Plugins, install StackBook, open /hooks, trust the StackBook hook and start a new thread.',
           agy: 'Run this in your terminal.', gemini: 'Run this in your terminal.',
           other: 'Run this in your terminal. Works in Cursor, Copilot, Windsurf, Cline and 70+ other agents.' }
@@ -8007,6 +7972,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
       renderImportedBanner();
       renderStaticI18n();
       renderAll();
+      const asAddress = (run) => { readingRoute = true; try { run(); } finally { readingRoute = false; } };
       async function openSkillRoute(route) {
         let id = route.slice('#skill/'.length);
         try { id = decodeURIComponent(id); } catch (_) {}
@@ -8016,20 +7982,30 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         if (!find()) await liveReady;
         if (location.hash !== route) return;
         const skill = find();
-        if (!skill) { setRoute(''); showToast(words('Skill này không còn trong Community.', 'This skill is no longer in Community.')); return; }
-        openDrawer('community', skill.id);
+        if (!skill) { setRoute('', true); showToast(words('Skill này không còn trong Community.', 'This skill is no longer in Community.')); return; }
+        asAddress(() => openDrawer('community', skill.id));
         track('open-link/' + skill.name);
       }
       let routeVersion=0;
-      async function openLabRoute(){
+      async function openLabRoute(back){
         const version=++routeVersion,loading=lab('loading');
         loading.hidden=true;
         const route=location.hash;
-        if(route==='#personal'||route==='#community'){switchSection(route.slice(1));return}
+        if(back){closePalette();closeOnboarding();closeBin();if(!route.startsWith('#skill/'))closeDrawer()}
+        if(route==='#personal'||route==='#community'||(back&&!route)){
+          const y=history.state?.y||0,sec=route.slice(1)||'community';
+          if(state.section!==sec||route==='#community')asAddress(()=>switchSection(sec));
+          if(back&&y)window.scrollTo({top:y,behavior:'instant'});
+          return;
+        }
         if(route.startsWith('#sb='))return openHandbookFromLink();
         if(route.startsWith('#skill/'))return openSkillRoute(route);
         if(route!=='#anatomy'&&!route.startsWith('#anatomy/'))return;
-        if(route==='#anatomy'){switchSection('anatomy');return}
+        if(route==='#anatomy'){
+          if(back&&labRoute()!==route)labSelection=null;
+          asAddress(()=>switchSection('anatomy'));
+          return;
+        }
         const initial=labSelection;
         loading.textContent=words('Đang mở SKILL.md…','Opening SKILL.md…');
         loading.hidden=false;
@@ -8047,8 +8023,8 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         }
         if(version!==routeVersion||location.hash!==route||state.section!=='anatomy'||labSelection!==initial||!lab('chooser').hidden||!lab('editor').hidden)return;
         const skill=find();
-        if(skill&&(!chosen||Object.hasOwn(library[skill.id]?.files||{},chosen)))inspectSkill({skill,kind:'community',chosen});
-        else labPanel('chooser');
+        if(skill&&(!chosen||Object.hasOwn(library[skill.id]?.files||{},chosen)))asAddress(()=>inspectSkill({skill,kind:'community',chosen}));
+        else{labPanel('chooser');lab('alert').textContent=words('Không tìm thấy skill trong link này. Chọn một skill bên dưới.','This link points to a skill that is not here. Choose one below.')}
       }
       window.addEventListener('hashchange',openLabRoute);
       openLabRoute();
