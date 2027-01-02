@@ -63,7 +63,7 @@ Every skill has its own link to share. Open it and press **Copy link**.
 
 ### Personal (green): your handbook
 
-![Personal with the sample handbook: skill counts, look-alikes, and skills you could switch off](docs/readme/personal.png)
+![Personal with the sample handbook: your skills on a shelf, look-alikes marked, and skills you could switch off](docs/readme/personal.png)
 
 Type `/stackbook` or say "show my skills". StackBook finds the plugins and single skills on your computer, sorts them, and opens this page.
 
@@ -79,7 +79,7 @@ In a web or phone chat, the agent can't open your browser, so it sends you `stac
 
 ### Anatomy (blue): see how a skill works
 
-![Anatomy of the brainstorming skill: a small example you can tap, linked to line 32 of its SKILL.md](docs/readme/anatomy.png)
+![Anatomy of the brainstorming skill: a drawing of what you give it and what you get back, linked to its SKILL.md](docs/readme/anatomy.png)
 
 Most people never read the file behind a skill. Anatomy turns it into a small animated example you can tap through. Every Community skill has one.
 

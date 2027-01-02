@@ -3142,6 +3142,149 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
 @keyframes hfeed{0%,to{transform:none}50%{transform:translateY(-2px)}}
 @keyframes hhop{0%{opacity:.25}22%,to{opacity:1}}
 </style>
+<style id="up">
+/* StackBook, second round of the pixel look: heavier letters, a calmer desk, and three pictures that became tools. */
+
+/* ---- words: one clear loud level, one quiet level ---- */
+.hero h1{font-size:clamp(46px,5.1vw,82px)!important;font-weight:720!important;line-height:.98!important;letter-spacing:.005em!important}
+.sec-title{font-size:clamp(36px,3.3vw,50px)!important;font-weight:700!important;letter-spacing:.01em!important}
+.brand-wordmark{font-weight:680!important}
+:is(.skill-name,.foryou-row-title,.tidy-list strong,.group-head h3,.rising li>div>a,.role-card-title,.setup-step h2,.drawer-title){font-weight:640!important}
+.skill-head .skill-name{font-size:25px!important}
+:is(.pack h3,.foryou-title,.sidebar::before,#comm-sidebar::before){font-weight:620!important}
+:is(.hero-tagline,.sec-title span){font-size:20px!important;color:var(--ink-secondary)!important}
+.sec-kicker,.hero .eyebrow{display:none!important}
+.skill-desc{font-size:15px!important;line-height:1.55!important}
+/* the desk: same graph paper, half as loud */
+:root{--grid-a:color-mix(in srgb,var(--px) 7%,#0000)!important;--grid-b:color-mix(in srgb,var(--px) 3%,#0000)!important}
+
+/* ---- header: words on the left, the machine on the right ---- */
+.vend,.shelf{min-width:0}
+@media(min-width:960px){
+ #view-community .hero,#view-personal .hero{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(500px,45%);grid-template-rows:1fr auto auto 1fr;column-gap:48px;align-items:center;padding:38px 0 44px!important}
+ :is(#view-community,#view-personal) .hero>:is(.hero-head,.hero-focal){width:auto!important;max-width:none!important}
+ :is(#view-community,#view-personal) .hero-head{grid-area:2/1}:is(#view-community,#view-personal) .hero-focal{grid-area:3/1;align-self:start;margin-top:18px!important}
+ #view-community .vend,#view-personal .shelf{grid-area:1/2/5/3}
+}
+:is(#view-community,#view-personal) .stack-art,.shelf:not([hidden])+.metrics-strip{display:none!important}
+#view-community .hero-utility-strip>#comm-drop-toggle{margin-left:0!important}
+
+/* ---- the machine ---- */
+.vend{--vb:#c93d00;--vl:#ff8f57;--vd:#7c2500;--k:#0b0d16;position:relative;margin:0 10px 30px 4px;padding:0 14px 14px;background:var(--vb);border:4px solid;border-color:var(--vl) var(--vd) var(--vd) var(--vl);box-shadow:0 -4px 0 0 var(--k),0 4px 0 0 var(--k),4px 0 0 0 var(--k),-4px 0 0 0 var(--k),14px 14px 0 0 var(--drop);color:#fff}
+.vend::after{content:"";position:absolute;left:26px;right:26px;bottom:-24px;height:16px;background:linear-gradient(90deg,var(--k) 0 64px,#0000 64px calc(100% - 64px),var(--k) calc(100% - 64px))}
+.vend-top{position:relative;margin:0 -14px 14px;padding:24px 16px 12px;background:var(--vd);border-bottom:4px solid var(--k);text-align:center}
+.vend-top::before{content:"";position:absolute;inset:8px 14px auto;height:6px;background:repeating-linear-gradient(90deg,#ffe08a 0 6px,#0000 6px 22px)}
+.vend-top h2{margin:0;font:700 clamp(28px,2.7vw,40px)/1 var(--font-px);letter-spacing:.03em;color:#fff;text-shadow:3px 3px 0 #0006}
+.vend-mid{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:12px}
+.vend-glass{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:0 4px 4px;background:repeating-linear-gradient(#141826 0 62px,#8b93ab 62px 66px,#4a5168 66px 70px);border:4px solid var(--k);box-shadow:inset 4px 4px 0 0 #05070d;position:relative}
+.vend-glass::before{content:"";position:absolute;inset:8px auto auto 12px;width:5px;height:56px;background:#ffffff26;box-shadow:12px 0 0 0 #ffffff14;pointer-events:none}
+.vend-col{display:grid;grid-template-rows:repeat(3,70px) 1fr;justify-items:center;min-width:0;padding:0;border:0;background:none;color:#fff;cursor:pointer;font-family:var(--font-px)}
+.vend-slot{display:grid;place-items:end center;width:100%;height:70px;padding-bottom:9px;box-sizing:border-box}
+.vend-slot .skill-ico{transition:none!important}
+.vend-col b{display:grid;place-items:center;width:calc(100% - 6px);min-height:50px;margin-top:4px;padding:4px 3px;box-sizing:border-box;border:2px solid;border-color:#4b5573 #05070d #05070d #4b5573;background:#232a40;font-size:17px;font-weight:600;line-height:1.05;letter-spacing:0;text-wrap:balance}
+.vend-col:hover b{background:#35405f}.vend-col:hover .skill-ico{transform:translateY(-4px)!important}
+.vend-col[aria-selected=true]{background:linear-gradient(#ffe08a2e,#ffe08a2e)}.vend-col[aria-selected=true] b{border-color:#fff6cf #a87600 #a87600 #fff6cf;background:#ffd23f;color:#1c1200}
+.vend-col:focus-visible{outline:3px solid #fff!important;outline-offset:-3px!important}
+.vend-side{display:flex;flex-direction:column;gap:7px}
+.vend-lcd{display:grid;gap:2px;justify-items:center;padding:8px 4px;border:3px solid var(--k);background:#06140c;color:#5df28a;font:600 15px/1 var(--font-px);letter-spacing:.06em}.vend-lcd b{font-size:32px;font-weight:700}
+.vend-key{display:grid;place-items:center;flex:1;min-height:34px;border:3px solid;border-color:#fff #a9a3a0 #a9a3a0 #fff;box-shadow:0 0 0 2px var(--k);margin:0 2px;background:#ede8e7;color:#1f1c1b}.vend-key svg{width:19px;height:19px}
+.vend-coin{height:30px;margin:0 2px;border:3px solid var(--k);background:linear-gradient(90deg,#0000 calc(50% - 3px),var(--k) calc(50% - 3px) calc(50% + 3px),#0000 calc(50% + 3px)) center/100% 14px no-repeat,#b9b4b1}
+.vend-tray{margin-top:12px;padding:12px 14px 14px;background:#0d101a;border:4px solid var(--k);box-shadow:inset 0 8px 0 0 #05070d}
+.vend-tray ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 14px;padding:0;list-style:none}
+.vend-tray li button{display:grid;justify-items:center;align-content:start;gap:8px;width:100%;height:100%;padding:0 2px;border:0;background:none;color:#fff;cursor:pointer;text-align:center}
+.vend-tray strong{display:block;font:620 19px/1.1 var(--font-px);letter-spacing:.02em;overflow-wrap:anywhere}.vend-tray li button:hover strong{text-decoration:underline;text-underline-offset:4px}
+.vend-tray small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:4px;font:400 13.5px/1.4 var(--font-sans);color:#c9cfdf}
+#packs-section .vend-tray .btn{width:100%;height:48px;background-color:#ffd23f!important;border-color:#fff6cf #a87600 #a87600 #fff6cf!important;color:#1c1200!important;font-size:21px!important;font-weight:640!important}#packs-section .vend-tray .btn:hover{background-color:#ffe070!important}
+.vend-tray :focus-visible{outline:3px solid #fff!important;outline-offset:3px!important}
+@media(prefers-reduced-motion:no-preference){
+ .vend-top::before{animation:vlamp 1.2s steps(1) infinite}@keyframes vlamp{50%{background-position:11px 0}}
+ .vend-tray.is-out li .skill-ico{animation:vdrop .5s steps(8) backwards}.vend-tray.is-out li:nth-child(2) .skill-ico{animation-delay:.12s}.vend-tray.is-out li:nth-child(3) .skill-ico{animation-delay:.24s}
+ @keyframes vdrop{0%{transform:translateY(-120px);opacity:0}30%{opacity:1}70%{transform:translateY(6px)}85%{transform:translateY(-8px)}100%{transform:none}}
+ .vend-tray.is-out :is(strong,small){animation:vshow .2s .42s steps(2) backwards}@keyframes vshow{0%{opacity:0}}
+}
+
+/* ---- the shelf ---- */
+.shelf[hidden]{display:none!important}
+.shelf{--w:#14532d;--wl:#2f9c5c;--wd:#08260f;--k:#0a130d;position:relative;margin:0 10px 30px 4px;padding:0 12px 12px;background:var(--w);border:4px solid;border-color:var(--wl) var(--wd) var(--wd) var(--wl);box-shadow:0 -4px 0 0 var(--k),0 4px 0 0 var(--k),4px 0 0 0 var(--k),-4px 0 0 0 var(--k),14px 14px 0 0 var(--drop);color:#fff}
+.shelf::after{content:"";position:absolute;left:26px;right:26px;bottom:-24px;height:16px;background:linear-gradient(90deg,var(--k) 0 64px,#0000 64px calc(100% - 64px),var(--k) calc(100% - 64px))}
+.shelf-top{display:grid;gap:8px;margin:0 -12px 12px;padding:12px 14px;background:var(--wd);border-bottom:4px solid var(--k)}
+.shelf-top h2{margin:0;font:700 clamp(28px,2.7vw,40px)/1 var(--font-px);letter-spacing:.03em;color:#fff;text-shadow:3px 3px 0 #0006}
+.shelf-lcd{display:block;overflow:hidden;padding:7px 12px;border:3px solid var(--k);background:#06140c;color:#5df28a;font:600 18px/1.15 var(--font-px);letter-spacing:.04em;white-space:nowrap;text-overflow:ellipsis}
+.shelf-row{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:end;gap:6px;padding:8px 8px 0 10px;background:#f6f3e6;border:4px solid var(--k);border-bottom:0;box-shadow:inset 0 6px 0 0 #0000001f}
+.shelf-row>div{display:flex;flex-wrap:wrap;gap:8px 5px}.shelf-row+.shelf-row{border-top-width:9px;border-top-color:#7a4a1e;box-shadow:inset 0 6px 0 0 #0000001f,0 -9px 0 0 var(--k) inset}
+.shelf-row+.shelf-row{box-shadow:inset 0 6px 0 0 #0000001f}.shelf-row:last-of-type{border-bottom:9px solid #7a4a1e;box-shadow:inset 0 6px 0 0 #0000001f,0 4px 0 0 var(--k)}
+.shelf-row h3{align-self:center;margin:0 0 6px;font:620 19px/1.05 var(--font-px);letter-spacing:.02em;color:#1b1e1c}.shelf-row h3 span{color:#12612f}
+.shelf-row button{position:relative;display:grid;place-items:center;width:42px;height:46px;padding:0 0 4px;border:0;background:none;cursor:pointer;align-items:end}
+.shelf-row button:hover .skill-ico{transform:translateY(-5px)!important}.shelf-row .skill-ico{transition:none!important}
+.shelf-row button:focus-visible{outline:3px solid #0f5d2b!important;outline-offset:0!important}
+.shelf-row .is-idle .skill-ico{filter:grayscale(1) contrast(.7) brightness(1.25)}
+.shelf-row .is-twin::after,.shelf-key i.is-twin{content:"";position:absolute;right:-1px;top:0;width:14px;height:14px;background:linear-gradient(#0a130d 0 0) 3px 3px/5px 5px no-repeat,linear-gradient(#0a130d 0 0) 6px 6px/5px 5px no-repeat,#ffd23f;box-shadow:0 0 0 2px #0a130d}
+.shelf-row .shelf-more{width:auto;min-width:42px;height:36px;margin-bottom:4px;padding:0 8px;border:2px solid #0a130d;background:#fff;color:#0a130d;font:640 18px/1 var(--font-px)}
+.shelf-key{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.shelf-key button{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:0 14px 0 10px;border:3px solid;border-color:#fff #a1a6a2 #a1a6a2 #fff;box-shadow:0 0 0 2px var(--k);background:#e7eae8;color:#1b1e1c;font:560 18px/1 var(--font-px);letter-spacing:.03em;cursor:pointer}.shelf-key button:hover{background:#fff}.shelf-key b{font-weight:700;font-size:22px}
+.shelf-key i{position:static!important;flex:none}.shelf-key i.is-idle{width:16px;height:16px;background:#aab0ab;box-shadow:0 0 0 2px #0a130d}
+@media(prefers-reduced-motion:no-preference){.shelf-row .is-twin::after{animation:hblink 1.6s steps(1) infinite}}
+
+/* ---- sections ---- */
+.section{border-color:#0000!important}
+.px-bar{display:block;height:20px;margin:10px 0 12px;border:3px solid var(--px);background:linear-gradient(var(--accent) 0 0) 0/var(--v) 100% no-repeat,var(--surface-control);-webkit-mask:none;position:relative}
+.px-bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#0000 0 9px,var(--surface-card) 9px 12px)}
+.tidy-facts strong{font:700 38px/1 var(--font-px)!important;letter-spacing:.01em!important}.tidy-facts span{display:block;margin-top:8px}
+@media(min-width:960px){.foryou-split:has(.foryou-empty){grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)!important}}
+.foryou-row{padding-block:12px!important}
+
+/* ---- cards: the strip on top is the colour of the kind of work ---- */
+.skill-card.skill-card{--tone:#4b5670;position:relative;padding-top:24px!important}
+.skill-card:has(.tone-cobalt){--tone:#2f74ee}.skill-card:has(.tone-crimson){--tone:#d92f45}.skill-card:has(.tone-orange){--tone:#e2591a}.skill-card:has(.tone-emerald){--tone:#178a4c}.skill-card:has(.tone-amber){--tone:#f3b32b}
+.skill-card::before{content:"";position:absolute;inset:0 0 auto;height:8px;background:var(--tone);border-bottom:2px solid var(--px)}
+.skill-head .skill-ico{width:54px!important;height:54px!important}
+.skill-card:hover{translate:-3px -3px!important}
+.skill-card:is(:hover,:focus-within) .skill-foot .btn-community{background-color:var(--accent)!important;color:var(--accent-ink)!important;border-color:#ffffff80 #0000004d #0000004d #ffffff80!important}
+.skill-foot .foot-link{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+
+/* ---- this week's risers: an arcade score table ---- */
+.rising.rising{padding:20px 24px 14px!important;background:#07071c!important;color:#fff;border-color:#4d47c9 #17123f #17123f #4d47c9!important}
+.rising h3{font:700 34px/1 var(--font-px)!important;letter-spacing:.05em;color:#ffd23f;text-transform:uppercase}.rising>p{max-width:80ch;color:#c3c8e6!important;font-size:15px!important}
+.rising li{border-top:2px dashed #2f2f63!important;padding:11px 0!important}
+.rising li>b{font:700 26px/1 var(--font-px);color:#63c8ff!important}.rising li:nth-child(1)>b{color:#ffd23f!important}.rising li:nth-child(2)>b{color:#e8ecff!important}.rising li:nth-child(3)>b{color:#ffab6b!important}
+.rising li>div>a{color:#fff!important;font-size:21px!important}.rising li>small{color:#c3c8e6!important;font-size:14px!important}
+.rising .repo-gain{background:none!important;color:#5df2a6!important;font-size:22px!important;font-weight:700!important;border:0!important;box-shadow:none!important}
+.rising .link-btn{color:#ffd23f!important}
+
+/* ---- Anatomy is a television ---- */
+#view-anatomy #lab-content{--tb:#1d46b8;--tl:#6f9bff;--td:#0d2166;--k:#070c20;position:relative;margin:58px 8px 40px!important;padding:16px!important;border:4px solid!important;border-color:var(--tl) var(--td) var(--td) var(--tl)!important;background:var(--tb)!important;box-shadow:0 -4px 0 0 var(--k),0 4px 0 0 var(--k),4px 0 0 0 var(--k),-4px 0 0 0 var(--k),14px 14px 0 0 var(--drop)!important;overflow:visible!important}
+#view-anatomy #lab-content::before{content:"";position:absolute;left:50%;top:-50px;width:150px;height:46px;margin-left:-75px;background:
+ linear-gradient(var(--k) 0 0) 0 0/12px 12px,linear-gradient(var(--k) 0 0) 138px 0/12px 12px,
+ linear-gradient(var(--k) 0 0) 10px 10px/10px 8px,linear-gradient(var(--k) 0 0) 20px 18px/10px 8px,linear-gradient(var(--k) 0 0) 30px 26px/10px 8px,linear-gradient(var(--k) 0 0) 40px 34px/12px 12px,
+ linear-gradient(var(--k) 0 0) 130px 10px/10px 8px,linear-gradient(var(--k) 0 0) 120px 18px/10px 8px,linear-gradient(var(--k) 0 0) 110px 26px/10px 8px,linear-gradient(var(--k) 0 0) 98px 34px/12px 12px,
+ linear-gradient(var(--k) 0 0) 40px 38px/70px 8px;background-repeat:no-repeat}
+#lab-content>:not(.lab-bar,.tv-bar){background:var(--surface-card)}
+#lab-content>.lab-bar{background:none!important;padding:0 4px 14px!important}
+#lab-content>#lab-overview{border:4px solid var(--k);box-shadow:inset 0 0 0 4px #ffffff14;position:relative}
+#lab-content>#lab-deep{margin-top:16px;border:4px solid var(--k)!important}#lab-content>#lab-source,#lab-content>#lab-remote{border:4px solid var(--k)}
+.tv-bar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:stretch;margin-top:14px}
+.tv-bar .btn.btn{height:52px!important;font-size:20px!important;font-weight:600!important;gap:12px!important;justify-content:center}.tv-bar .btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tv-ch{display:grid;grid-auto-flow:column;gap:10px;align-items:center;align-content:center;padding:0 20px;border:4px solid var(--k);background:#06140c;color:#5df28a;font:600 17px/1 var(--font-px);letter-spacing:.06em}.tv-ch b{font-size:27px;font-weight:700}
+@media(prefers-reduced-motion:no-preference){#lab-overview.is-static::after{content:"";position:absolute;inset:0;z-index:9;background:repeating-conic-gradient(#0a0f2c 0 25%,#dfe7ff 0 50%) 0 0/8px 8px,#8fa6e6;animation:tvnoise .12s steps(1) infinite}@keyframes tvnoise{0%{background-position:0 0}33%{background-position:3px 5px}66%{background-position:5px 2px}}}
+
+/* ---- phone and tablet ---- */
+@media(max-width:959px){
+ .vend,.shelf{margin:22px 6px 34px 4px}
+ .hero:has(input[type=search]:not(:placeholder-shown)) :is(.vend,.shelf){display:none}
+}
+@media(max-width:560px){
+ .vend{padding:0 8px 10px}.vend-top{margin:0 -8px 10px}.vend-mid{grid-template-columns:minmax(0,1fr)}.vend-side{display:none}
+ .vend-slot .skill-ico{width:36px!important;height:36px!important}.vend-col b{font-size:15px;min-height:50px;letter-spacing:0}
+ .vend-tray ul{grid-template-columns:minmax(0,1fr);gap:10px}.vend-tray li button{grid-template-columns:45px minmax(0,1fr);justify-items:start;text-align:left;gap:12px}
+ .shelf{padding:0 8px 10px}.shelf-top{margin:0 -8px 10px}.shelf-row{grid-template-columns:minmax(0,1fr);gap:4px}.shelf-row h3{margin:0}.shelf-lcd{font-size:16px;white-space:normal}
+ .tv-bar{grid-template-columns:1fr 1fr}.tv-ch{order:-1;grid-column:1/-1;min-height:46px;justify-content:center}.tv-bar .btn.btn{font-size:17px!important;gap:8px!important}
+ #view-anatomy #lab-content{padding:8px!important;margin-inline:4px!important}
+}
+:root[data-theme=dark] :is(.vend,.shelf)::after{background:linear-gradient(90deg,#4a403b 0 64px,#0000 64px calc(100% - 64px),#4a403b calc(100% - 64px))}
+:root[lang=en] .vend-col b{font-size:15.5px}
+@media(min-width:960px){.seg-switch .seg-tab{min-width:154px!important}}
+@media(max-width:560px){:root[lang=en] .vend-col b{font-size:13.5px}}
+</style>
 </head>
 <body>
   <!-- Slim Sticky Top Navigation -->
@@ -3286,6 +3429,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
           </div>
         </div>
 
+        <div id="shelf" class="shelf" hidden></div>
         <div id="personal-metrics" class="metrics-strip"></div>
       </div>
 
@@ -3386,9 +3530,8 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
             </span>
           </div>
         </div>
+      <div id="packs-section" class="vend"></div>
       </div>
-
-      <section class="section" id="packs-section"></section>
 
       <section class="section" id="foryou-section">
         <div class="foryou-tabs" id="foryou-tabs" role="tablist"></div>
@@ -3504,6 +3647,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
           <div class="lab-switch"><button id="lab-map"></button><button id="lab-raw"></button></div>
         </div>
         <section id="lab-overview"></section>
+        <div class="tv-bar" id="tv-bar"></div>
         <details id="lab-deep"><summary id="lab-outline"></summary><div id="lab-grid"></div></details>
         <pre class="lab-source" id="lab-source" tabindex="0" hidden></pre>
         <div class="lab-line" id="lab-remote" hidden>
@@ -5033,6 +5177,33 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
       /* ----------------------------------------------------------------------
          8. PERSONAL VIEW RENDERERS
          ---------------------------------------------------------------------- */
+      function renderShelf() {
+        const box = document.getElementById('shelf'), all = PERSONAL_SKILLS;
+        box.hidden = !all.length;
+        if (!all.length) return;
+        const idle = (s) => Number.isFinite(s.uses) && !s.uses;
+        const say = (s) => s.name + ' · ' + (!Number.isFinite(s.uses) ? pluginLabel(s.plugin) : s.uses ? words('đã dùng ' + number(s.uses) + ' lần', 'used ' + number(s.uses) + (s.uses > 1 ? ' times' : ' time')) : words('chưa thấy dùng', 'no use seen')) + (twinCount(s) ? words(' · có bản giống', ' · has a look-alike') : '');
+        const rows = JOB_TREE.map((g) => { const ids = g.jobs.map(([id]) => id); return { g, list: all.filter((s) => ids.includes(s.job)).sort((a, b) => (b.uses || 0) - (a.uses || 0)) }; }).filter((r) => r.list.length).sort((a, b) => b.list.length - a.list.length);
+        const plugins = new Set([...all.map((s) => s.plugin), ...PERSONAL_PLUGINS.map((p) => p.name)]).size, max = rows.length > 3 ? 12 : rows.length > 1 ? 20 : 40;
+        const rest = number(all.length) + words(' skill', all.length === 1 ? ' skill' : ' skills') + ' · ' + number(plugins) + words(' plugin và thư mục', ' plugins and folders');
+        box.innerHTML = '<div class="shelf-top"><h2>' + words('Kệ của bạn', 'Your shelf') + '</h2><span class="shelf-lcd" aria-hidden="true">' + esc(rest) + '</span></div>' +
+          rows.map(({ g, list }) => '<section class="shelf-row"><h3>' + esc(g[state.lang]) + ' <span>' + number(list.length) + '</span></h3><div>' +
+            list.slice(0, list.length > max ? max - 1 : max).map((s) => '<button type="button" data-shelf="' + esc(s.id) + '" class="' + (twinCount(s) ? 'is-twin ' : '') + (idle(s) ? 'is-idle' : '') + '" aria-label="' + esc(say(s)) + '">' + renderSkillIcon(s, 36) + '</button>').join('') +
+            (list.length > max ? '<button type="button" class="shelf-more" data-shelf-job="g:' + g.id + '">+' + number(list.length - max + 1) + '</button>' : '') + '</div></section>').join('') +
+          '<div class="shelf-key">' + [['twin', all.filter(twinCount).length, words('có bản giống', 'look-alikes')], ['idle', all.filter(idle).length, words('chưa thấy dùng', 'no use seen')]].filter((x) => x[1]).map(([k, n, label]) => '<button type="button" data-shelf-key="' + k + '"><i class="is-' + k + '" aria-hidden="true"></i><b>' + number(n) + '</b> ' + label + '</button>').join('') + '</div>';
+        const lcd = box.querySelector('.shelf-lcd'), show = (e) => { const b = e.target.closest('[data-shelf]'); lcd.textContent = b ? b.getAttribute('aria-label') : rest; };
+        box.onpointerover = box.onfocusin = show; box.onpointerleave = () => { lcd.textContent = rest; };
+        box.onclick = (e) => {
+          const b = e.target.closest('button');
+          if (!b) return;
+          if (b.dataset.shelf) return openDrawer('personal', b.dataset.shelf);
+          state.pQuery = ''; document.getElementById('personal-search').value = ''; state.pPlugin = null; state.pGroup = 'job'; state.pOnlyOverlaps = b.dataset.shelfKey === 'twin'; state.pJob = b.dataset.shelfJob || null;
+          if (b.dataset.shelfKey === 'idle') { const sort = document.getElementById('personal-sort'); state.pSort = sort.value = 'unused'; sort.dispatchEvent(new Event('change', { bubbles: true })); }
+          renderPersonalCatalog();
+          document.getElementById('personal-catalog').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+        };
+      }
+
       function renderPersonalMetrics() {
         const plugins = new Set([...PERSONAL_SKILLS.map((s) => s.plugin), ...PERSONAL_PLUGINS.map((p) => p.name)]).size;
         const jobs = new Set(PERSONAL_SKILLS.map((s) => s.job)).size;
@@ -5040,6 +5211,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         document.getElementById('tab-personal-count').textContent = PERSONAL_SKILLS.length ? number(PERSONAL_SKILLS.length) : '';
         document.getElementById('tab-community-count').textContent = number(COMMUNITY_SKILLS.length);
 
+        renderShelf();
         document.getElementById('personal-metrics').innerHTML = [
           { v: PERSONAL_SKILLS.length, l: t('metricSkills') },
           { v: plugins, l: t('metricPlugins') },
@@ -5122,12 +5294,12 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         const { off, watched, rows } = tidyRows(), live = PERSONAL_SKILLS.filter((s) => !off.has(s.plugin));
         const known = live.filter((s) => Number.isFinite(s.uses)), unused = known.filter((s) => !s.uses).length;
         const shown = state.tidyOpen ? rows : rows.slice(0, 5), saved = rows.reduce((n, x) => n + x.tokens, 0);
-        const fact = (value, text) => '<div><strong>' + value + '</strong><span>' + text + '</span></div>';
+        const fact = (value, text, part) => '<div><strong>' + value + '</strong>' + (part > 0 ? '<i class="px-bar" style="--v:' + Math.round(part * 100) + '%" aria-hidden="true"></i>' : '') + '<span>' + text + '</span></div>';
         const since = usageSince ? words(' từ ', ' since ') + new Date(usageSince).toLocaleDateString(state.lang === 'vi' ? 'vi-VN' : 'en-US', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
         box.innerHTML = '<div class="sec-head"><div><div class="sec-kicker">' + words('Dọn skill', 'Clean up') + '</div><h2 class="sec-title">' + words('Skill nào nên tắt bớt?', 'Which skills can you switch off?') + '</h2></div></div>' +
           '<div class="tidy-facts">' +
             fact('~' + number(live.reduce((n, s) => n + listTokens(s), 0)) + words(' token', ' tokens'), words('Độ dài mô tả của mọi skill. Claude Code chỉ chừa khoảng 1% bộ nhớ hội thoại cho phần này, dài hơn thì mô tả skill ít dùng bị bỏ bớt và AI khó gọi đúng.', 'Length of all skill descriptions. Claude Code keeps about 1% of the conversation memory for them; past that, descriptions of rarely used skills are dropped and the AI has a harder time picking the right one.')) +
-            (known.length ? fact(number(unused) + ' / ' + number(known.length), words('skill chưa thấy dùng trong Claude Code trên máy này' + since + '. Không tính lần dùng ở claude.ai hay Codex.', 'skills with no recorded use in Claude Code on this computer' + since + '. Use in claude.ai or Codex is not counted.')) +
+            (known.length ? fact(number(unused) + ' / ' + number(known.length), words('skill chưa thấy dùng trong Claude Code trên máy này' + since + '. Không tính lần dùng ở claude.ai hay Codex.', 'skills with no recorded use in Claude Code on this computer' + since + '. Use in claude.ai or Codex is not counted.'), unused / known.length) +
               fact(!watched ? words('Chưa đủ dữ liệu', 'Too early') : rows.length ? '~' + number(saved) + words(' token', ' tokens') : words('Gọn rồi', 'Tidy'), !watched ? words('Cần ít nhất 14 ngày lịch sử Claude Code để gợi ý nên tắt gì.', 'It takes at least 14 days of Claude Code history to suggest what to switch off.') : rows.length ? words('phần mô tả gọn đi chừng này nếu tắt ' + rows.length + ' mục bên dưới. Các skill còn lại dễ được gọi đúng hơn.', 'shorter descriptions if you switch off the ' + rows.length + ' below, so the skills you keep are easier to pick.') : words('Không có plugin hay skill lẻ nào bỏ không quá 30 ngày.', 'No plugin or single skill has been idle for over 30 days.')) : '') +
           '</div>' +
           (rows.length ? '<div class="tidy-list">' + shown.map((x) => '<div class="tidy-row" data-bin-of="' + esc(x.key) + '"><div class="skill-id-wrap">' + renderSkillIcon(x.icon, 32) + '<div><strong>' + esc(x.name) + '</strong><p>' + esc(x.why) + '</p></div></div><span class="tidy-cost">~' + number(x.tokens) + words(' token', ' tokens') + '</span>' +
@@ -5627,20 +5799,29 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         return [...cmds.values()].join(' && ');
       };
 
-      function renderPacks() {
+      function renderPacks(out) {
         const role = PACKS.find((p) => p.role && p.role === state.profile?.role)?.role;
         const sets = PACKS.filter((p) => p.role === role).map((p) => ({ ...p, list: p.skills.map((id) => COMMUNITY_SKILLS.find((s) => s.id === 'community:' + id)).filter(Boolean) })).filter((p) => p.list.length);
-        const box = document.getElementById('packs-section');
-        box.innerHTML = '<div class="sec-head"><div><div class="sec-kicker">' + (role ? words('Bộ skill cho sinh viên', 'Sets for students') : words('Bộ skill có sẵn', 'Ready-made sets')) + '</div><h2 class="sec-title">' + (role ? words('Tuần này phải nộp gì?', 'What is due this week?') : words('Bạn cần làm việc gì?', 'What do you need to do?')) + '</h2></div></div><div class="packs">' +
-          sets.map((p) => '<article class="pack"><h3>' + esc(p[state.lang]) + '</h3><ul>' +
-            p.list.map((s) => '<li><button type="button" data-pack-skill="' + esc(s.id) + '" title="' + esc(skillWhat(s)) + '">' + renderSkillIcon(s, 28) + '<span>' + esc(s.name) + (p.does ? '<small>' + esc(p.does[state.lang][p.skills.indexOf(s.id.replace('community:', ''))]) + '</small>' : '') + '</span></button></li>').join('') +
-            '</ul><button type="button" class="btn btn-sm" data-pack-copy="' + p.id + '">' + lineIcon('copy') + words('Copy 1 lệnh cài cả ' + p.list.length, 'Copy install, all ' + p.list.length) + '</button></article>').join('') + '</div>';
+        const box = document.getElementById('packs-section'), now = sets.find((p) => p.id === state.pack) || sets[0];
+        box.hidden = !now;
+        if (!now) return;
+        const use = (p, s) => p.does ? p.does[state.lang][p.skills.indexOf(s.id.replace('community:', ''))] : skillWhat(s);
+        box.innerHTML = '<div class="vend-top"><h2>' + (role ? words('Tuần này phải nộp gì?', 'What is due this week?') : words('Bạn cần làm việc gì?', 'What do you need to do?')) + '</h2></div>' +
+          '<div class="vend-mid"><div class="vend-glass" role="tablist" aria-label="' + esc(words('Bộ skill có sẵn', 'Ready-made sets')) + '">' + sets.map((p) =>
+            '<button type="button" role="tab" class="vend-col" data-vend="' + p.id + '" id="vend-' + p.id + '" aria-controls="vend-tray" aria-selected="' + (p === now) + '" tabindex="' + (p === now ? 0 : -1) + '">' +
+            p.list.slice(0, 3).map((s) => '<span class="vend-slot">' + renderSkillIcon(s, 36) + '</span>').join('') + '<b>' + esc(p[state.lang]) + '</b></button>').join('') + '</div>' +
+          '<div class="vend-side" aria-hidden="true"><span class="vend-lcd">' + words('GIÁ', 'PRICE') + '<b>0đ</b></span>' + ['claude-code', 'cursor', 'codex', 'antigravity'].map((k) => '<span class="vend-key">' + (VNLOGOS_MONO_SVGS[k] || '') + '</span>').join('') + '<i class="vend-coin"></i></div></div>' +
+          '<div class="vend-tray' + (out ? ' is-out' : '') + '" id="vend-tray" role="tabpanel" aria-labelledby="vend-' + now.id + '"><ul>' + now.list.map((s) =>
+            '<li><button type="button" data-pack-skill="' + esc(s.id) + '">' + renderSkillIcon(s, 45) + '<span><strong>' + esc(s.name) + '</strong><small>' + esc(use(now, s)) + '</small></span></button></li>').join('') +
+          '</ul><button type="button" class="btn" data-pack-copy="' + now.id + '">' + lineIcon('copy') + words('Copy 1 lệnh cài cả ' + now.list.length + ' skill', 'Copy 1 command for all ' + now.list.length) + '</button></div>';
         box.querySelectorAll('[data-pack-skill]').forEach((b) => b.addEventListener('click', () => openDrawer('community', b.dataset.packSkill)));
-        box.querySelectorAll('[data-pack-copy]').forEach((b) => b.addEventListener('click', () => {
-          const { list } = sets.find((p) => p.id === b.dataset.packCopy);
-          copyAction(b, setInstall(list), words('Đã copy. Dán vào Terminal một lần là cài đủ ' + list.length + ' skill.', 'Copied. Paste it into Terminal once to install all ' + list.length + '.'));
-          track('copy-pack/' + b.dataset.packCopy);
-        }));
+        box.querySelector('[data-pack-copy]').addEventListener('click', (e) => { copyAction(e.currentTarget, setInstall(now.list), words('Đã copy. Dán vào Terminal một lần là cài đủ ' + now.list.length + ' skill.', 'Copied. Paste it into Terminal once to install all ' + now.list.length + '.')); track('copy-pack/' + now.id); });
+        const pick = (id) => { state.pack = id; renderPacks(true); document.getElementById('vend-' + id)?.focus({ preventScroll: true }); };
+        const tabs = [...box.querySelectorAll('[data-vend]')];
+        tabs.forEach((b, n) => {
+          b.addEventListener('click', () => pick(b.dataset.vend));
+          b.addEventListener('keydown', (e) => { const to = { ArrowRight: n + 1, ArrowLeft: n - 1, Home: 0, End: tabs.length - 1 }[e.key]; if (to === undefined) return; e.preventDefault(); pick(tabs[(to + tabs.length) % tabs.length].dataset.vend); });
+        });
       }
 
       function renderCommunity() {
@@ -7742,6 +7923,19 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
           anatomyWait.querySelector('button').onclick=()=>{anatomyWait.hidden=true;waitForAnatomy()};
         });
       }
+      let tvList,tvKeep='';
+      function drawChannels(){
+        const bar=document.getElementById('tv-bar');
+        tvList||=[HOME_SKILL,...rankRepos(COMMUNITY_SKILLS.map(c=>({c,rec:{score:0}}))).map(x=>x.c).filter(c=>c!==HOME_SKILL&&hasAnatomy(c)).slice(0,98)];
+        const at=tvList.findIndex(c=>c===labSelection?.remote||c.id&&c.id===labSelection?.skill?.id),near=d=>tvList[((at<0?(d>0?-1:0):at)+d+tvList.length)%tvList.length],two=n=>String(n).padStart(2,'0');
+        const held=bar.contains(document.activeElement)?document.activeElement.dataset.tv:tvKeep;
+        bar.innerHTML='<button type="button" class="btn" data-tv="-1" aria-label="'+esc(words('Kênh trước: ','Previous channel: ')+near(-1).name)+'">◀<span>'+esc(near(-1).name)+'</span></button>'+
+          '<span class="tv-ch" role="status"><b>CH '+(at<0?'--':two(at+1))+'</b><small>'+words('trên ','of ')+tvList.length+'</small></span>'+
+          '<button type="button" class="btn btn-primary" data-tv="1" aria-label="'+esc(words('Kênh sau: ','Next channel: ')+near(1).name)+'"><span>'+esc(near(1).name)+'</span>▶</button>';
+        if(held&&[document.body,lab('title')].includes(document.activeElement))bar.querySelector('[data-tv="'+held+'"]').focus({preventScroll:true});
+        bar.onclick=e=>{const b=e.target.closest('[data-tv]');if(!b)return;const d=+b.dataset.tv,c=near(d),view=lab('overview');view.classList.add('is-static');setTimeout(()=>view.classList.remove('is-static'),420);
+          tvKeep=String(d);setTimeout(()=>{tvKeep=''},4000);inspectSkill({kind:'community',skill:c,name:c.name})};
+      }
       let lastLabView='',lastLabSkill;
       function labRender(){
         const v=words;
@@ -7774,6 +7968,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         lab('content').querySelector('.lab-switch').hidden=noFile(labSelection.remote);
         lab('note').textContent=labSelection.remote?.mod?v('Hình minh họa, dựng theo mô tả của tác giả. StackBook không chạy mod này.','An illustration based on the author’s description. StackBook does not run this mod.'):labSelection.remote?.app?v('Hình mô phỏng, dựng theo README của app. StackBook không nghe, không xem màn hình và không chạy app này.','A simulation drawn from the app’s README. StackBook does not listen, watch your screen or run this app.'):labSelection.remote && !s?'':s?v('Đang xem dữ liệu danh mục. Để đọc hướng dẫn đầy đủ, mở SKILL.md của skill này.','Showing catalog data. Open the skill’s SKILL.md for its full instructions.'):v('Tệp được đọc ngay trên máy. StackBook không gửi nội dung đi hoặc thực thi lệnh trong tệp.','Files stay on this device. StackBook never runs commands from the file.');
         lab('note').hidden=!lab('note').textContent;
+        drawChannels();
         const view=sourceMode?'source':'grid';
         const changed=lastLabSkill!==labSelection,enter=changed||view!==lastLabView;
         const direction=['grid','source'].indexOf(view)-['grid','source'].indexOf(lastLabView);
