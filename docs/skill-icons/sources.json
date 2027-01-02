@@ -27,12 +27,14 @@
   "affaan-m/ecc": {
     "file": "art-affaan-m__ecc.svg",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/affaan-m/ecc/main/assets/ecc-icon.svg"
+    "source": "https://raw.githubusercontent.com/affaan-m/ecc/main/assets/ecc-icon.svg",
+    "bg": "#111827"
   },
   "agricidaniel/claude-seo": {
     "file": "art-agricidaniel__claude-seo.png",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/agricidaniel/claude-seo/main/assets/plugin-logo.png"
+    "source": "https://raw.githubusercontent.com/agricidaniel/claude-seo/main/assets/plugin-logo.png",
+    "bg": "#0a0a0a"
   },
   "agricidaniel/claude-youtube": {
     "file": "av-agricidaniel.png",
@@ -42,7 +44,8 @@
   "alchaincyf/huashu-design": {
     "file": "art-alchaincyf__huashu-design.png",
     "kind": "project",
-    "source": "https://github.com/alchaincyf/huashu-design/releases/download/v4.1.0/case-4.1-met.gif"
+    "source": "https://github.com/alchaincyf/huashu-design/releases/download/v4.1.0/case-4.1-met.gif",
+    "bg": "#3cb2b1"
   },
   "alibaba/open-code-review": {
     "file": "art-alibaba__open-code-review.png",
@@ -52,42 +55,50 @@
   "amplitude/mcp-marketplace": {
     "file": "av-amplitude.png",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/2291562?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/2291562?s=120&v=4",
+    "bg": "#0052f2"
   },
   "anthropics/claude-for-legal": {
     "file": "av-anthropics.png",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/76263028?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/76263028?s=120&v=4",
+    "bg": "#1e1e1e"
   },
   "anthropics/claude-plugins-official": {
     "file": "av-anthropics.png",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/76263028?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/76263028?s=120&v=4",
+    "bg": "#1e1e1e"
   },
   "anthropics/financial-services": {
     "file": "av-anthropics.png",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/76263028?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/76263028?s=120&v=4",
+    "bg": "#1e1e1e"
   },
   "anthropics/healthcare": {
     "file": "av-anthropics.png",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/76263028?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/76263028?s=120&v=4",
+    "bg": "#1e1e1e"
   },
   "anthropics/knowledge-work-plugins": {
     "file": "av-anthropics.png",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/76263028?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/76263028?s=120&v=4",
+    "bg": "#1e1e1e"
   },
   "anthropics/life-sciences": {
     "file": "av-anthropics.png",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/76263028?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/76263028?s=120&v=4",
+    "bg": "#1e1e1e"
   },
   "anthropics/skills": {
     "file": "av-anthropics.png",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/76263028?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/76263028?s=120&v=4",
+    "bg": "#1e1e1e"
   },
   "arvindrk/extract-design-system": {
     "file": "av-arvindrk.png",
@@ -107,12 +118,14 @@
   "better-auth/skills": {
     "file": "av-better-auth.png",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/163827765?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/163827765?s=120&v=4",
+    "bg": "#000000"
   },
   "blader/humanizer": {
     "file": "art-blader__humanizer.png",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/blader/humanizer/main/.codex-plugin/logo.png"
+    "source": "https://raw.githubusercontent.com/blader/humanizer/main/.codex-plugin/logo.png",
+    "bg": "#575652"
   },
   "bomx/openvideo": {
     "file": "av-bomx.jpg",
@@ -127,17 +140,20 @@
   "browser-use/browser-use": {
     "file": "av-browser-use.png",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/192012301?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/192012301?s=120&v=4",
+    "bg": "#000000"
   },
   "browser-use/video-use": {
     "file": "av-browser-use.png",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/192012301?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/192012301?s=120&v=4",
+    "bg": "#000000"
   },
   "callstackincubator/agent-skills": {
     "file": "av-callstackincubator.png",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/40356278?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/40356278?s=120&v=4",
+    "bg": "#11002b"
   },
   "cathrynlavery/diagram-design": {
     "file": "art-cathrynlavery__diagram-design.png",
@@ -157,7 +173,8 @@
   "clerk/skills": {
     "file": "av-clerk.png",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/49538330?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/49538330?s=120&v=4",
+    "bg": "#131315"
   },
   "cloudflare/security-audit-skill": {
     "file": "av-cloudflare.jpg",
@@ -177,7 +194,8 @@
   "conardli/garden-skills": {
     "file": "art-conardli__garden-skills.png",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/conardli/garden-skills/main/dist/imgs/covers/motion-showreel.webp"
+    "source": "https://raw.githubusercontent.com/conardli/garden-skills/main/dist/imgs/covers/motion-showreel.webp",
+    "bg": "#d7d5d3"
   },
   "convex/agent-skills": {
     "file": "av-convex.png",
@@ -192,17 +210,20 @@
   "currents-dev/playwright-best-practices-skill": {
     "file": "av-currents-dev.png",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/81007196?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/81007196?s=120&v=4",
+    "bg": "#0b1328"
   },
   "czlonkowski/n8n-skills": {
     "file": "art-czlonkowski__n8n-skills.png",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/czlonkowski/n8n-skills/main/skills.png"
+    "source": "https://raw.githubusercontent.com/czlonkowski/n8n-skills/main/skills.png",
+    "bg": "#bba7a7"
   },
   "danielwh2/ply2d": {
     "file": "art-danielwh2__ply2d.png",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/danielwh2/ply2d/main/media/hero-dark.png"
+    "source": "https://raw.githubusercontent.com/danielwh2/ply2d/main/media/hero-dark.png",
+    "bg": "#0a0a0b"
   },
   "davila7/claude-code-templates": {
     "file": "av-davila7.jpg",
@@ -212,7 +233,8 @@
   "deanpeters/product-manager-skills": {
     "file": "art-deanpeters__product-manager-skills.png",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/deanpeters/product-manager-skills/main/docs/announcements/deanpeters.sending-ladder-down-post.banner-image.png"
+    "source": "https://raw.githubusercontent.com/deanpeters/product-manager-skills/main/docs/announcements/deanpeters.sending-ladder-down-post.banner-image.png",
+    "bg": "#151b24"
   },
   "dietrichgebert/ponytail": {
     "file": "ponytail.png",
@@ -227,7 +249,8 @@
   "doorlessai/explainer-video": {
     "file": "art-doorlessai__explainer-video.png",
     "kind": "project",
-    "source": "https://doorlessai.github.io/explainer-video/cards/kurzgesagt-cosmos.webp"
+    "source": "https://doorlessai.github.io/explainer-video/cards/kurzgesagt-cosmos.webp",
+    "bg": "#73a6a6"
   },
   "doorlessai/stickman-video-director": {
     "file": "art-doorlessai__stickman-video-director.png",
@@ -242,7 +265,8 @@
   "elementalsouls/claude-bughunter": {
     "file": "art-elementalsouls__claude-bughunter.png",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/elementalsouls/Claude-BugHunter/main/assets/banner-v2.svg"
+    "source": "https://raw.githubusercontent.com/elementalsouls/Claude-BugHunter/main/assets/banner-v2.svg",
+    "bg": "#2a0f19"
   },
   "elevenlabs/skills": {
     "file": "av-elevenlabs.png",
@@ -252,12 +276,14 @@
   "emilkowalski/skills": {
     "file": "art-emilkowalski__skills.png",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/emilkowalski/skills/main/.claude-plugin/icon.png"
+    "source": "https://raw.githubusercontent.com/emilkowalski/skills/main/.claude-plugin/icon.png",
+    "bg": "#d6d1bc"
   },
   "emily2040/seedance-2.0": {
     "file": "art-emily2040__seedance-2.0.png",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/emily2040/seedance-2.0/main/assets/hero-dark.svg"
+    "source": "https://raw.githubusercontent.com/emily2040/seedance-2.0/main/assets/hero-dark.svg",
+    "bg": "#100e0a"
   },
   "ericosiu/ai-marketing-skills": {
     "file": "av-ericosiu.jpg",
@@ -267,22 +293,26 @@
   "expo/skills": {
     "file": "av-expo.png",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/12504344?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/12504344?s=120&v=4",
+    "bg": "#000000"
   },
   "fabriqaai/ffmpeg-analyse-video-skill": {
     "file": "av-fabriqaai.png",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/251339068?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/251339068?s=120&v=4",
+    "bg": "#15161a"
   },
   "fahniazz/shorts-studio-skills": {
     "file": "art-fahniazz__shorts-studio-skills.png",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/fahniazz/shorts-studio-skills/main/docs/demo/invented-electricity.gif"
+    "source": "https://raw.githubusercontent.com/fahniazz/shorts-studio-skills/main/docs/demo/invented-electricity.gif",
+    "bg": "#9f0704"
   },
   "fal-ai-community/skills": {
     "file": "av-fal-ai-community.png",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/165324665?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/165324665?s=120&v=4",
+    "bg": "#ffc4d8"
   },
   "firebase/agent-skills": {
     "file": "art-firebase__agent-skills.svg",
@@ -327,12 +357,14 @@
   "greensock/gsap-skills": {
     "file": "art-greensock__gsap-skills.svg",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/greensock/gsap-skills/main/assets/gsap-icon-square.svg"
+    "source": "https://raw.githubusercontent.com/greensock/gsap-skills/main/assets/gsap-icon-square.svg",
+    "bg": "#0e100f"
   },
   "herdrdev/herdr": {
     "file": "art-herdrdev__herdr.png",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/herdrdev/herdr/fc0f99a5c54e40e60270c4f91c20ebaef03bb924/assets/logo.png"
+    "source": "https://raw.githubusercontent.com/herdrdev/herdr/fc0f99a5c54e40e60270c4f91c20ebaef03bb924/assets/logo.png",
+    "bg": "#d6d6d6"
   },
   "heygen-com/hyperframes": {
     "file": "art-heygen-com__hyperframes.png",
@@ -357,7 +389,8 @@
   "higgsfield-ai/skills": {
     "file": "art-higgsfield-ai__skills.svg",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/higgsfield-ai/skills/main/assets/icon.svg"
+    "source": "https://raw.githubusercontent.com/higgsfield-ai/skills/main/assets/icon.svg",
+    "bg": "#d1fe17"
   },
   "iart-ai/ad-video-skills": {
     "file": "av-iart-ai.png",
@@ -402,7 +435,8 @@
   "insforge/insforge-skills": {
     "file": "av-insforge.png",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/198419463?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/198419463?s=120&v=4",
+    "bg": "#000000"
   },
   "intellectronica/agent-skills": {
     "file": "av-intellectronica.jpg",
@@ -427,7 +461,8 @@
   "jimliu/baoyu-skills": {
     "file": "art-jimliu__baoyu-skills.png",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/jimliu/baoyu-skills/main/screenshots/xhs-images-styles/cute.webp"
+    "source": "https://raw.githubusercontent.com/jimliu/baoyu-skills/main/screenshots/xhs-images-styles/cute.webp",
+    "bg": "#faefde"
   },
   "josiahsiegel/claude-plugin-marketplace": {
     "file": "av-josiahsiegel.png",
@@ -437,17 +472,20 @@
   "juliusbrussee/caveman": {
     "file": "art-juliusbrussee__caveman.png",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/juliusbrussee/caveman/main/extension/icons/icon128.png"
+    "source": "https://raw.githubusercontent.com/juliusbrussee/caveman/main/extension/icons/icon128.png",
+    "bg": "#0a0a0a"
   },
   "kaankiziltug/logo-design-skill": {
     "file": "art-kaankiziltug__logo-design-skill.png",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/kaankiziltug/logo-design-skill/main/docs/images/hero.png"
+    "source": "https://raw.githubusercontent.com/kaankiziltug/logo-design-skill/main/docs/images/hero.png",
+    "bg": "#141414"
   },
   "kajisho5/ffmpeg-skill": {
     "file": "art-kajisho5__ffmpeg-skill.png",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/kajisho5/ffmpeg-skill/main/.codex-plugin/icon.png"
+    "source": "https://raw.githubusercontent.com/kajisho5/ffmpeg-skill/main/.codex-plugin/icon.png",
+    "bg": "#101114"
   },
   "kostja94/marketing-skills": {
     "file": "av-kostja94.png",
@@ -462,17 +500,20 @@
   "leadmagic/gtm-skills": {
     "file": "art-leadmagic__gtm-skills.svg",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/leadmagic/gtm-skills/main/assets/leadmagic.svg"
+    "source": "https://raw.githubusercontent.com/leadmagic/gtm-skills/main/assets/leadmagic.svg",
+    "bg": "#7f45e5"
   },
   "lemomo-ai/lemo-opuscar": {
     "file": "art-lemomo-ai__lemo-opuscar.png",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/docs/readme/cover-en.webp"
+    "source": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/docs/readme/cover-en.webp",
+    "bg": "#845431"
   },
   "leonxlnx/cinetic": {
     "file": "art-leonxlnx__cinetic.png",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/Leonxlnx/cinetic/media/cinetic-v3.1-launch.gif"
+    "source": "https://raw.githubusercontent.com/Leonxlnx/cinetic/media/cinetic-v3.1-launch.gif",
+    "bg": "#090b11"
   },
   "leonxlnx/taste-skill": {
     "file": "art-leonxlnx__taste-skill.png",
@@ -497,17 +538,20 @@
   "mankidev/antialgorithm": {
     "file": "art-mankidev__antialgorithm.png",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/mankidev/antialgorithm/main/.claude-plugin/icon.png"
+    "source": "https://raw.githubusercontent.com/mankidev/antialgorithm/main/.claude-plugin/icon.png",
+    "bg": "#111111"
   },
   "mastra-ai/skills": {
     "file": "av-mastra-ai.png",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/149120496?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/149120496?s=120&v=4",
+    "bg": "#0d0d0d"
   },
   "mattpocock/skills": {
     "file": "art-mattpocock__skills.png",
     "kind": "project",
-    "source": "https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skills-repo-dark_2x.png"
+    "source": "https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skills-repo-dark_2x.png",
+    "bg": "#0d1117"
   },
   "mcollina/skills": {
     "file": "av-mcollina.png",
@@ -522,7 +566,8 @@
   "mengto/skills": {
     "file": "art-mengto__skills.png",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/mengto/skills/main/assets/landing-page-skills.gif"
+    "source": "https://raw.githubusercontent.com/mengto/skills/main/assets/landing-page-skills.gif",
+    "bg": "#2d3237"
   },
   "microsoft/azure-skills": {
     "file": "av-azure.png",
@@ -542,22 +587,26 @@
   "minimax-ai/minimax-h3": {
     "file": "av-minimax-ai.jpg",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/194880281?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/194880281?s=120&v=4",
+    "bg": "#f24058"
   },
   "minimax-ai/skills": {
     "file": "av-minimax-ai.jpg",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/194880281?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/194880281?s=120&v=4",
+    "bg": "#f24058"
   },
   "moh4696/cinematic-skill": {
     "file": "art-moh4696__cinematic-skill.png",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/moh4696/cinematic-skill/main/examples/film-cold-open.webp"
+    "source": "https://raw.githubusercontent.com/moh4696/cinematic-skill/main/examples/film-cold-open.webp",
+    "bg": "#1e1812"
   },
   "momentic-ai/skills": {
     "file": "av-momentic-ai.png",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/139182344?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/139182344?s=120&v=4",
+    "bg": "#000000"
   },
   "msmps/opentui-skill": {
     "file": "av-msmps.png",
@@ -567,12 +616,14 @@
   "mvanhorn/last30days-skill": {
     "file": "art-mvanhorn__last30days-skill.svg",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/mvanhorn/last30days-skill/main/assets/icon.svg"
+    "source": "https://raw.githubusercontent.com/mvanhorn/last30days-skill/main/assets/icon.svg",
+    "bg": "#6f42c1"
   },
   "nateherkai/herk-edit-kit": {
     "file": "art-nateherkai__herk-edit-kit.png",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/nateherkai/herk-edit-kit/main/assets/AIS%20Logo%20PNG.png"
+    "source": "https://raw.githubusercontent.com/nateherkai/herk-edit-kit/main/assets/AIS%20Logo%20PNG.png",
+    "bg": "#0b1530"
   },
   "neondatabase/agent-skills": {
     "file": "av-neondatabase.png",
@@ -592,7 +643,8 @@
   "nextlevelbuilder/ui-ux-pro-max-skill": {
     "file": "av-nextlevelbuilder.png",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/246974152?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/246974152?s=120&v=4",
+    "bg": "#00000d"
   },
   "nexu-io/open-design": {
     "file": "art-nexu-io__open-design.svg",
@@ -607,12 +659,14 @@
   "nidhinjs/prompt-master": {
     "file": "art-nidhinjs__prompt-master.png",
     "kind": "project",
-    "source": "https://i.postimg.cc/kG03s7tk/prompt-banner.png"
+    "source": "https://i.postimg.cc/kG03s7tk/prompt-banner.png",
+    "bg": "#2a1d2e"
   },
   "nrwl/nx-ai-agents-config": {
     "file": "av-nrwl.png",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/23692104?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/23692104?s=120&v=4",
+    "bg": "#000000"
   },
   "nutlope/hallmark": {
     "file": "art-nutlope__hallmark.png",
@@ -627,7 +681,8 @@
   "nvlabs/nanolize": {
     "file": "art-nvlabs__nanolize.png",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/NVlabs/nanolize/82b711c13474cb7e7c73ccc76e930b30c938353e/docs/assets/readme/hero/banner-compact-v3.svg"
+    "source": "https://raw.githubusercontent.com/NVlabs/nanolize/82b711c13474cb7e7c73ccc76e930b30c938353e/docs/assets/readme/hero/banner-compact-v3.svg",
+    "bg": "#060805"
   },
   "obra/superpowers": {
     "file": "art-obra__superpowers.png",
@@ -637,7 +692,8 @@
   "obsidianmd/obsidian-skills": {
     "file": "av-obsidianmd.png",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/65011256?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/65011256?s=120&v=4",
+    "bg": "#151515"
   },
   "openmontageinc/openmontage": {
     "file": "art-openmontageinc__openmontage.svg",
@@ -647,22 +703,26 @@
   "panniantong/agent-reach": {
     "file": "art-panniantong__agent-reach.png",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/Panniantong/Agent-Reach/6b0b283ef90c6078ba1e49d84bfd8b1b24b05722/docs/assets/logo-1.png"
+    "source": "https://raw.githubusercontent.com/Panniantong/Agent-Reach/6b0b283ef90c6078ba1e49d84bfd8b1b24b05722/docs/assets/logo-1.png",
+    "bg": "#0a0a1a"
   },
   "pbakaus/impeccable": {
     "file": "art-pbakaus__impeccable.png",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/pbakaus/impeccable/main/cursor-plugin/assets/icon.png"
+    "source": "https://raw.githubusercontent.com/pbakaus/impeccable/main/cursor-plugin/assets/icon.png",
+    "bg": "#161616"
   },
   "phuryn/pm-skills": {
     "file": "art-phuryn__pm-skills.png",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/phuryn/pm-skills/main/.docs/images/plugins.png"
+    "source": "https://raw.githubusercontent.com/phuryn/pm-skills/main/.docs/images/plugins.png",
+    "bg": "#747a82"
   },
   "pingdotgg/t3code": {
     "file": "art-pingdotgg__t3code.png",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/pingdotgg/t3code/main/assets/prod/black-universal-1024.png"
+    "source": "https://raw.githubusercontent.com/pingdotgg/t3code/main/assets/prod/black-universal-1024.png",
+    "bg": "#000000"
   },
   "prisma/skills": {
     "file": "av-prisma.png",
@@ -672,7 +732,8 @@
   "qingyuna/answer-me-with-html": {
     "file": "art-qingyuna__answer-me-with-html.png",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/qingyuna/answer-me-with-html/main/docs/logo.svg"
+    "source": "https://raw.githubusercontent.com/qingyuna/answer-me-with-html/main/docs/logo.svg",
+    "bg": "#3d424e"
   },
   "reelary/skills": {
     "file": "av-reelary.png",
@@ -692,7 +753,8 @@
   "resciencelab/opc-skills": {
     "file": "av-resciencelab.png",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/216806946?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/216806946?s=120&v=4",
+    "bg": "#0047ab"
   },
   "rinnguyens/vnlogos": {
     "file": "art-rinnguyens__vnlogos.png",
@@ -702,57 +764,68 @@
   "runcomfy-com/skills": {
     "file": "art-runcomfy-com__skills.png",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/runcomfy-com/skills/main/plugins/runcomfy/assets/logo.png"
+    "source": "https://raw.githubusercontent.com/runcomfy-com/skills/main/plugins/runcomfy/assets/logo.png",
+    "bg": "#000000"
   },
   "runwayml/runway-studio-skills": {
     "file": "av-runwayml.png",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/37351293?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/37351293?s=120&v=4",
+    "bg": "#000000"
   },
   "runwayml/skills": {
     "file": "art-runwayml__skills.png",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/runwayml/skills/main/assets/logo.png"
+    "source": "https://raw.githubusercontent.com/runwayml/skills/main/assets/logo.png",
+    "bg": "#0c0c0c"
   },
   "samber/developer-relations-skills": {
     "file": "art-samber__developer-relations-skills.png",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/samber/developer-relations-skills/main/assets/logo-square.png"
+    "source": "https://raw.githubusercontent.com/samber/developer-relations-skills/main/assets/logo-square.png",
+    "bg": "#392147"
   },
   "samuraigpt/generative-media-skills": {
     "file": "art-samuraigpt__generative-media-skills.svg",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/samuraigpt/generative-media-skills/main/assets/icon.svg"
+    "source": "https://raw.githubusercontent.com/samuraigpt/generative-media-skills/main/assets/icon.svg",
+    "bg": "#6366f1"
   },
   "scenario-labs/skills": {
     "file": "art-scenario-labs__skills.png",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/scenario-labs/skills/main/resources/scenario-logo.png"
+    "source": "https://raw.githubusercontent.com/scenario-labs/skills/main/resources/scenario-logo.png",
+    "bg": "#000000"
   },
   "scrolltide/ai-studio-skill": {
     "file": "art-scrolltide__ai-studio-skill.png",
     "kind": "organization",
-    "source": "https://github.com/scrolltide.png"
+    "source": "https://github.com/scrolltide.png",
+    "bg": "#000000"
   },
   "serpapi/skills": {
     "file": "av-serpapi.png",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/34724717?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/34724717?s=120&v=4",
+    "bg": "#776eee"
   },
   "sleekdotdesign/agent-skills": {
     "file": "art-sleekdotdesign__agent-skills.png",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/sleekdotdesign/agent-skills/main/assets/hero.png"
+    "source": "https://raw.githubusercontent.com/sleekdotdesign/agent-skills/main/assets/hero.png",
+    "bg": "#1c1716"
   },
   "smixs/visual-skills": {
     "file": "art-smixs__visual-skills.png",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/smixs/visual-skills/main/assets/hero.webp"
+    "source": "https://raw.githubusercontent.com/smixs/visual-skills/main/assets/hero.webp",
+    "bg": "#113f40"
   },
   "social-media-skills/skills": {
     "file": "av-social-media-skills.png",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/305020074?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/305020074?s=120&v=4",
+    "bg": "#0a0a0a"
   },
   "solana-foundation/solana-dev-skill": {
     "file": "av-solana-foundation.png",
@@ -762,7 +835,8 @@
   "sonilo-ai/skills": {
     "file": "art-sonilo-ai__skills.png",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/sonilo-ai/skills/main/assets/logo.png"
+    "source": "https://raw.githubusercontent.com/sonilo-ai/skills/main/assets/logo.png",
+    "bg": "#000000"
   },
   "spillwavesolutions/design-doc-mermaid": {
     "file": "av-spillwavesolutions.png",
@@ -777,22 +851,26 @@
   "stablyai/orca": {
     "file": "art-stablyai__orca.png",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/stablyai/orca/main/resources/build/icon.png"
+    "source": "https://raw.githubusercontent.com/stablyai/orca/main/resources/build/icon.png",
+    "bg": "#252525"
   },
   "stripe/ai": {
     "file": "av-stripe.png",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/856813?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/856813?s=120&v=4",
+    "bg": "#533afd"
   },
   "sunwood-ai-labs/hyperframes-motion-reel-skill": {
     "file": "art-sunwood-ai-labs__hyperframes-motion-reel-skill.png",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/Sunwood-ai-labs/hyperframes-motion-reel-skill/main/docs/public/logo.svg"
+    "source": "https://raw.githubusercontent.com/Sunwood-ai-labs/hyperframes-motion-reel-skill/main/docs/public/logo.svg",
+    "bg": "#0b0b0b"
   },
   "supabase/agent-skills": {
     "file": "av-supabase.png",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/54469796?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/54469796?s=120&v=4",
+    "bg": "#1c1c1c"
   },
   "theplasmak/faster-whisper": {
     "file": "av-theplasmak.png",
@@ -802,7 +880,8 @@
   "tielixir/blender-anything": {
     "file": "art-tielixir__blender-anything.png",
     "kind": "project",
-    "source": "https://raw.githubusercontent.com/tielixir/blender-anything/main/docs/assets/hero.svg"
+    "source": "https://raw.githubusercontent.com/tielixir/blender-anything/main/docs/assets/hero.svg",
+    "bg": "#131d2a"
   },
   "tmolavi/n8n-agent-skills": {
     "file": "av-tmolavi.jpg",
@@ -817,12 +896,14 @@
   "typefully/agent-skills": {
     "file": "av-typefully.png",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/74496113?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/74496113?s=120&v=4",
+    "bg": "#199bf5"
   },
   "typesafe-ai/skills": {
     "file": "av-typesafe-ai.png",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/171090879?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/171090879?s=120&v=4",
+    "bg": "#d45bb6"
   },
   "uditakhourii/adhd": {
     "file": "av-uditakhourii.png",
@@ -847,32 +928,38 @@
   "vercel-labs/agent-browser": {
     "file": "av-vercel-labs.png",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/108547162?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/108547162?s=120&v=4",
+    "bg": "#000000"
   },
   "vercel-labs/agent-skills": {
     "file": "av-vercel-labs.png",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/108547162?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/108547162?s=120&v=4",
+    "bg": "#000000"
   },
   "vercel-labs/skills": {
     "file": "av-vercel-labs.png",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/108547162?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/108547162?s=120&v=4",
+    "bg": "#000000"
   },
   "vercel/ai": {
     "file": "av-vercel.png",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/14985020?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/14985020?s=120&v=4",
+    "bg": "#000000"
   },
   "vercel/turborepo": {
     "file": "av-vercel.png",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/14985020?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/14985020?s=120&v=4",
+    "bg": "#000000"
   },
   "video-db/skills": {
     "file": "av-video-db.png",
     "kind": "organization",
-    "source": "https://avatars.githubusercontent.com/u/153916972?s=120&v=4"
+    "source": "https://avatars.githubusercontent.com/u/153916972?s=120&v=4",
+    "bg": "#0b0b0b"
   },
   "vincentwei1021/video-shotcraft": {
     "file": "art-vincentwei1021__video-shotcraft.svg",

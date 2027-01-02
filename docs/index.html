@@ -2510,6 +2510,11 @@ html:not([data-theme=dark]) :is(.sort-btn.sort-btn,.sort-menu.sort-menu>button:i
 .twin-group.is-split>div{padding:14px 16px}
 .twin-inside{margin-top:30px;padding:14px 16px;border:2px dashed var(--border-strong);color:var(--ink-secondary)}
 .twin-inside summary,.bin-more summary{cursor:pointer;font-size:18px;color:var(--ink)}
+.drawer-more summary{cursor:pointer;list-style:none;padding:10px 0;margin:-10px 0}
+.drawer-more summary::-webkit-details-marker{display:none}
+.drawer-more summary::before{content:'';display:inline-block;width:7px;height:7px;margin:0 11px 3px 2px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)}
+.drawer-more[open] summary::before{transform:translateY(-2px) rotate(45deg)}
+.drawer-more[open] .drawer-box{margin-top:18px}
 .twin-inside p{margin:8px 0 12px;font-size:16px}
 :is(.twin-group h4,.twin-group>header p,.twin-note,.twin-facts,.twin-act small,.twin-inside,.bin-bar p,.bin-list small,.bin-list strong,.bin-steps strong,.bin-steps li>b,.bin-more summary,.bin-hand strong,#bin-title){font-family:var(--font-px)!important;font-weight:500!important;letter-spacing:.04em!important;font-size-adjust:.61}
 /* what sits in the bin is crossed out where you picked it */
@@ -4708,7 +4713,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
             ? { project: 'Logo dự án', organization: 'Ảnh tổ chức GitHub', author: 'Ảnh tác giả GitHub' }
             : { project: 'Project logo', organization: 'GitHub organization', author: 'GitHub author' })[icon.kind];
           return '<span title="' + esc(label ? label + ' · ' + skill.repo : '') + '" class="skill-ico is-glyph has-logo ' + (spec.tone || 'tone-ink') + '" style="' + boxStyle + '" aria-hidden="true">' + glyph +
-            '<img class="skill-logo" src="' + esc(logo) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" /></span>';
+            '<img class="skill-logo"' + (/^#[0-9a-f]{6}$/.test(icon?.bg) ? ' style="background:' + icon.bg + '"' : '') + ' src="' + esc(logo) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" /></span>';
         }
         if (spec.kind === 'brand' && VNLOGOS_BRAND_URIS[spec.key]) {
           return '<span class="skill-ico is-brand" style="' + boxStyle + '" aria-hidden="true">' + pixelTile('') + '<img src="' + VNLOGOS_BRAND_URIS[spec.key] + '" alt="" /></span>';
@@ -5226,6 +5231,13 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         return (state.lang === 'vi' && s.whatVi) ? s.whatVi : (s.what || s.description);
       }
 
+      // Most authors write in English. A Vietnamese reader already has our Vietnamese text above, so theirs stays folded.
+      const fullText = (s, text) => {
+        const box = '<div class="drawer-box" style="color:var(--ink-secondary);">' + esc(text) + '</div>';
+        return state.lang === 'vi' && s.whatVi && !/[ăđơưạ-ỹ]/i.test(text)
+          ? '<details class="drawer-more"><summary class="drawer-lbl">Xem mô tả gốc bằng tiếng Anh</summary>' + box + '</details>'
+          : '<div><div class="drawer-lbl">' + esc(t('drawerFull')) + '</div>' + box + '</div>';
+      };
       const tally = (list, key) => {
         const n = {};
         for (const s of list) n[s[key]] = (n[s[key]] || 0) + 1;
@@ -6523,7 +6535,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
           (s.mod ? '<div><div class="drawer-lbl">' + words('Cài đặt', 'Installing') + '</div><div class="drawer-box">' + (s.install
             ? words('Cần Claude Code 2.1.287 trở lên. Chạy lệnh trong thư mục dự án, mod nằm ở .claude/skills/' + s.name + '. Muốn gỡ thì xóa thư mục đó.', 'Needs Claude Code 2.1.287 or later. Run the command in your project folder: the mod goes to .claude/skills/' + s.name + '. Delete that folder to remove it.')
             : words('Mod này đi kèm Claude Code 2.1.287 trở lên, không cần cài.', 'This mod ships with Claude Code 2.1.287 or later. There is nothing to install.')) + '</div></div>' : '') +
-          (s.mod && !s.description ? '' : '<div><div class="drawer-lbl">' + esc(t('drawerFull')) + '</div><div class="drawer-box" style="color:var(--ink-secondary);">' + esc((s.full && s.full[state.lang === 'vi' ? 1 : 0]) || s.description) + '</div></div>') +
+          (s.mod && !s.description ? '' : fullText(s, (s.full && s.full[state.lang === 'vi' ? 1 : 0]) || s.description)) +
           (s.mod ? '<div><div class="drawer-lbl">' + words('Nguồn', 'Source') + '</div><div class="drawer-box drawer-source"><a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.url.replace(/^https:\/\/github\.com\/([^/]+\/[^/]+).*\/mods\//, '$1 · ')) + ' ↗</a></div></div>' : '') +
           (s.repo ? '<div><div class="drawer-lbl">' + words('Nguồn', 'Source') + '</div><div class="drawer-box drawer-source">' +
             (s.home ? sourceLink(words('Repo chính', 'Main repo'), s.home) + sourceLink(words('Skill nằm ở', 'The skill lives in'), s.repo) : sourceLink('GitHub', s.repo)) + '</div></div>' : '') +
