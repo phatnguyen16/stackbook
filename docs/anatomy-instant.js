@@ -303,6 +303,8 @@ const MOTIF=[
  ['pen',cue('write draft edit rewrite compose translate summarize summarise create generate document note text content story blog post','viết|soạn|sửa|dịch|tóm tắt|tạo|ghi')],['sort',cue('sort rank order prioritize filter group organize categorize list compare score type category option priority matrix','sắp|xếp|lọc|gom|nhóm lại|liệt kê|so sánh|ưu tiên|lập')],
  ['send',cue('send push share deliver notify submit output return present export save','gửi|đẩy|chia sẻ|báo|trả về|xuất|lưu|nhắc')],['gear',cue('plan process workflow step automate optimize improve fix refactor update apply use strategy setup system integration','kế hoạch|quy trình|tự động|cải thiện|bước|dùng')]];
 for(const m of MOTIF)m[2]=new RegExp(m[1].source,'giu');
+// the small drawing that fits these words, each used once in a picture
+window.anatomyMotif=(s,used)=>{const m=MOTIF.find(m=>!used?.has(m[0])&&m[1].test(s));if(m)used?.add(m[0]);return m?m[0]:''};
 const plain=s=>String(s||'').replace(/!?\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/<[^>\n]{1,80}>/g,' ').replace(/https?:\S+/g,'').replace(/[*_`#~]+/g,m=>/^_$/.test(m)?'_':'').replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu,'').replace(/\s+/g,' ').trim();
 const cap=s=>/^(?:npm|npx|pnpm|yarn|pip3?|uvx?|git|gh|gws|curl|cd|python3?|node|docker|brew|bash|sh)\s/.test(s)?s:s.charAt(0).toUpperCase()+s.slice(1);
 // Shorten at a natural stop, never inside a word.

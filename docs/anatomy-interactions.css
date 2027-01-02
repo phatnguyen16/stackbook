@@ -1704,3 +1704,10 @@
 /* Labels drawn inside wide pictures stay readable on phones. */
 @media(max-width:600px){.gc7 svg text[font-size="17"]{font-size:23px}.ai-stage .gn22 svg text{font-size:19px}}
 .ai-scene .ai-more{margin-top:20px}
+
+/* places: a train that passes, a gear that turns, a cursor that waits */
+@media(prefers-reduced-motion:no-preference){
+.ride37{animation:ride37 9s linear infinite}@keyframes ride37{to{transform:translateX(600px)}}
+.spin37{transform-box:fill-box;transform-origin:center;animation:spin37 6s steps(24) infinite}@keyframes spin37{to{transform:rotate(1turn)}}
+.blink37{animation:blink37 1.1s steps(1) infinite}@keyframes blink37{50%{opacity:0}}
+}

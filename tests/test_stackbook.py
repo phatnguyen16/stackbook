@@ -407,6 +407,23 @@ class PictureLanguageTest(unittest.TestCase):
         text = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "anatomy-official-data.js"), encoding="utf-8").read()
         self.assertNotIn("Ngày 3, 9:00¦", text)
 
+    def test_pictures_play_in_different_places(self):
+        """Each picture draws without a hole on a wide screen and a phone, and no place is used so often that it becomes a template."""
+        js = """globalThis.window=globalThis;let tall=false;globalThis.matchMedia=()=>({matches:tall});const fs=require('fs');
+for(const f of ['anatomy-instant.js','anatomy-official.js','anatomy-official-data.js'])(0,eval)(fs.readFileSync(process.argv[1]+'/'+f,'utf8'));
+const used={},bad=[];let twins=0,last=['',''];
+for(const [id,spec] of officialPictures){const repo=id.split('/').slice(0,2).join('/');used[spec[3]]=(used[spec[3]]||0)+1;if(last[0]===repo&&last[1]===spec[3])twins++;last=[repo,spec[3]];
+ for(tall of [false,true]){const html=officialPicture({id,name:id.split('/').pop()}).render({s:{},t:v=>v})[2];if(!html.includes('data-place="'+spec[3]+'"')||/NaN|undefined|null/.test(html.replace(/>[^<]*</g,'><').replace(/aria-label="[^"]*"/g,'')))bad.push([id,spec[3],tall])}}
+console.log(JSON.stringify({total:officialPictures.size,places:Object.keys(used).length,most:Math.max(...Object.values(used)),twins,bad:bad.slice(0,5)}));"""
+        docs = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs")
+        out = subprocess.run(["node", "-e", js, docs], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(out.returncode, 0, out.stderr[-800:])
+        got = json.loads(out.stdout)
+        self.assertEqual(got["bad"], [])
+        self.assertGreater(got["places"], 30)
+        self.assertLess(got["most"] / got["total"], 0.1)
+        self.assertLess(got["twins"], 5)
+
     def test_every_label_read_aloud_has_both_languages(self):
         html = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "index.html"), encoding="utf-8").read()
         for field in ("personal-search", "personal-sort", "community-search", "comm-sort", "comm-sidebar", "personal-dropzone", "community-dropzone"):

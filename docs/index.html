@@ -2928,7 +2928,6 @@ const worldOf=(name,job,dark)=>{
  return [w,(n>>>7)%W[w].tones.length,n];
 };
 window.stackbookWorldOf=worldOf;
-const CALM=['desk','web','paint','note','sheet','press','map'];
 
 // ---- colour help ----
 const cx=document.createElement('canvas').getContext('2d',{willReadFrequently:true}),seen=new Map();
@@ -3045,8 +3044,6 @@ const dress=root=>{
  if(stage.querySelector('.sbf')){stage.dataset.world='film';return}
  const drawn=!!stage.querySelector('.draw37');
  let [w,tone,n]=worldOf(name,window.stackbookWorldJob?.(),!drawn);
- // before-and-after pictures get a quiet frame, so the example is the first thing seen
- if(stage.querySelector('[data-calm]')&&!CALM.includes(w)){w=CALM[n%CALM.length];tone=(n>>>7)%W[w].tones.length}
  const world=W[w],[ground,six,on,line]=world.tones[tone],[paper,sky,sun,sea,rose,ink]=six.split(' ');
  const c={name:esc(name),n,no:two(n%90+10)+'-'+'ABCDEF'[n%6],time:two(n%12+8)+':'+two(n%60)};
  const set=(e)=>{e.dataset.world=w;for(const [k,v] of Object.entries({ground,paper,sky,sun,sea,rose,ink,on,line}))e.style.setProperty('--w-'+k,v)};
@@ -7902,8 +7899,8 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
       }
       document.addEventListener('DOMContentLoaded',()=>{if(state.section==='anatomy')labRender()},{once:true});
       // Drawings and their styles (3.7 MB) load the first time someone opens Anatomy, in this order. A failed file is tried again on the next visit or tap.
-      const anatomyStyles='anatomy-structure.css?v=parts1 anatomy-ecc.css anatomy-studio.css?v=studio9 anatomy-freefall.css?v=3 anatomy-vnlogos.css?v=1 anatomy-workflows.css?v=1 anatomy-interactions.css?v=e2de4e569a anatomy-mods.css?v=1'.split(' ');
-      const anatomyScripts='anatomy-studio.js?v=purpose1 anatomy-ecc.js?v=purpose1 anatomy-language.js?v=vi16 anatomy-parts.js?v=5 anatomy-freefall.js?v=3 anatomy-vnlogos.js?v=1 anatomy-workflows.js?v=purpose1 anatomy-instant.js?v=5 anatomy-official.js?v=10 anatomy-official-data.js?v=10 anatomy-mods.js?v=1 anatomy-interactions.js?v=official7 anatomy-home.js?v=pixel1 anatomy-structure.js?v=auto2'.split(' ');
+      const anatomyStyles='anatomy-structure.css?v=parts1 anatomy-ecc.css anatomy-studio.css?v=studio9 anatomy-freefall.css?v=3 anatomy-vnlogos.css?v=1 anatomy-workflows.css?v=1 anatomy-interactions.css?v=9996f9ca anatomy-mods.css?v=1'.split(' ');
+      const anatomyScripts='anatomy-studio.js?v=purpose1 anatomy-ecc.js?v=purpose1 anatomy-language.js?v=vi16 anatomy-parts.js?v=5 anatomy-freefall.js?v=3 anatomy-vnlogos.js?v=1 anatomy-workflows.js?v=purpose1 anatomy-instant.js?v=7c7424f8 anatomy-official.js?v=8caf50f1 anatomy-official-data.js?v=10 anatomy-mods.js?v=1 anatomy-interactions.js?v=official7 anatomy-home.js?v=pixel1 anatomy-structure.js?v=170119b3'.split(' ');
       let anatomyReady=null,anatomyTry=0;
       function loadAnatomy(){
         const add=(tag,attrs,where)=>new Promise((done,fail)=>{const el=Object.assign(document.createElement(tag),attrs,{onload:done,onerror:()=>{el.remove();fail()}});where(el)});
