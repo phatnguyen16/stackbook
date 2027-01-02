@@ -763,6 +763,15 @@
   "note": ""
  },
  {
+  "repo": "pingdotgg/t3code",
+  "skill": null,
+  "app": true,
+  "description": "Free, open-source app that puts your coding agents in one place (Claude Code, Codex and more). Start a task at your desk, then approve the next step from your phone. Runs on Mac, Windows and Linux with your own agent subscription or API key.",
+  "whatVi": "App miễn phí, mã nguồn mở, gom Claude Code, Codex và các agent lập trình khác vào một chỗ để điều khiển từ máy tính hoặc điện thoại. Đây là app, không phải skill.",
+  "useVi": "Giao việc cho agent ở bàn làm việc, rồi duyệt bước tiếp theo trên điện thoại. Agent chạy trên máy của bạn, dùng gói hoặc API key bạn đang có. Có bản cho macOS, Windows, Linux, iPhone và Android.",
+  "note": ""
+ },
+ {
   "repo": "phuryn/pm-skills",
   "skill": "create-prd",
   "whatVi": "Viết tài liệu yêu cầu sản phẩm (PRD) gọn trong 8 mục: bối cảnh, mục tiêu, người dùng, giải pháp, kế hoạch phát hành.",

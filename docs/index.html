@@ -3766,7 +3766,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
     <span id="toast-msg"></span>
   </div>
 
-  <script src="search.js?v=5"></script>
+  <script src="search.js?v=64a89d1d"></script>
   <script>
     (function () {
       /* ----------------------------------------------------------------------
@@ -5666,21 +5666,31 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
 
       // Weekly board of fast-rising repos. A repo StackBook lists already shows its own logo and words and opens here;
       // any other is a GitHub link only, never an install button, because nobody has reviewed it.
-      function renderRising(query) {
-        const box = document.getElementById('comm-rising');
-        box.hidden = state.cSort !== 'hot' || !!query || !rising.repos.length;
-        if (box.hidden) return;
-        const rows = rising.repos.map((r) => {
-          const key = r.repo.toLowerCase(), own = COMMUNITY_SKILLS.filter((c) => [c.repo, c.home].some((x) => x && x.toLowerCase() === key));
-          return [r, own.find((c) => c.name === key.split('/')[1]) || own[0]];
+      const risingSkill = (r) => {
+        const key = r.repo.toLowerCase(), own = COMMUNITY_SKILLS.filter((c) => [c.repo, c.home].some((x) => x && x.toLowerCase() === key));
+        return own.find((c) => c.name === key.split('/')[1]) || own[0];
+      };
+      // A search also finds the board's repos that StackBook does not list: by name, or by their description when no skill matches.
+      function risingHits(query, nothingElse) {
+        const asked = fold(query).split(' ').filter(Boolean);
+        if (asked.join('').length < 2) return [];
+        return rising.repos.filter((r) => {
+          const text = ' ' + fold(r.repo + (nothingElse ? ' ' + [r.about, r.vi, r.en].join(' ') : ''));
+          return (asked.every((w) => text.includes(' ' + w)) || fold(r.repo.split('/')[1]).replaceAll(' ', '') === asked.join('')) && !risingSkill(r);
         });
+      }
+      function renderRising(query, found) {
+        const box = document.getElementById('comm-rising'), repos = query ? risingHits(query, !found) : state.cSort === 'hot' ? rising.repos : [];
+        box.hidden = !repos.length;
+        if (box.hidden) return;
+        const rows = repos.map((r) => [r, risingSkill(r)]);
         const see = t('addBtn').replace(' →', ''), some = rows.some(([, c]) => c), date = new Date(rising.updatedAt).toLocaleDateString(state.lang === 'vi' ? 'vi-VN' : 'en-GB', { day: 'numeric', month: state.lang === 'vi' ? 'numeric' : 'long', year: 'numeric' });
-        box.innerHTML = '<h3>' + esc(words('Đột biến tuần này', 'Breaking out this week')) + '</h3><p>' +
-          esc((some ? words('Repo skill tăng sao nhanh nhất trên GitHub. Repo không có nút ' + see + ' thì StackBook chưa kiểm tra, xem kỹ trước khi cài.', 'Skill repos gaining stars fastest on GitHub. StackBook has not checked the ones without a ' + see + ' button, so look before you install.')
+        box.innerHTML = '<h3>' + esc(query ? words('Đang lên trên GitHub', 'Rising on GitHub') : words('Đột biến tuần này', 'Breaking out this week')) + '</h3><p>' +
+          esc((query ? words('Khớp với “' + query + '” nhưng chưa có trong StackBook và chưa được kiểm tra. Xem kỹ trước khi cài.', 'Matches “' + query + '”, but StackBook has not listed or checked it. Look before you install.') : some ? words('Repo skill tăng sao nhanh nhất trên GitHub. Repo không có nút ' + see + ' thì StackBook chưa kiểm tra, xem kỹ trước khi cài.', 'Skill repos gaining stars fastest on GitHub. StackBook has not checked the ones without a ' + see + ' button, so look before you install.')
             : words('Repo skill tăng sao nhanh nhất trên GitHub, chưa có trong StackBook và chưa được kiểm tra. Xem kỹ trước khi cài.', 'Skill repos gaining stars fastest on GitHub that StackBook has not listed or checked. Look before you install.')) + words(' Cập nhật ', ' Updated ') + date) + '</p><ol>' +
-          rows.map(([r, c], i) => {
+          rows.map(([r, c]) => {
             const what = c ? skillWhat(c) : words(r.vi || 'Chưa có mô tả tiếng Việt. Bấm tên để đọc trên GitHub.', r.en || r.about);
-            return '<li><b>' + (i + 1) + '</b>' + (c ? renderSkillIcon(c, 36) : risingIcon(r)) + '<div><a href="https://github.com/' + esc(r.repo) + '" target="_blank" rel="noopener noreferrer" title="' + esc(r.repo) + '">' + esc(r.repo.split('/')[1]) + ' ↗</a>' +
+            return '<li><b>' + (rising.repos.indexOf(r) + 1) + '</b>' + (c ? renderSkillIcon(c, 36) : risingIcon(r)) + '<div><a href="https://github.com/' + esc(r.repo) + '" target="_blank" rel="noopener noreferrer" title="' + esc(r.repo) + '">' + esc(r.repo.split('/')[1]) + ' ↗</a>' +
               (c ? '<button type="button" class="link-btn" data-open-comm="' + esc(c.id) + '" aria-label="' + esc(see + ' ' + c.name) + '">' + esc(t('addBtn')) + '</button>' : '') + '</div>' +
               '<span class="repo-gain" title="' + esc(number(r.stars) + words(' sao, tạo ngày ', ' stars, created ') + r.created + (r.sinceCreation ? words(' · tính trung bình từ ngày tạo', ' · averaged since creation') : '')) + '">↑ ' + compact(r.gain) + '</span>' +
               '<small title="' + esc(what) + '">' + esc(what) + '</small></li>';
@@ -5785,7 +5795,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
       // Apps have no SKILL.md and no install command: send people to the releases page of the repo.
       const appGet = (c, cls) => '<a class="' + cls + '" target="_blank" rel="noopener noreferrer" href="https://github.com/' + esc(c.repo) + '/releases/latest">' + words('Tải app', 'Get the app') + ' ↗</a>';
       // Apps get an Anatomy button only when a scene was drawn for them.
-      const APP_SCENES = new Set(['community:gh:walidboulanouar/freefall']);
+      const APP_SCENES = new Set(['community:gh:walidboulanouar/freefall', 'community:gh:pingdotgg/t3code']);
       const hasAnatomy = (c) => !c.app || APP_SCENES.has(c.id);
       const packInstall = (pack) => {
         if (!pack.list[0].repo) return '';
@@ -6028,7 +6038,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
           });
         }
 
-        renderRising(q);
+        renderRising(q, visible.length);
         const grid = document.getElementById('community-cards');
         const packs = pluginMode && state.cPlugin === 'All' ? packsOf(visible.map((x) => x.c)) : null;
         if (packs && ['stars', 'hot'].includes(state.cSort) && !q) sortPacks(packs);
@@ -6741,7 +6751,8 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
             const title = kind === 'personal' ? words('Của bạn', 'Yours') : PERSONAL_SKILLS.length ? words('Community · chưa cài', 'Community · not installed') : 'Community';
             return col(title, rows, all);
           };
-          open(searchFix(q) + (alone ? [here] : [here, here === 'personal' ? 'community' : 'personal']).map(column).join('') + seeMods);
+          const board = risingHits(q, !searchHits(COMMUNITY_SKILLS, q).size).map((r) => '<button type="button" role="option" tabindex="-1" aria-selected="false" class="suggest-all" data-kind="community" data-type="board" data-key="' + esc(r.repo) + '">' + esc(r.repo.split('/')[1]) + words(' ↗ đang lên trên GitHub, chưa kiểm tra', ' ↗ rising on GitHub, not checked') + '</button>').join('');
+          open(searchFix(q) + (alone ? [here] : [here, here === 'personal' ? 'community' : 'personal']).map(column).join('') + board + seeMods);
         };
         input.addEventListener('input', show);
         input.addEventListener('focus', () => { if (box.hidden) show(); });
@@ -6767,6 +6778,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
           close();
           if (type === 'skill') openDrawer(kind, key);
           else if (type === 'plugin') openPlugin(kind, key);
+          else if (type === 'board') window.open('https://github.com/' + key, '_blank', 'noopener');
           else {
             if (kind !== here) switchSection(kind, { skipScroll: true });
             if (kind === 'personal') { document.getElementById('personal-reset').click(); state.pQuery = pSearch.value = q; renderPersonalCatalog(); document.getElementById('personal-catalog').scrollIntoView(); }
@@ -7900,7 +7912,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
       document.addEventListener('DOMContentLoaded',()=>{if(state.section==='anatomy')labRender()},{once:true});
       // Drawings and their styles (3.7 MB) load the first time someone opens Anatomy, in this order. A failed file is tried again on the next visit or tap.
       const anatomyStyles='anatomy-structure.css?v=parts1 anatomy-ecc.css anatomy-studio.css?v=studio9 anatomy-freefall.css?v=3 anatomy-vnlogos.css?v=1 anatomy-workflows.css?v=1 anatomy-interactions.css?v=9996f9ca anatomy-mods.css?v=1'.split(' ');
-      const anatomyScripts='anatomy-studio.js?v=purpose1 anatomy-ecc.js?v=purpose1 anatomy-language.js?v=vi16 anatomy-parts.js?v=5 anatomy-freefall.js?v=3 anatomy-vnlogos.js?v=1 anatomy-workflows.js?v=purpose1 anatomy-instant.js?v=7c7424f8 anatomy-official.js?v=8caf50f1 anatomy-official-data.js?v=10 anatomy-mods.js?v=1 anatomy-interactions.js?v=official7 anatomy-home.js?v=pixel1 anatomy-structure.js?v=170119b3'.split(' ');
+      const anatomyScripts='anatomy-studio.js?v=purpose1 anatomy-ecc.js?v=purpose1 anatomy-language.js?v=vi16 anatomy-parts.js?v=5 anatomy-freefall.js?v=3 anatomy-vnlogos.js?v=1 anatomy-workflows.js?v=purpose1 anatomy-instant.js?v=7c7424f8 anatomy-official.js?v=8caf50f1 anatomy-official-data.js?v=fddaac33 anatomy-mods.js?v=1 anatomy-interactions.js?v=official7 anatomy-home.js?v=pixel1 anatomy-structure.js?v=170119b3'.split(' ');
       let anatomyReady=null,anatomyTry=0;
       function loadAnatomy(){
         const add=(tag,attrs,where)=>new Promise((done,fail)=>{const el=Object.assign(document.createElement(tag),attrs,{onload:done,onerror:()=>{el.remove();fail()}});where(el)});
@@ -7963,7 +7975,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
         lab('current').innerHTML=renderSkillIcon(labSelection.icon || s || {name:d.name},40)+
           '<div><strong>'+esc(d.name)+'</strong><small>'+esc(d.meta)+'</small></div>';
         lab('content').querySelector('.lab-switch').hidden=noFile(labSelection.remote);
-        lab('note').textContent=labSelection.remote?.mod?v('Hình minh họa, dựng theo mô tả của tác giả. StackBook không chạy mod này.','An illustration based on the author’s description. StackBook does not run this mod.'):labSelection.remote?.app?v('Hình mô phỏng, dựng theo README của app. StackBook không nghe, không xem màn hình và không chạy app này.','A simulation drawn from the app’s README. StackBook does not listen, watch your screen or run this app.'):labSelection.remote && !s?'':s?v('Đang xem dữ liệu danh mục. Để đọc hướng dẫn đầy đủ, mở SKILL.md của skill này.','Showing catalog data. Open the skill’s SKILL.md for its full instructions.'):v('Tệp được đọc ngay trên máy. StackBook không gửi nội dung đi hoặc thực thi lệnh trong tệp.','Files stay on this device. StackBook never runs commands from the file.');
+        lab('note').textContent=labSelection.remote?.mod?v('Hình minh họa, dựng theo mô tả của tác giả. StackBook không chạy mod này.','An illustration based on the author’s description. StackBook does not run this mod.'):labSelection.remote?.app?v('Hình mô phỏng, dựng theo README của app. StackBook không chạy app này.','A simulation drawn from the app’s README. StackBook does not run this app.'):labSelection.remote && !s?'':s?v('Đang xem dữ liệu danh mục. Để đọc hướng dẫn đầy đủ, mở SKILL.md của skill này.','Showing catalog data. Open the skill’s SKILL.md for its full instructions.'):v('Tệp được đọc ngay trên máy. StackBook không gửi nội dung đi hoặc thực thi lệnh trong tệp.','Files stay on this device. StackBook never runs commands from the file.');
         lab('note').hidden=!lab('note').textContent;
         drawChannels();
         const view=sourceMode?'source':'grid';

@@ -49,7 +49,7 @@ Three sections, each with its own colour. The buttons at the top switch between 
 
 ### Community (orange): find a skill
 
-2,400+ skills and plugins, plus an app, collected from aitmpl.com and GitHub.
+2,400+ skills and plugins, plus two apps, collected from aitmpl.com and GitHub.
 
 - **Ready-made sets** for common office work: meetings, email, slides, Excel and reports, documents and translation. Choose **Student** and they change to essays, exam prep, presentations, group work and internships. One button copies the install command for all three skills in a set.
 - **Filters** by role, job and platform. Jobs come in two levels: pick a group such as Business, then a job inside it. Set up a profile and the list is ranked for your work.

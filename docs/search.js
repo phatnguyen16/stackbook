@@ -125,7 +125,7 @@ const card = (s) => {
   let x = cards.get(s);
   if (!x || x.vi !== s.whatVi) {
     const about = [s.what, s.whatVi, s.description].join(' '), name = plain(s.name);
-    x = { vi: s.whatVi, name, short: name.trim(), size: name.trim().split(' ').length, title: plain(s.name + ' ' + (s.tags || '')), maker: makerOf(s), pack: plain([s.plugin, s.repo, s.author].join(' ')),
+    x = { vi: s.whatVi, name, short: name.trim(), glued: name.replaceAll(' ', ''), size: name.trim().split(' ').length, title: plain(s.name + ' ' + (s.tags || '')), maker: makerOf(s), pack: plain([s.plugin, s.repo, s.author].join(' ')),
       body: plain([about, s.useVi, s.when, ...(s.keywords || [])].join(' ')), raw: pad(accented(about + ' ' + (s.useVi || ''))),
       fame: Math.log10(Math.max(1, s.stars || 1)) * .28 + Math.log10(Math.max(1, s.installs || 1)) * .1 + (s.pick ? .5 : 0) + (s.official ? .3 : 0) + (s.uses ? Math.min(2, Math.log10(1 + s.uses) * 1.5) : 0) };
     cards.set(s, x);
@@ -222,12 +222,14 @@ const memo = new WeakMap();
 const hits = (list, query, lift = null) => {
   const old = memo.get(list), stamp = list.length + '|' + (list.at(-1)?.whatVi || '') + '|' + literal.size;
   if (old && old.query === query && old.stamp === stamp) return old.hits;
-  const p = parse(query, list), makerRe = MAKERS[p.maker], n = list.length, rows = [], seen = p.ideas.map(() => 0);
+  const p = parse(query, list), makerRe = MAKERS[p.maker], n = list.length, rows = [], seen = p.ideas.map(() => 0), glued = p.q.replaceAll(' ', '');
   for (const s of list) {
     const x = card(s), own = makerRe && (makerRe.test(x.maker) || has(x.name, p.maker));
     if (makerRe && !own) continue;
     const got = p.ideas.map((idea, i) => { const v = points(x, idea); if (v) seen[i]++; return v; });
-    if (got.some(Boolean) || (own && !p.ideas.length)) rows.push({ s, x, got });
+    // "t3 code" is t3code: the same name, however it is spaced.
+    const same = glued.length > 2 && x.glued === glued;
+    if (same || got.some(Boolean) || (own && !p.ideas.length)) rows.push({ s, x, got, same });
   }
   // A word few skills use says more than one that half of them use.
   const weight = seen.map((c) => c ? Math.min(1.35, Math.max(.55, Math.log(1 + n / c) / Math.log(1 + n / 60))) : 1), top = rows.length && Math.max(0, ...rows.map((r) => r.got.filter(Boolean).length));
@@ -236,18 +238,18 @@ const hits = (list, query, lift = null) => {
   let kept = [], best = 0;
   for (const r of rows) {
     const found = r.got.filter(Boolean).length;
-    if (p.ideas.length && found < need) continue;
+    if (p.ideas.length && found < need && !r.same) continue;
     let v = r.got.reduce((a, b, i) => a + b * weight[i], 0) * (p.ideas.length ? .6 + .4 * found / p.ideas.length : 1);
     const act = p.extra.filter((w) => has(r.x.title, w)).length;
     v += v ? Math.min(2, act) * 1.6 : act * 3;
     if (p.soft && v && has(r.x.raw, p.soft.said.replace(/^sang /, ''))) v += 2;
     if (!p.ideas.length) v += 5;
     best = Math.max(best, v);
-    kept.push([r.s, v, r.x]);
+    kept.push([r.s, v, r.x, r.same]);
   }
   const strong = kept.filter((r) => r[1] >= best * cut), floor = strong.length >= 12 || p.ideas.length > 1 ? best * cut : Math.min(best * cut, Math.max(2.4, best * .25));
-  kept = kept.filter((r) => r[1] >= floor).map(([s, v, x]) => {
-    if (x.short === p.q) v += 20; else if (p.q.includes(' ') && has(x.name, p.q)) v += 6;
+  kept = kept.filter((r) => r[1] >= floor || r[3]).map(([s, v, x, same]) => {
+    if (same || x.short === p.q) v += 20; else if (p.q.includes(' ') && has(x.name, p.q)) v += 6;
     return [s, v * (lift?.has(s.id) ? 1.6 : 1) + x.fame];
   });
   const out = new Map(kept.sort((a, b) => b[1] - a[1]));

@@ -2646,3 +2646,6 @@ web-data/polymarket|chat:Đội A vô địch được không?¦Will team A win 
 web-development/lighthouse-md|web:shop.vn¦shop.com;Điểm 48¦Score 48|gauge:Điểm tốc độ¦Speed score;48,48, ảnh quá nặng¦48, heavy photos;91,91, đã nén ảnh¦91, photos fixed
 web-development/ovenlight|web:App trên máy tính¦App on your computer;localhost:3000|app:Thực đơn¦Menu;Phở;Bún chả;Gỏi cuốn¦Spring rolls;Mở trên điện thoại¦On your phone
 `);
+addOfficialPictures("pingdotgg",`
+t3code|chat:Agent đang chạy ở nhà, mình thì ở quán cà phê¦My agents run at home, I am at a café|app:T3 Code;Claude: sửa xong lỗi¦Claude: bug fixed;Codex: chờ bạn duyệt¦Codex: needs your OK;Duyệt¦Approve
+`);

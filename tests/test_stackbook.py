@@ -474,7 +474,7 @@ console.log(JSON.stringify(['viết SQL', 'brain', 'họp', 'đọc pdf', 'quả
 
     def test_real_queries_and_typos_on_the_real_catalog(self):
         docs = os.path.join(os.path.dirname(__file__), "..", "docs")
-        want = {"ecc": "everything-claude-code", "đòi nợ khách": "invoice-chase", "doi no khach": "invoice-chase", "exel": "xlsx",
+        want = {"t3": "t3code", "t3 code": "t3code", "ecc": "everything-claude-code", "đòi nợ khách": "invoice-chase", "doi no khach": "invoice-chase", "exel": "xlsx",
                 "powerpont": "pptx", "playright": "playwright", "frontned design": "frontend-design", "soi hợp đồng": "review-contract",
                 "bien ban hop": "board-minutes", "anthropic slide": "pptx", "skill openai về bảo mật": "security-threat-model", "xóa nền ảnh": "image-edit"}
         js = """const fs = require('fs'), [dir, queries] = process.argv.slice(1);
